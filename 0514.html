@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>May 2014: Two sizes of circle in a square</title>
+<meta name="author" content="Jonathan Yudi Gunawan">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 0 0 1rem; }
+  .stats b { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .stats span { color: var(--muted); font-size: .85rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  h2 a { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: .5rem; }
+  p, li { max-width: 40rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: .75rem 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 4px; border-radius: 8px; display: block; background: #fff; }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  h3 a { font-weight: 400; font-size: .85rem; margin-left: .5rem; }
+  figure.tie img, figure.behind img { opacity: .55; }
+  figure.behind .st { color: var(--fg); }
+  .j { color: var(--muted); font-size: .75rem; margin-left: .3rem; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  pre { font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; overflow-x: auto; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .view { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: .5rem 0 0; }
+  .view button { font: inherit; font-size: .85rem; padding: .3rem .9rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .view button.on { background: var(--line); color: var(--fg); }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.5rem 0 .75rem; }
+  .filters select, .filters input { font: inherit; font-size: .85rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; width: 100%; }
+  th, td { text-align: left; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+  th[data-s]:not([data-s=''])::after { content: ' ' attr(data-s); }
+  .r { text-align: right; }
+
+  .better { color: #1a7f37; } .worse { color: #b3432b; } .tie, .new { color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .better { color: #56d364; } .worse { color: #ff8f73; } }
+  figcaption span.better, figcaption span.worse { color: inherit; } figcaption b { font-weight: 600; }
+  figure.tie img, figure.behind img { opacity: 1; } figure[hidden] { display: none; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; margin: 1rem 0; } @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .todo { list-style: none; padding: 0; margin: .5rem 0 0; columns: 3; font-size: .85rem; color: var(--muted); } .todo span { display: inline-block; width: 2.2rem; } .todo li { break-inside: avoid; } @media (max-width: 640px) { .todo { columns: 1; } }
+  .note { margin: 1rem 0 0; } .todo.one { columns: 1; } .todo.one span { width: 4.5rem; }
+  .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
+  .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
+  @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">Math Magic packings</a>
+<h1>Two sizes of circle in a square</h1>
+<p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0514.html">May 2014</a><br>Part of the square covered by the circles, bigger is better.</p>
+<div class="view"><button data-v="all">All</button><button data-v="better">Better 21</button><button data-v="worse">Worse 7</button><button data-v="tie">Tie 37</button><button data-v="new">Not on his list 12</button></div>
+<div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/1-1.webp" loading="lazy" alt="1 + 1 circles in a square"><figcaption>1 + 1 circles in a square<span>0.80851 <small>(his 0.808)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/1-2.webp" loading="lazy" alt="1 + 2 circles in a square"><figcaption>1 + 2 circles in a square<span>0.83163 <small>(his 0.831)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/1-3.webp" loading="lazy" alt="1 + 3 circles in a square"><figcaption>1 + 3 circles in a square<span>0.85475 <small>(his 0.854)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/1-4.webp" loading="lazy" alt="1 + 4 circles in a square"><figcaption>1 + 4 circles in a square<span>0.87787 <small>(his 0.877)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/1-5.webp" loading="lazy" alt="1 + 5 circles in a square"><figcaption>1 + 5 circles in a square<span>0.84510 <small>(his 0.845)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/1-6.webp" loading="lazy" alt="1 + 6 circles in a square"><figcaption>1 + 6 circles in a square<span>0.85705 <small>(his 0.857)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/1-7.webp" loading="lazy" alt="1 + 7 circles in a square"><figcaption>1 + 7 circles in a square<span>0.86899 <small>(his 0.868)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/1-8.webp" loading="lazy" alt="1 + 8 circles in a square"><figcaption>1 + 8 circles in a square<span>0.88093 <small>(his 0.88)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/1-9.webp" loading="lazy" alt="1 + 9 circles in a square"><figcaption>1 + 9 circles in a square<span>0.87266</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/1-10.webp" loading="lazy" alt="1 + 10 circles in a square"><figcaption>1 + 10 circles in a square<span>0.88236</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/1-11.webp" loading="lazy" alt="1 + 11 circles in a square"><figcaption>1 + 11 circles in a square<span>0.89205</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/1-12.webp" loading="lazy" alt="1 + 12 circles in a square"><figcaption>1 + 12 circles in a square<span>0.90175</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/2-2.webp" loading="lazy" alt="2 + 2 circles in a square"><figcaption>2 + 2 circles in a square<span>0.81742 <small>(his 0.817)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/2-3.webp" loading="lazy" alt="2 + 3 circles in a square"><figcaption>2 + 3 circles in a square<span>0.73311 <small>(his 0.733)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/2-4.webp" loading="lazy" alt="2 + 4 circles in a square"><figcaption>2 + 4 circles in a square<span>0.80994 <small>(his 0.809)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/2-5.webp" loading="lazy" alt="2 + 5 circles in a square"><figcaption>2 + 5 circles in a square<span>0.74287 <small>(his 0.742)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/2-6.webp" loading="lazy" alt="2 + 6 circles in a square"><figcaption>2 + 6 circles in a square<span>0.78365 <small>(his 0.783)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.783638"><img src="img/0514/2-7.webp" loading="lazy" alt="2 + 7 circles in a square"><figcaption>2 + 7 circles in a square<span>0.78712 <small>(his 0.781)</small></span><b class="better">0.78% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.638282"><img src="img/0514/2-8.webp" loading="lazy" alt="2 + 8 circles in a square"><figcaption>2 + 8 circles in a square<span>0.82020 <small>(his 0.815)</small></span><b class="better">0.64% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/2-9.webp" loading="lazy" alt="2 + 9 circles in a square"><figcaption>2 + 9 circles in a square<span>0.81534 <small>(his 0.815)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/2-10.webp" loading="lazy" alt="2 + 10 circles in a square"><figcaption>2 + 10 circles in a square<span>0.78014</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/2-11.webp" loading="lazy" alt="2 + 11 circles in a square"><figcaption>2 + 11 circles in a square<span>0.77524</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/2-12.webp" loading="lazy" alt="2 + 12 circles in a square"><figcaption>2 + 12 circles in a square<span>0.79143</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/3-3.webp" loading="lazy" alt="3 + 3 circles in a square"><figcaption>3 + 3 circles in a square<span>0.75890 <small>(his 0.758)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/3-4.webp" loading="lazy" alt="3 + 4 circles in a square"><figcaption>3 + 4 circles in a square<span>0.82221 <small>(his 0.822)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/3-5.webp" loading="lazy" alt="3 + 5 circles in a square"><figcaption>3 + 5 circles in a square<span>0.78099 <small>(his 0.78)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/3-6.webp" loading="lazy" alt="3 + 6 circles in a square"><figcaption>3 + 6 circles in a square<span>0.81546 <small>(his 0.815)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.323782"><img src="img/0514/3-7.webp" loading="lazy" alt="3 + 7 circles in a square"><figcaption>3 + 7 circles in a square<span>0.78954 <small>(his 0.787)</small></span><b class="better">0.32% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/3-8.webp" loading="lazy" alt="3 + 8 circles in a square"><figcaption>3 + 8 circles in a square<span>0.80283 <small>(his 0.802)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/3-9.webp" loading="lazy" alt="3 + 9 circles in a square"><figcaption>3 + 9 circles in a square<span>0.83031 <small>(his 0.83)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/3-10.webp" loading="lazy" alt="3 + 10 circles in a square"><figcaption>3 + 10 circles in a square<span>0.80269 <small>(his 0.802)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/3-11.webp" loading="lazy" alt="3 + 11 circles in a square"><figcaption>3 + 11 circles in a square<span>0.79977</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/3-12.webp" loading="lazy" alt="3 + 12 circles in a square"><figcaption>3 + 12 circles in a square<span>0.81671</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/4-4.webp" loading="lazy" alt="4 + 4 circles in a square"><figcaption>4 + 4 circles in a square<span>0.83448 <small>(his 0.834)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/4-5.webp" loading="lazy" alt="4 + 5 circles in a square"><figcaption>4 + 5 circles in a square<span>0.84675 <small>(his 0.846)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/4-6.webp" loading="lazy" alt="4 + 6 circles in a square"><figcaption>4 + 6 circles in a square<span>0.85902 <small>(his 0.859)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/4-7.webp" loading="lazy" alt="4 + 7 circles in a square"><figcaption>4 + 7 circles in a square<span>0.85002 <small>(his 0.85)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/4-8.webp" loading="lazy" alt="4 + 8 circles in a square"><figcaption>4 + 8 circles in a square<span>0.85925 <small>(his 0.859)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/4-9.webp" loading="lazy" alt="4 + 9 circles in a square"><figcaption>4 + 9 circles in a square<span>0.84528 <small>(his 0.845)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/4-10.webp" loading="lazy" alt="4 + 10 circles in a square"><figcaption>4 + 10 circles in a square<span>0.84381 <small>(his 0.843)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.177577"><img src="img/0514/4-11.webp" loading="lazy" alt="4 + 11 circles in a square"><figcaption>4 + 11 circles in a square<span>0.84950 <small>(his 0.848)</small></span><b class="better">0.18% better</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/4-12.webp" loading="lazy" alt="4 + 12 circles in a square"><figcaption>4 + 12 circles in a square<span>0.85475</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="4.105831"><img src="img/0514/5-5.webp" loading="lazy" alt="5 + 5 circles in a square"><figcaption>5 + 5 circles in a square<span>0.79432 <small>(his 0.763)</small></span><b class="better">4.1% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/5-6.webp" loading="lazy" alt="5 + 6 circles in a square"><figcaption>5 + 6 circles in a square<span>0.78165 <small>(his 0.781)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/5-7.webp" loading="lazy" alt="5 + 7 circles in a square"><figcaption>5 + 7 circles in a square<span>0.79963 <small>(his 0.799)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/5-8.webp" loading="lazy" alt="5 + 8 circles in a square"><figcaption>5 + 8 circles in a square<span>0.81761 <small>(his 0.817)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/5-9.webp" loading="lazy" alt="5 + 9 circles in a square"><figcaption>5 + 9 circles in a square<span>0.81266 <small>(his 0.812)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.506439"><img src="img/0514/5-10.webp" loading="lazy" alt="5 + 10 circles in a square"><figcaption>5 + 10 circles in a square<span>0.80405 <small>(his 0.8)</small></span><b class="better">0.51% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/5-11.webp" loading="lazy" alt="5 + 11 circles in a square"><figcaption>5 + 11 circles in a square<span>0.81316 <small>(his 0.813)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/5-12.webp" loading="lazy" alt="5 + 12 circles in a square"><figcaption>5 + 12 circles in a square<span>0.82583 <small>(his 0.825)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.614237"><img src="img/0514/6-6.webp" loading="lazy" alt="6 + 6 circles in a square"><figcaption>6 + 6 circles in a square<span>0.78344 <small>(his 0.771)</small></span><b class="better">1.6% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.174240"><img src="img/0514/6-7.webp" loading="lazy" alt="6 + 7 circles in a square"><figcaption>6 + 7 circles in a square<span>0.79219 <small>(his 0.783)</small></span><b class="better">1.2% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="2.235483"><img src="img/0514/6-8.webp" loading="lazy" alt="6 + 8 circles in a square"><figcaption>6 + 8 circles in a square<span>0.82095 <small>(his 0.803)</small></span><b class="better">2.2% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/6-9.webp" loading="lazy" alt="6 + 9 circles in a square"><figcaption>6 + 9 circles in a square<span>0.81812 <small>(his 0.818)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.108619"><img src="img/0514/6-10.webp" loading="lazy" alt="6 + 10 circles in a square"><figcaption>6 + 10 circles in a square<span>0.81392 <small>(his 0.805)</small></span><b class="better">1.1% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.769337"><img src="img/0514/6-11.webp" loading="lazy" alt="6 + 11 circles in a square"><figcaption>6 + 11 circles in a square<span>0.82636 <small>(his 0.812)</small></span><b class="better">1.8% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.282613"><img src="img/0514/6-12.webp" loading="lazy" alt="6 + 12 circles in a square"><figcaption>6 + 12 circles in a square<span>0.83435 <small>(his 0.832)</small></span><b class="better">0.28% better</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-0.150998"><img src="img/0514/6-13.webp" loading="lazy" alt="6 + 13 circles in a square"><figcaption>6 + 13 circles in a square<span>0.81976 <small>(his 0.821)</small></span><b class="worse">0.15% worse</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="2.074807"><img src="img/0514/7-7.webp" loading="lazy" alt="7 + 7 circles in a square"><figcaption>7 + 7 circles in a square<span>0.80639 <small>(his 0.79)</small></span><b class="better">2.1% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.061688"><img src="img/0514/7-8.webp" loading="lazy" alt="7 + 8 circles in a square"><figcaption>7 + 8 circles in a square<span>0.82365 <small>(his 0.815)</small></span><b class="better">1.1% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.134758"><img src="img/0514/7-9.webp" loading="lazy" alt="7 + 9 circles in a square"><figcaption>7 + 9 circles in a square<span>0.82410 <small>(his 0.823)</small></span><b class="better">0.13% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="2.182196"><img src="img/0514/7-10.webp" loading="lazy" alt="7 + 10 circles in a square"><figcaption>7 + 10 circles in a square<span>0.81643 <small>(his 0.799)</small></span><b class="better">2.2% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.653635"><img src="img/0514/7-11.webp" loading="lazy" alt="7 + 11 circles in a square"><figcaption>7 + 11 circles in a square<span>0.80712 <small>(his 0.794)</small></span><b class="better">1.7% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.374279"><img src="img/0514/7-12.webp" loading="lazy" alt="7 + 12 circles in a square"><figcaption>7 + 12 circles in a square<span>0.80801 <small>(his 0.805)</small></span><b class="better">0.37% better</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-0.045225"><img src="img/0514/7-13.webp" loading="lazy" alt="7 + 13 circles in a square"><figcaption>7 + 13 circles in a square<span>0.81163 <small>(his 0.812)</small></span><b class="worse">0.045% worse</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-0.466712"><img src="img/0514/7-14.webp" loading="lazy" alt="7 + 14 circles in a square"><figcaption>7 + 14 circles in a square<span>0.81517 <small>(his 0.819)</small></span><b class="worse">0.47% worse</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/8-8.webp" loading="lazy" alt="8 + 8 circles in a square"><figcaption>8 + 8 circles in a square<span>0.82754 <small>(his 0.827)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-1.188154"><img src="img/0514/8-9.webp" loading="lazy" alt="8 + 9 circles in a square"><figcaption>8 + 9 circles in a square<span>0.82903 <small>(his 0.839)</small></span><b class="worse">1.2% worse</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.671470"><img src="img/0514/8-10.webp" loading="lazy" alt="8 + 10 circles in a square"><figcaption>8 + 10 circles in a square<span>0.82047 <small>(his 0.815)</small></span><b class="better">0.67% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.512220"><img src="img/0514/8-11.webp" loading="lazy" alt="8 + 11 circles in a square"><figcaption>8 + 11 circles in a square<span>0.81917 <small>(his 0.815)</small></span><b class="better">0.51% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.509203"><img src="img/0514/8-12.webp" loading="lazy" alt="8 + 12 circles in a square"><figcaption>8 + 12 circles in a square<span>0.82015 <small>(his 0.816)</small></span><b class="better">0.51% better</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-0.199488"><img src="img/0514/8-13.webp" loading="lazy" alt="8 + 13 circles in a square"><figcaption>8 + 13 circles in a square<span>0.82135 <small>(his 0.823)</small></span><b class="worse">0.2% worse</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-1.051208"><img src="img/0514/8-14.webp" loading="lazy" alt="8 + 14 circles in a square"><figcaption>8 + 14 circles in a square<span>0.82127 <small>(his 0.83)</small></span><b class="worse">1.1% worse</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-1.726454"><img src="img/0514/8-15.webp" loading="lazy" alt="8 + 15 circles in a square"><figcaption>8 + 15 circles in a square<span>0.82254 <small>(his 0.837)</small></span><b class="worse">1.7% worse</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/9-9.webp" loading="lazy" alt="9 + 9 circles in a square"><figcaption>9 + 9 circles in a square<span>0.83448 <small>(his 0.834)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/9-10.webp" loading="lazy" alt="9 + 10 circles in a square"><figcaption>9 + 10 circles in a square<span>0.83993</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/9-11.webp" loading="lazy" alt="9 + 11 circles in a square"><figcaption>9 + 11 circles in a square<span>0.84539</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+<footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0514.html">His page</a></footer>
+</main><script>
+const its=[...document.querySelectorAll('.it')],grid=document.querySelector('.grid.all');let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
+const o=document.getElementById('o');o.onchange=()=>{const s=o.value;grid.append(...(s?[...its].sort((a,b)=>b.dataset.g-a.dataset.g):its))};o.onchange();show();
+</script>
+</body>
+</html>
