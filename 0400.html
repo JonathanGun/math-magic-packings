@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>April 2000: Squares of two sizes in a square</title>
+<meta name="author" content="Jonathan Yudi Gunawan">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 0 0 1rem; }
+  .stats b { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .stats span { color: var(--muted); font-size: .85rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  h2 a { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: .5rem; }
+  p, li { max-width: 40rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: .75rem 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 4px; border-radius: 8px; display: block; background: #fff; }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  h3 a { font-weight: 400; font-size: .85rem; margin-left: .5rem; }
+  figure.tie img, figure.behind img { opacity: .55; }
+  figure.behind .st { color: var(--fg); }
+  .j { color: var(--muted); font-size: .75rem; margin-left: .3rem; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  pre { font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; overflow-x: auto; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .view { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: .5rem 0 0; }
+  .view button { font: inherit; font-size: .85rem; padding: .3rem .9rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .view button.on { background: var(--line); color: var(--fg); }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.5rem 0 .75rem; }
+  .filters select, .filters input { font: inherit; font-size: .85rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; width: 100%; }
+  th, td { text-align: left; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+  th[data-s]:not([data-s=''])::after { content: ' ' attr(data-s); }
+  .r { text-align: right; }
+
+  .better { color: #1a7f37; } .worse { color: #b3432b; } .tie, .new { color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .better { color: #56d364; } .worse { color: #ff8f73; } }
+  figcaption span.better, figcaption span.worse { color: inherit; } figcaption b { font-weight: 600; }
+  figure.tie img, figure.behind img { opacity: 1; } figure[hidden] { display: none; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; margin: 1rem 0; } @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .todo { list-style: none; padding: 0; margin: .5rem 0 0; columns: 3; font-size: .85rem; color: var(--muted); } .todo span { display: inline-block; width: 2.2rem; } .todo li { break-inside: avoid; } @media (max-width: 640px) { .todo { columns: 1; } }
+  .note { margin: 1rem 0 0; } .todo.one { columns: 1; } .todo.one span { width: 4.5rem; }
+  .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
+  .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
+  @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }
+  section[hidden] { display: none; } section h2 small { font-weight: 400; margin-left: .5rem; text-transform: none; letter-spacing: 0; } .jump { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 1rem 0; font-size: .85rem; }</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">Math Magic packings</a>
+<h1>Squares of two sizes in a square</h1>
+<p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0400.html">April 2000</a><br>n squares of one size and m of another, covering as much of the square as possible. The number is the part covered, bigger is better.</p>
+<nav class="jump"><a href="#g0">3 + m squares</a><a href="#g1">5 + m squares</a><a href="#g2">6 + m squares</a><a href="#g3">7 + m squares</a><a href="#g4">8 + m squares</a><a href="#g5">10 + m squares</a><a href="#g6">11 + m squares</a><a href="#g7">12 + m squares</a><a href="#g8">13 + m squares</a><a href="#g9">14 + m squares</a><a href="#g10">15 + m squares</a><a href="#g11">17 + m squares</a><a href="#g12">18 + m squares</a><a href="#g13">The same number of each</a></nav>
+<div class="view"><button data-v="all">All</button><button data-v="tie">Tie 81</button></div>
+<div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<section id="g0"><h2>3 + m squares<small><b class="tie">1 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/3-2.webp" loading="lazy" alt="3 + 2 squares in a square"><figcaption>3 + 2 squares in a square<span>0.87500 <small>(his 7/8)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g1"><h2>5 + m squares<small><b class="tie">1 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/5-2.webp" loading="lazy" alt="5 + 2 squares in a square"><figcaption>5 + 2 squares in a square<span>0.81250 <small>(his 13/16)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g2"><h2>6 + m squares<small><b class="tie">1 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/6-5.webp" loading="lazy" alt="6 + 5 squares in a square"><figcaption>6 + 5 squares in a square<span>0.91358 <small>(his 74/81)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g3"><h2>7 + m squares<small><b class="tie">3 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/7-3.webp" loading="lazy" alt="7 + 3 squares in a square"><figcaption>7 + 3 squares in a square<span>0.94444 <small>(his 17/18)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/7-5.webp" loading="lazy" alt="7 + 5 squares in a square"><figcaption>7 + 5 squares in a square<span>0.91666 <small>(his 11/12)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/7-6.webp" loading="lazy" alt="7 + 6 squares in a square"><figcaption>7 + 6 squares in a square<span>0.94444 <small>(his 17/18)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g4"><h2>8 + m squares<small><b class="tie">2 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/8-3.webp" loading="lazy" alt="8 + 3 squares in a square"><figcaption>8 + 3 squares in a square<span>0.97222 <small>(his 35/36)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/8-6.webp" loading="lazy" alt="8 + 6 squares in a square"><figcaption>8 + 6 squares in a square<span>0.96296 <small>(his 26/27)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g5"><h2>10 + m squares<small><b class="tie">2 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/10-2.webp" loading="lazy" alt="10 + 2 squares in a square"><figcaption>10 + 2 squares in a square<span>0.90625 <small>(his 29/32)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/10-7.webp" loading="lazy" alt="10 + 7 squares in a square"><figcaption>10 + 7 squares in a square<span>0.95555 <small>(his 43/45)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g6"><h2>11 + m squares<small><b class="tie">3 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/11-6.webp" loading="lazy" alt="11 + 6 squares in a square"><figcaption>11 + 6 squares in a square<span>0.98000 <small>(his 49/50)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/11-7.webp" loading="lazy" alt="11 + 7 squares in a square"><figcaption>11 + 7 squares in a square<span>0.93777 <small>(his 211/225)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/11-10.webp" loading="lazy" alt="11 + 10 squares in a square"><figcaption>11 + 10 squares in a square<span>0.96527 <small>(his 139/144)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g7"><h2>12 + m squares<small><b class="tie">5 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/12-3.webp" loading="lazy" alt="12 + 3 squares in a square"><figcaption>12 + 3 squares in a square<span>0.96000 <small>(his 24/25)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/12-5.webp" loading="lazy" alt="12 + 5 squares in a square"><figcaption>12 + 5 squares in a square<span>0.95000 <small>(his 19/20)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/12-7.webp" loading="lazy" alt="12 + 7 squares in a square"><figcaption>12 + 7 squares in a square<span>0.94444 <small>(his 17/18)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/12-8.webp" loading="lazy" alt="12 + 8 squares in a square"><figcaption>12 + 8 squares in a square<span>0.99173 <small>(his 120/121)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/12-10.webp" loading="lazy" alt="12 + 10 squares in a square"><figcaption>12 + 10 squares in a square<span>0.95833 <small>(his 23/24)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g8"><h2>13 + m squares<small><b class="tie">6 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/13-5.webp" loading="lazy" alt="13 + 5 squares in a square"><figcaption>13 + 5 squares in a square<span>0.95138 <small>(his 137/144)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/13-6.webp" loading="lazy" alt="13 + 6 squares in a square"><figcaption>13 + 6 squares in a square<span>0.94666 <small>(his 71/75)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/13-7.webp" loading="lazy" alt="13 + 7 squares in a square"><figcaption>13 + 7 squares in a square<span>0.95041 <small>(his 115/121)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/13-8.webp" loading="lazy" alt="13 + 8 squares in a square"><figcaption>13 + 8 squares in a square<span>0.97916 <small>(his 47/48)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/13-10.webp" loading="lazy" alt="13 + 10 squares in a square"><figcaption>13 + 10 squares in a square<span>0.98611 <small>(his 71/72)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/13-11.webp" loading="lazy" alt="13 + 11 squares in a square"><figcaption>13 + 11 squares in a square<span>0.98437 <small>(his 63/64)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g9"><h2>14 + m squares<small><b class="tie">6 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/14-3.webp" loading="lazy" alt="14 + 3 squares in a square"><figcaption>14 + 3 squares in a square<span>0.96875 <small>(his 31/32)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/14-5.webp" loading="lazy" alt="14 + 5 squares in a square"><figcaption>14 + 5 squares in a square<span>0.95312 <small>(his 61/64)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/14-6.webp" loading="lazy" alt="14 + 6 squares in a square"><figcaption>14 + 6 squares in a square<span>0.96875 <small>(his 31/32)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/14-7.webp" loading="lazy" alt="14 + 7 squares in a square"><figcaption>14 + 7 squares in a square<span>0.98437 <small>(his 63/64)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/14-10.webp" loading="lazy" alt="14 + 10 squares in a square"><figcaption>14 + 10 squares in a square<span>0.97500 <small>(his 39/40)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/14-12.webp" loading="lazy" alt="14 + 12 squares in a square"><figcaption>14 + 12 squares in a square<span>0.98148 <small>(his 53/54)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g10"><h2>15 + m squares<small><b class="tie">8 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/15-2.webp" loading="lazy" alt="15 + 2 squares in a square"><figcaption>15 + 2 squares in a square<span>0.96875 <small>(his 31/32)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/15-3.webp" loading="lazy" alt="15 + 3 squares in a square"><figcaption>15 + 3 squares in a square<span>0.98437 <small>(his 63/64)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/15-6.webp" loading="lazy" alt="15 + 6 squares in a square"><figcaption>15 + 6 squares in a square<span>0.97916 <small>(his 47/48)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/15-7.webp" loading="lazy" alt="15 + 7 squares in a square"><figcaption>15 + 7 squares in a square<span>0.98611 <small>(his 71/72)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/15-8.webp" loading="lazy" alt="15 + 8 squares in a square"><figcaption>15 + 8 squares in a square<span>0.99305 <small>(his 143/144)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/15-12.webp" loading="lazy" alt="15 + 12 squares in a square"><figcaption>15 + 12 squares in a square<span>0.98639 <small>(his 145/147)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/15-13.webp" loading="lazy" alt="15 + 13 squares in a square"><figcaption>15 + 13 squares in a square<span>0.98828 <small>(his 253/256)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/15-14.webp" loading="lazy" alt="15 + 14 squares in a square"><figcaption>15 + 14 squares in a square<span>0.99218 <small>(his 127/128)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g11"><h2>17 + m squares<small><b class="tie">6 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/17-3.webp" loading="lazy" alt="17 + 3 squares in a square"><figcaption>17 + 3 squares in a square<span>0.95000 <small>(his 19/20)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/17-5.webp" loading="lazy" alt="17 + 5 squares in a square"><figcaption>17 + 5 squares in a square<span>0.93388 <small>(his 113/121)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/17-6.webp" loading="lazy" alt="17 + 6 squares in a square"><figcaption>17 + 6 squares in a square<span>0.97265 <small>(his 249/256)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/17-7.webp" loading="lazy" alt="17 + 7 squares in a square"><figcaption>17 + 7 squares in a square<span>0.98765 <small>(his 80/81)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/17-11.webp" loading="lazy" alt="17 + 11 squares in a square"><figcaption>17 + 11 squares in a square<span>0.95312 <small>(his 61/64)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/17-14.webp" loading="lazy" alt="17 + 14 squares in a square"><figcaption>17 + 14 squares in a square<span>0.99305 <small>(his 143/144)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g12"><h2>18 + m squares<small><b class="tie">4 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/18-5.webp" loading="lazy" alt="18 + 5 squares in a square"><figcaption>18 + 5 squares in a square<span>0.96694 <small>(his 117/121)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/18-10.webp" loading="lazy" alt="18 + 10 squares in a square"><figcaption>18 + 10 squares in a square<span>0.95857 <small>(his 162/169)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/18-11.webp" loading="lazy" alt="18 + 11 squares in a square"><figcaption>18 + 11 squares in a square<span>0.96875 <small>(his 31/32)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/18-13.webp" loading="lazy" alt="18 + 13 squares in a square"><figcaption>18 + 13 squares in a square<span>0.96428 <small>(his 27/28)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g13"><h2>The same number of each<small><b class="tie">33 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/3-3.webp" loading="lazy" alt="3 + 3 squares in a square"><figcaption>3 + 3 squares in a square<span>0.93750 <small>(his 15/16)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/5-5.webp" loading="lazy" alt="5 + 5 squares in a square"><figcaption>5 + 5 squares in a square<span>0.86805 <small>(his 125/144)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/7-7.webp" loading="lazy" alt="7 + 7 squares in a square"><figcaption>7 + 7 squares in a square<span>0.97222 <small>(his 35/36)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/10-10.webp" loading="lazy" alt="10 + 10 squares in a square"><figcaption>10 + 10 squares in a square<span>0.90277 <small>(his 65/72)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/11-11.webp" loading="lazy" alt="11 + 11 squares in a square"><figcaption>11 + 11 squares in a square<span>0.93500 <small>(his 187/200)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/14-14.webp" loading="lazy" alt="14 + 14 squares in a square"><figcaption>14 + 14 squares in a square<span>0.97222 <small>(his 35/36)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/15-15.webp" loading="lazy" alt="15 + 15 squares in a square"><figcaption>15 + 15 squares in a square<span>0.99609 <small>(his 255/256)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/17-17.webp" loading="lazy" alt="17 + 17 squares in a square"><figcaption>17 + 17 squares in a square<span>0.98222 <small>(his 221/225)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/19-19.webp" loading="lazy" alt="19 + 19 squares in a square"><figcaption>19 + 19 squares in a square<span>0.96484 <small>(his 247/256)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/21-21.webp" loading="lazy" alt="21 + 21 squares in a square"><figcaption>21 + 21 squares in a square<span>0.97440 <small>(his 609/625)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/22-22.webp" loading="lazy" alt="22 + 22 squares in a square"><figcaption>22 + 22 squares in a square<span>0.98961 <small>(his 286/289)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/24-24.webp" loading="lazy" alt="24 + 24 squares in a square"><figcaption>24 + 24 squares in a square<span>0.99840 <small>(his 624/625)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/26-26.webp" loading="lazy" alt="26 + 26 squares in a square"><figcaption>26 + 26 squares in a square<span>0.98222 <small>(his 221/225)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/28-28.webp" loading="lazy" alt="28 + 28 squares in a square"><figcaption>28 + 28 squares in a square<span>0.99063 <small>(his 952/961)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/30-30.webp" loading="lazy" alt="30 + 30 squares in a square"><figcaption>30 + 30 squares in a square<span>0.97500 <small>(his 39/40)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/31-31.webp" loading="lazy" alt="31 + 31 squares in a square"><figcaption>31 + 31 squares in a square<span>0.98852 <small>(his 775/784)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/37-37.webp" loading="lazy" alt="37 + 37 squares in a square"><figcaption>37 + 37 squares in a square<span>0.99380 <small>(his 481/484)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/38-38.webp" loading="lazy" alt="38 + 38 squares in a square"><figcaption>38 + 38 squares in a square<span>0.98855 <small>(his 950/961)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/39-39.webp" loading="lazy" alt="39 + 39 squares in a square"><figcaption>39 + 39 squares in a square<span>0.99489 <small>(his 195/196)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/43-43.webp" loading="lazy" alt="43 + 43 squares in a square"><figcaption>43 + 43 squares in a square<span>0.98714 <small>(his 1075/1089)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/44-44.webp" loading="lazy" alt="44 + 44 squares in a square"><figcaption>44 + 44 squares in a square<span>0.99773 <small>(his 440/441)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/51-51.webp" loading="lazy" alt="51 + 51 squares in a square"><figcaption>51 + 51 squares in a square<span>0.99609 <small>(his 255/256)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/53-53.webp" loading="lazy" alt="53 + 53 squares in a square"><figcaption>53 + 53 squares in a square<span>0.99507 <small>(his 3233/3249)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/54-54.webp" loading="lazy" alt="54 + 54 squares in a square"><figcaption>54 + 54 squares in a square<span>0.99296 <small>(his 1836/1849)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/56-56.webp" loading="lazy" alt="56 + 56 squares in a square"><figcaption>56 + 56 squares in a square<span>0.99652 <small>(his 287/288)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/58-58.webp" loading="lazy" alt="58 + 58 squares in a square"><figcaption>58 + 58 squares in a square<span>0.99042 <small>(his 2378/2401)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/62-62.webp" loading="lazy" alt="62 + 62 squares in a square"><figcaption>62 + 62 squares in a square<span>0.99621 <small>(his 527/529)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/67-67.webp" loading="lazy" alt="67 + 67 squares in a square"><figcaption>67 + 67 squares in a square<span>0.99643 <small>(his 1675/1681)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/69-69.webp" loading="lazy" alt="69 + 69 squares in a square"><figcaption>69 + 69 squares in a square<span>0.99666 <small>(his 299/300)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/79-79.webp" loading="lazy" alt="79 + 79 squares in a square"><figcaption>79 + 79 squares in a square<span>0.99692 <small>(his .996)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/88-88.webp" loading="lazy" alt="88 + 88 squares in a square"><figcaption>88 + 88 squares in a square<span>0.99773 <small>(his 440/441)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/92-92.webp" loading="lazy" alt="92 + 92 squares in a square"><figcaption>92 + 92 squares in a square<span>0.99826 <small>(his 575/576)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0400/96-96.webp" loading="lazy" alt="96 + 96 squares in a square"><figcaption>96 + 96 squares in a square<span>0.99958 <small>(his 2400/2401)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0400.html">His page</a></footer>
+</main><script>
+const its=[...document.querySelectorAll('.it')],secs=[...document.querySelectorAll('section')].map(s=>[s,[...s.querySelectorAll('.it')]]);let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);secs.forEach(([s,a])=>s.hidden=a.every(f=>f.hidden));document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
+const o=document.getElementById('o');o.onchange=()=>{const v=o.value;secs.forEach(([s,a])=>s.querySelector('.grid').append(...(v?[...a].sort((x,y)=>y.dataset.g-x.dataset.g):a)))};o.onchange();show();
+</script>
+</body>
+</html>
