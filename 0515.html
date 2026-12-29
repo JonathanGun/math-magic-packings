@@ -55,7 +55,10 @@
   figure.tie img, figure.behind img { opacity: 1; } figure[hidden] { display: none; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; margin: 1rem 0; } @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
   .todo { list-style: none; padding: 0; margin: .5rem 0 0; columns: 3; font-size: .85rem; color: var(--muted); } .todo span { display: inline-block; width: 2.2rem; } .todo li { break-inside: avoid; } @media (max-width: 640px) { .todo { columns: 1; } }
-  .note { margin: 1rem 0 0; }
+  .note { margin: 1rem 0 0; } .todo.one { columns: 1; } .todo.one span { width: 4.5rem; }
+  .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
+  .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
+  @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
   .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
 </head>
 <body>
@@ -63,7 +66,7 @@
 <a class="back" href="./">Math Magic packings</a>
 <h1>Longest loop that always goes to the nearest point</h1>
 <p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0515.html">May 2015</a><br>Length of the loop, longer is better.</p>
-<div class="view"><button data-v="all">All</button><button data-v="better">Better 14</button><button data-v="worse">Worse 2</button><button data-v="tie">Tie 41</button><button data-v="new">Not on his list 15</button></div>
+<div class="view"><button data-v="all">All</button><button data-v="better">Better 15</button><button data-v="worse">Worse 2</button><button data-v="tie">Tie 40</button><button data-v="new">Not on his list 15</button></div>
 <div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
 <div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-3.webp" loading="lazy" alt="3 points in a circle"><figcaption>3 points in a circle<span>2.59807 <small>(his 2.598)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -108,7 +111,7 @@
 <figure class="it" data-m="better" data-g="0.155775"><img src="img/0515/S-18.webp" loading="lazy" alt="18 points in a square"><figcaption>18 points in a square<span>9.73413 <small>(his 9.719)</small></span><b class="better">0.16% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.470736"><img src="img/0515/S-19.webp" loading="lazy" alt="19 points in a square"><figcaption>19 points in a square<span>9.98076 <small>(his 9.934)</small></span><b class="better">0.47% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.630427"><img src="img/0515/S-20.webp" loading="lazy" alt="20 points in a square"><figcaption>20 points in a square<span>10.18681 <small>(his 10.123)</small></span><b class="better">0.63% better</b></figcaption></figure>
-<figure class="it" data-m="better" data-g="0.149960"><img src="img/0515/S-21.webp" loading="lazy" alt="21 points in a square"><figcaption>21 points in a square<span>10.39456 <small>(his 10.379)</small></span><b class="better">0.15% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.241395"><img src="img/0515/S-21.webp" loading="lazy" alt="21 points in a square"><figcaption>21 points in a square<span>10.40405 <small>(his 10.379)</small></span><b class="better">0.24% better</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/S-22.webp" loading="lazy" alt="22 points in a square"><figcaption>22 points in a square<span>10.61582</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/S-23.webp" loading="lazy" alt="23 points in a square"><figcaption>23 points in a square<span>10.82431</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/S-24.webp" loading="lazy" alt="24 points in a square"><figcaption>24 points in a square<span>11.05160</span><b class="new">not on his list</b></figcaption></figure>
@@ -131,7 +134,7 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-17.webp" loading="lazy" alt="17 points in a triangle"><figcaption>17 points in a triangle<span>6.91774 <small>(his 6.917)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.015359"><img src="img/0515/T-18.webp" loading="lazy" alt="18 points in a triangle"><figcaption>18 points in a triangle<span>7.08508 <small>(his 7.084)</small></span><b class="better">0.015% better</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-19.webp" loading="lazy" alt="19 points in a triangle"><figcaption>19 points in a triangle<span>7.22572 <small>(his 7.225)</small></span><b class="tie">tie</b></figcaption></figure>
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-20.webp" loading="lazy" alt="20 points in a triangle"><figcaption>20 points in a triangle<span>7.35072 <small>(his 7.35)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.101683"><img src="img/0515/T-20.webp" loading="lazy" alt="20 points in a triangle"><figcaption>20 points in a triangle<span>7.35747 <small>(his 7.35)</small></span><b class="better">0.1% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.183845"><img src="img/0515/T-21.webp" loading="lazy" alt="21 points in a triangle"><figcaption>21 points in a triangle<span>7.49375 <small>(his 7.48)</small></span><b class="better">0.18% better</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/T-22.webp" loading="lazy" alt="22 points in a triangle"><figcaption>22 points in a triangle<span>7.61662</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/T-23.webp" loading="lazy" alt="23 points in a triangle"><figcaption>23 points in a triangle<span>7.77020</span><b class="new">not on his list</b></figcaption></figure>

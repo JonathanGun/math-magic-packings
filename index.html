@@ -55,7 +55,10 @@
   figure.tie img, figure.behind img { opacity: 1; } figure[hidden] { display: none; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; margin: 1rem 0; } @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
   .todo { list-style: none; padding: 0; margin: .5rem 0 0; columns: 3; font-size: .85rem; color: var(--muted); } .todo span { display: inline-block; width: 2.2rem; } .todo li { break-inside: avoid; } @media (max-width: 640px) { .todo { columns: 1; } }
-  .note { margin: 1rem 0 0; }
+  .note { margin: 1rem 0 0; } .todo.one { columns: 1; } .todo.one span { width: 4.5rem; }
+  .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
+  .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
+  @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
   .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
 </head>
 <body>
@@ -65,8 +68,19 @@
 <p class="lede">My packings for Erich Friedman's <a href="https://erich-friedman.github.io/mathmagic/">Math Magic</a>, his problem of the month, next to the best ones on his pages.</p>
 <h2>Latest</h2>
 <div class="grid">
+<a href="0515.html" style="text-decoration:none"><figure class="it" data-m="better" data-g="0.101683"><img src="img/0515/T-20.webp" loading="lazy" alt="20 points in a triangle"><figcaption>20 points in a triangle<span>7.35747 <small>(his 7.35)</small></span><b class="better">0.1% better</b><span>29 December 2026</span></figcaption></figure></a>
+<a href="0515.html" style="text-decoration:none"><figure class="it" data-m="better" data-g="0.241395"><img src="img/0515/S-21.webp" loading="lazy" alt="21 points in a square"><figcaption>21 points in a square<span>10.40405 <small>(his 10.379)</small></span><b class="better">0.24% better</b><span>29 December 2026</span></figcaption></figure></a>
+<a href="0314.html" style="text-decoration:none"><figure class="it" data-m="better" data-g="0.067237"><img src="img/0314/9-11.webp" loading="lazy" alt="9 of area 2, 11 of area 1"><figcaption>9 of area 2, 11 of area 1<span>5.76912 <small>(his 5.773)</small></span><b class="better">0.067% better</b><span>29 December 2026</span></figcaption></figure></a>
 <a href="0515.html" style="text-decoration:none"><figure class="it" data-m="better" data-g="0.155775"><img src="img/0515/S-18.webp" loading="lazy" alt="18 points in a square"><figcaption>18 points in a square<span>9.73413 <small>(his 9.719)</small></span><b class="better">0.16% better</b><span>29 December 2026</span></figcaption></figure></a>
 </div>
+<h2>Next</h2>
+<ul class="todo one">
+<li><span>May 2014</span> <a href="https://erich-friedman.github.io/mathmagic/0514.html">Packing a Square with 2 Sizes of Circles</a> <i class="c change">small change</i></li>
+<li><span>Sep 2017</span> <a href="https://erich-friedman.github.io/mathmagic/0917.html">Packing Squares Missing Corners</a> <i class="c change">small change</i></li>
+<li><span>Dec 2013</span> <a href="https://erich-friedman.github.io/mathmagic/1213.html">Packing Octagons</a> <i class="c change">small change</i></li>
+<li><span>Apr 2000</span> <a href="https://erich-friedman.github.io/mathmagic/0400.html">Packing Two Square Sizes</a> <i class="c change">small change</i></li>
+</ul>
+<p class="note">Months without packings yet: <i class="c next">next</i> planned, <i class="c ready">solver ready</i> my solver can run it, <i class="c change">small change</i> the solver needs an adjustment, <i class="c solver">new solver</i> none fits yet.</p>
 <h2>1998</h2>
 <ul class="todo">
 <li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1198.html">Divisor Chains</a></li>
@@ -92,12 +106,12 @@
 <li><span>Jan</span> <a href="https://erich-friedman.github.io/mathmagic/0100.html">Bracing Polygons</a></li>
 <li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0200.html">Adding Digits Pairwise</a></li>
 <li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0300.html">Longest Sokoban Games</a></li>
-<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0400.html">Packing Two Square Sizes</a></li>
+<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0400.html">Packing Two Square Sizes</a> <i class="c next">next</i> <i class="c change">small change</i></li>
 <li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0500.html">Counting Domino Tilings</a></li>
 <li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0600.html">Problems with L&#x27;s</a></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0700.html">Cayley Graphs of Sliding Puzzles</a></li>
 <li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0800.html">Friedman Numbers</a></li>
-<li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0900.html">Covering Squares</a></li>
+<li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0900.html">Covering Squares</a> <i class="c solver">new solver</i></li>
 <li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1000.html">Graphs with No 4-Cycles</a></li>
 <li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1100.html">Variants of Nim</a></li>
 <li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1200.html">Power Products</a></li>
@@ -122,7 +136,7 @@
 <li><span>Jan</span> <a href="https://erich-friedman.github.io/mathmagic/0102.html">Square Crosswords</a></li>
 <li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0202.html">Modular Sum Matrices</a></li>
 <li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0302.html">Minimal Critical Circuits</a></li>
-<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0402.html">Packing Consecutive L&#x27;s</a></li>
+<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0402.html">Packing Consecutive L&#x27;s</a> <i class="c arena">on MinMax Arena</i></li>
 <li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0502.html">Square Root Approximations</a></li>
 <li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0602.html">Diverse Square Tilings</a></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0702.html">Fair 2 Game Schedules</a></li>
@@ -138,7 +152,7 @@
 <li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0203.html">Home Plate Tilings</a></li>
 <li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0303.html">Triangular Polyhex Tilings</a></li>
 <li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0403.html">Efficient Stamps</a></li>
-<li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0503.html">Snake Squares</a></li>
+<li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0503.html">Snake Squares</a> <i class="c solver">new solver</i></li>
 <li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0603.html">Multiple Matrices</a></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0703.html">Stacking L&#x27;s</a></li>
 <li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0803.html">Squaring and Adding</a></li>
@@ -157,7 +171,7 @@
 <li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0304.html">Thunderball</a></li>
 <li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0404.html">Strobogrammatic Expressions</a></li>
 <li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0504.html">Digit Isogrids</a></li>
-<li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0604.html">Packing Aspect Ratio Rectangles</a></li>
+<li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0604.html">Packing Aspect Ratio Rectangles</a> <i class="c solver">new solver</i></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0704.html">Packing Sequences</a></li>
 <li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0804.html">Small Digit Approximations</a></li>
 <li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0904.html">Polypolyforms</a></li>
@@ -174,7 +188,7 @@
 <li><span>Jan</span> <a href="https://erich-friedman.github.io/mathmagic/0105.html">Ambiguous Products</a></li>
 <li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0205.html">Tiling Rectangles With U&#x27;s</a></li>
 <li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0305.html">Non-Attacking Bishops</a></li>
-<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0405.html">Areas of Rigid Tents</a></li>
+<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0405.html">Areas of Rigid Tents</a> <i class="c solver">new solver</i></li>
 <li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0505.html">Balanced Consecutive Tilings</a></li>
 <li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0605.html">Generalized Reptiles</a></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0705.html">No-Touch Tilings</a></li>
@@ -196,7 +210,7 @@
 <li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0906.html">Unique Path Puzzles</a></li>
 <li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1006.html">Tree-Like Buildings</a></li>
 <li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1106.html">Polyomino Addition</a></li>
-<li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1206.html">Polygon Triangulation</a></li>
+<li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1206.html">Polygon Triangulation</a> <i class="c solver">new solver</i></li>
 </ul>
 <h2>2007</h2>
 <ul class="todo">
@@ -221,8 +235,8 @@
 <ul class="todo">
 <li><span>Jan</span> <a href="https://erich-friedman.github.io/mathmagic/0108.html">Tiling Frames</a></li>
 <li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0308.html">N th Powers With N Digits</a></li>
-<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0408.html">Packing Pieces in Polyominoes</a></li>
-<li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0508.html">Fitting Inside Two Different Squares</a></li>
+<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0408.html">Packing Pieces in Polyominoes</a> <i class="c solver">new solver</i></li>
+<li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0508.html">Fitting Inside Two Different Squares</a> <i class="c solver">new solver</i></li>
 <li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0608.html">Power Problems</a></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0708.html">Uniquely Packed Regions</a></li>
 <li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0808.html">Number Grids</a></li>
@@ -254,10 +268,10 @@
 <ul class="todo">
 <li><span>Jan</span> <a href="https://erich-friedman.github.io/mathmagic/0110.html">Custom Poker Odds</a></li>
 <li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0210.html">Spaced Out Polyomino Tilings</a></li>
-<li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0310.html">Packing Two Shapes</a></li>
+<li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0310.html">Packing Two Shapes</a> <i class="c ready">solver ready</i> <i class="c tried">tried, no win yet</i></li>
 <li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0410.html">Strata and Ringed Tilings</a></li>
 <li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0510.html">Base Printer Errors</a></li>
-<li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0610.html">Packing Circles and Squares in Rectangles</a></li>
+<li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0610.html">Packing Circles and Squares in Rectangles</a> <i class="c solver">new solver</i></li>
 <li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0810.html">More Tiling Problems</a></li>
 <li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0910.html">Unique Math Puzzles</a></li>
 <li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1010.html">Square Sum Sets</a></li>
@@ -270,7 +284,7 @@
 </div>
 <p class="note">Not here yet</p>
 <ul class="todo">
-<li><span>Jan</span> <a href="https://erich-friedman.github.io/mathmagic/0111.html">Restricted Square Packing</a></li>
+<li><span>Jan</span> <a href="https://erich-friedman.github.io/mathmagic/0111.html">Restricted Square Packing</a> <i class="c solver">new solver</i></li>
 <li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0211.html">2 Player Games</a></li>
 <li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0411.html">Multi-Latin Square Packings</a></li>
 <li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0511.html">Iterating Two Functions</a></li>
@@ -291,12 +305,12 @@
 <p class="note">Not here yet</p>
 <ul class="todo">
 <li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0212.html">Ascending Tilings</a></li>
-<li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0312.html">Equal Pieces in Unequal Containers</a></li>
+<li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0312.html">Equal Pieces in Unequal Containers</a> <i class="c solver">new solver</i></li>
 <li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0412.html">Self-Reproducing Numbers</a></li>
-<li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0512.html">Filling Squares With Squares</a></li>
+<li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0512.html">Filling Squares With Squares</a> <i class="c change">small change</i></li>
 <li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0612.html">Unique Digit Equations</a></li>
 <li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0912.html">Eliminating Graphs</a></li>
-<li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1012.html">Packing Tuna and Soup Cans</a></li>
+<li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1012.html">Packing Tuna and Soup Cans</a> <i class="c solver">new solver</i></li>
 <li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1112.html">Shortest Games</a></li>
 <li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1212.html">Weight Puzzles</a></li>
 </ul>
@@ -307,7 +321,7 @@
 </div>
 <p class="note">Not here yet</p>
 <ul class="todo">
-<li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0213.html">Triangle Clusters</a></li>
+<li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0213.html">Triangle Clusters</a> <i class="c solver">new solver</i></li>
 <li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0313.html">Circles Covering Grid Rectangles</a></li>
 <li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0413.html">Repeating Chess Positions</a></li>
 <li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0513.html">Packing Different Digits</a></li>
@@ -316,43 +330,43 @@
 <li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0913.html">Tiling Enlargements</a></li>
 <li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1013.html">2-Regular Chess Positions</a></li>
 <li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1113.html">Approximating Resistances</a></li>
-<li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1213.html">Packing Octagons</a></li>
+<li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1213.html">Packing Octagons</a> <i class="c next">next</i> <i class="c change">small change</i></li>
 </ul>
 <h2>2014</h2>
 <div class="cards">
-<figure><a href="0314.html"><img src="img/0314/19-19.webp" loading="lazy" alt=""><figcaption><b>March 2014</b><br>Squares of area 1 and 2 in a square<span><b class="better">8 better</b> · <b class="tie">189 tie</b> · <b class="worse">14 worse</b></span></figcaption></a></figure>
+<figure><a href="0314.html"><img src="img/0314/19-19.webp" loading="lazy" alt=""><figcaption><b>March 2014</b><br>Squares of area 1 and 2 in a square<span><b class="better">9 better</b> · <b class="tie">190 tie</b> · <b class="worse">12 worse</b></span></figcaption></a></figure>
 </div>
 <p class="note">Not here yet</p>
 <ul class="todo">
 <li><span>Jan</span> <a href="https://erich-friedman.github.io/mathmagic/0114.html">Rigid Packings of Rectangles</a></li>
 <li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0214.html">Increasing and Decreasing Prime Grids</a></li>
 <li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0414.html">Approximating π and e with ln&#x27;s and √&#x27;s</a></li>
-<li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0514.html">Packing a Square with 2 Sizes of Circles</a></li>
+<li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0514.html">Packing a Square with 2 Sizes of Circles</a> <i class="c next">next</i> <i class="c change">small change</i></li>
 <li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0614.html">Faces of Polycubes</a></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0714.html">Cubes Filling Cubes</a></li>
-<li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0814.html">Rigid Points Inside a Square</a></li>
+<li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0814.html">Rigid Points Inside a Square</a> <i class="c solver">new solver</i></li>
 <li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0914.html">Equivalent Numerical Polyominoes</a></li>
 <li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1014.html">Smallest Square Overlaps</a></li>
-<li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1114.html">Packing Two Sizes of Triangles</a></li>
+<li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1114.html">Packing Two Sizes of Triangles</a> <i class="c ready">solver ready</i> <i class="c tried">tried, no win yet</i></li>
 <li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1214.html">Tiling Rectangles with Overlap</a></li>
 </ul>
 <h2>2015</h2>
 <div class="cards">
-<figure><a href="0515.html"><img src="img/0515/S-20.webp" loading="lazy" alt=""><figcaption><b>May 2015</b><br>Longest loop that always goes to the nearest point<span><b class="better">14 better</b> · <b class="tie">41 tie</b> · <b class="worse">2 worse</b></span></figcaption></a></figure>
+<figure><a href="0515.html"><img src="img/0515/S-20.webp" loading="lazy" alt=""><figcaption><b>May 2015</b><br>Longest loop that always goes to the nearest point<span><b class="better">15 better</b> · <b class="tie">40 tie</b> · <b class="worse">2 worse</b></span></figcaption></a></figure>
 <figure><a href="0915.html"><img src="img/0915/T-50.webp" loading="lazy" alt=""><figcaption><b>September 2015</b><br>Squares in polyominoes<span><b class="better">29 better</b> · <b class="tie">153 tie</b> · <b class="worse">10 worse</b></span></figcaption></a></figure>
+<figure><a href="1215.html"><img src="img/1215/A-9.webp" loading="lazy" alt=""><figcaption><b>December 2015</b><br>Squares of side or area 1 to n in two squares<span><b class="tie">16 tie</b> · <b class="worse">1 worse</b></span></figcaption></a></figure>
 </div>
 <p class="note">Not here yet</p>
 <ul class="todo">
 <li><span>Jan</span> <a href="https://erich-friedman.github.io/mathmagic/0115.html">Knight Life</a></li>
 <li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0215.html">Attacking a Constant Number of Vacant Squares</a></li>
 <li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0315.html">Touch Cycles</a></li>
-<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0415.html">Packing Hexagons and Triangles</a></li>
+<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0415.html">Packing Hexagons and Triangles</a> <i class="c ready">solver ready</i> <i class="c tried">tried, no win yet</i></li>
 <li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0615.html">Polyomino Barriers Creating n Paths</a></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0715.html">Equal Expressions from Consecutive Numbers</a></li>
-<li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0815.html">Packing Polylines</a></li>
+<li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0815.html">Packing Polylines</a> <i class="c solver">new solver</i></li>
 <li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1015.html">Triangle Strip Tilings</a></li>
 <li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1115.html">Power Indices</a></li>
-<li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1215.html">Packing Squares in Two Squares</a></li>
 </ul>
 <h2>2016</h2>
 <ul class="todo">
@@ -366,7 +380,7 @@
 <li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0816.html">Repeating Flash Cards</a></li>
 <li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0916.html">Queens Attacking Vacant Squares k Times</a></li>
 <li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1016.html">Two Types of Polyominoes Touching Certain Areas</a></li>
-<li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1116.html">Packing Two Sizes Of Hexagons</a></li>
+<li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1116.html">Packing Two Sizes Of Hexagons</a> <i class="c ready">solver ready</i> <i class="c tried">tried, no win yet</i></li>
 <li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1216.html">Equal Numbers of Adjacency Numbers</a></li>
 </ul>
 <h2>2017</h2>
@@ -382,9 +396,9 @@
 <li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0617.html">Planar Graphs with Linear Sums</a></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0717.html">Average Lattice Sets</a></li>
 <li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0817.html">Neighbor Sets of States</a></li>
-<li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0917.html">Packing Squares Missing Corners</a></li>
+<li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0917.html">Packing Squares Missing Corners</a> <i class="c next">next</i> <i class="c change">small change</i></li>
 <li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1017.html">Sums of Powers Oddities</a></li>
-<li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1117.html">Cutting Disks to Pack Two Disks</a></li>
+<li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1117.html">Cutting Disks to Pack Two Disks</a> <i class="c solver">new solver</i></li>
 <li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1217.html">Modeling Political Platforms</a></li>
 </ul>
 <h2>2018</h2>
@@ -393,10 +407,10 @@
 <li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0218.html">Close Prime Signatures</a></li>
 <li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0318.html">Primorial Problems</a></li>
 <li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0418.html">Packing Digits in Rectangles</a></li>
-<li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0518.html">N-ary Circle Trees</a></li>
+<li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0518.html">N-ary Circle Trees</a> <i class="c solver">new solver</i></li>
 <li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0618.html">Permutation Polynomials</a></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0718.html">Neighborly Squares</a></li>
-<li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0818.html">Covering Equal Squares with Consecutive Squares</a></li>
+<li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0818.html">Covering Equal Squares with Consecutive Squares</a> <i class="c solver">new solver</i></li>
 <li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0918.html">City Substitution Equations</a></li>
 <li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1018.html">Sum-Product Polyominoes</a></li>
 <li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1118.html">Skyline</a></li>
@@ -414,11 +428,11 @@
 <li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0519.html">Specific Touching of 1-, 2-, and 3-ominoes</a></li>
 <li><span>Jun</span> <a href="https://erich-friedman.github.io/mathmagic/0619.html">Anti-, Shifted-, and Paired Friedman Numbers</a></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0719.html">Multiplication Problems</a></li>
-<li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0819.html">Crossing a Pond</a></li>
+<li><span>Aug</span> <a href="https://erich-friedman.github.io/mathmagic/0819.html">Crossing a Pond</a> <i class="c solver">new solver</i></li>
 <li><span>Sep</span> <a href="https://erich-friedman.github.io/mathmagic/0919.html">Uniquely Labeled Equal Sum Planar Graphs</a></li>
 <li><span>Oct</span> <a href="https://erich-friedman.github.io/mathmagic/1019.html">Square Tilings with Adjacency Signatures</a></li>
 <li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1119.html">Polyomino Tilings with Adjacency Signatures</a></li>
-<li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1219.html">Product-Maximizing Packings</a></li>
+<li><span>Dec</span> <a href="https://erich-friedman.github.io/mathmagic/1219.html">Product-Maximizing Packings</a> <i class="c ready">solver ready</i> <i class="c tried">tried, no win yet</i></li>
 </ul>
 <h2>2020</h2>
 <div class="cards">
@@ -429,13 +443,13 @@
 <ul class="todo">
 <li><span>Feb</span> <a href="https://erich-friedman.github.io/mathmagic/0220.html">Tournaments to Sort Ability</a></li>
 <li><span>Mar</span> <a href="https://erich-friedman.github.io/mathmagic/0320.html">Leaky Pitcher Problem</a></li>
-<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0420.html">Packing Squares and Triangles</a></li>
+<li><span>Apr</span> <a href="https://erich-friedman.github.io/mathmagic/0420.html">Packing Squares and Triangles</a> <i class="c change">small change</i> <i class="c tried">tried, no win yet</i></li>
 <li><span>May</span> <a href="https://erich-friedman.github.io/mathmagic/0520.html">Packing Unions of Squares</a></li>
 <li><span>Jul</span> <a href="https://erich-friedman.github.io/mathmagic/0720.html">Long Replacement Puzzles</a></li>
 </ul>
 <h2>Links</h2>
 <p><a href="https://erich-friedman.github.io/mathmagic/">Math Magic</a><br><a href="https://jonathangun.github.io/friedman-packing-certificates/">Polygons in polygons</a><br><a href="https://jonathangun.github.io/packing-gallery/">Packing gallery</a></p>
-<footer>Updated 29 December 2026, 13:26</footer>
+<footer>Updated 29 December 2026, 13:51</footer>
 </main>
 </body>
 </html>
