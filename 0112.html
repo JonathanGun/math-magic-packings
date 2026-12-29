@@ -59,17 +59,20 @@
   .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
   .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
   @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
-  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }
+  section[hidden] { display: none; } section h2 small { font-weight: 400; margin-left: .5rem; text-transform: none; letter-spacing: 0; } .jump { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 1rem 0; font-size: .85rem; }</style>
 </head>
 <body>
 <main>
 <a class="back" href="./">Math Magic packings</a>
 <h1>Slices of a pizza in a square</h1>
 <p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0112.html">January 2012</a><br>Size of the container, smaller is better.</p>
+<nav class="jump"><a href="#g0">Slices of 1/2</a><a href="#g1">Slices of 1/3</a><a href="#g2">Slices of 1/4</a><a href="#g3">Slices of 1/5</a><a href="#g4">Slices of 1/6</a><a href="#g5">Slices of 1/7</a><a href="#g6">Slices of 1/8</a><a href="#g7">Slices of 1/9</a><a href="#g8">Slices of 1/10</a></nav>
 <div class="view"><button data-v="all">All</button><button data-v="better">Better 13</button><button data-v="tie">Tie 59</button><button data-v="new">Not on his list 36</button></div>
 <div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<section id="g0"><h2>Slices of 1/2<small><b class="better">2 better</b> · <b class="tie">6 tie</b> · <b class="new">4 not on his list</b></small></h2>
 <div class="grid all">
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/21.webp" loading="lazy" alt="1 slices of 1/2"><figcaption>1 slices of 1/2<span>1.70711 <small>(his 1.707)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/21.webp" loading="lazy" alt="1 slice of 1/2"><figcaption>1 slice of 1/2<span>1.70711 <small>(his 1.707)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/22.webp" loading="lazy" alt="2 slices of 1/2"><figcaption>2 slices of 1/2<span>2.00000 <small>(his 2)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/23.webp" loading="lazy" alt="3 slices of 1/2"><figcaption>3 slices of 1/2<span>2.41422 <small>(his 2.414)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/24.webp" loading="lazy" alt="4 slices of 1/2"><figcaption>4 slices of 1/2<span>2.72443 <small>(his 2.724)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -78,7 +81,14 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/27.webp" loading="lazy" alt="7 slices of 1/2"><figcaption>7 slices of 1/2<span>3.59944 <small>(his 3.599)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.009948"><img src="img/0112/28.webp" loading="lazy" alt="8 slices of 1/2"><figcaption>8 slices of 1/2<span>3.81863 <small>(his 3.819)</small></span><b class="better">0.0099% better</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/29.webp" loading="lazy" alt="9 slices of 1/2"><figcaption>9 slices of 1/2<span>4.00450</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/31.webp" loading="lazy" alt="1 slices of 1/3"><figcaption>1 slices of 1/3<span>1.25882 <small>(his 1.258)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/210.webp" loading="lazy" alt="10 slices of 1/2"><figcaption>10 slices of 1/2<span>4.22249</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/211.webp" loading="lazy" alt="11 slices of 1/2"><figcaption>11 slices of 1/2<span>4.43895</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/212.webp" loading="lazy" alt="12 slices of 1/2"><figcaption>12 slices of 1/2<span>4.62032</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g1"><h2>Slices of 1/3<small><b class="better">2 better</b> · <b class="tie">6 tie</b> · <b class="new">4 not on his list</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/31.webp" loading="lazy" alt="1 slice of 1/3"><figcaption>1 slice of 1/3<span>1.25882 <small>(his 1.258)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/32.webp" loading="lazy" alt="2 slices of 1/3"><figcaption>2 slices of 1/3<span>1.82288 <small>(his 1.822)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/33.webp" loading="lazy" alt="3 slices of 1/3"><figcaption>3 slices of 1/3<span>2.00000 <small>(his 2)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/34.webp" loading="lazy" alt="4 slices of 1/3"><figcaption>4 slices of 1/3<span>2.30970 <small>(his 2.309)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -87,7 +97,14 @@
 <figure class="it" data-m="better" data-g="0.844414"><img src="img/0112/37.webp" loading="lazy" alt="7 slices of 1/3"><figcaption>7 slices of 1/3<span>2.97368 <small>(his 2.999)</small></span><b class="better">0.84% better</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/38.webp" loading="lazy" alt="8 slices of 1/3"><figcaption>8 slices of 1/3<span>3.15471 <small>(his 3.154)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/39.webp" loading="lazy" alt="9 slices of 1/3"><figcaption>9 slices of 1/3<span>3.33232</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/41.webp" loading="lazy" alt="1 slices of 1/4"><figcaption>1 slices of 1/4<span>1.00000 <small>(his 1)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/310.webp" loading="lazy" alt="10 slices of 1/3"><figcaption>10 slices of 1/3<span>3.56001</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/311.webp" loading="lazy" alt="11 slices of 1/3"><figcaption>11 slices of 1/3<span>3.69809</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/312.webp" loading="lazy" alt="12 slices of 1/3"><figcaption>12 slices of 1/3<span>3.84382</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g2"><h2>Slices of 1/4<small><b class="better">1 better</b> · <b class="tie">7 tie</b> · <b class="new">4 not on his list</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/41.webp" loading="lazy" alt="1 slice of 1/4"><figcaption>1 slice of 1/4<span>1.00000 <small>(his 1)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/42.webp" loading="lazy" alt="2 slices of 1/4"><figcaption>2 slices of 1/4<span>1.41422 <small>(his 1.414)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/43.webp" loading="lazy" alt="3 slices of 1/4"><figcaption>3 slices of 1/4<span>1.70711 <small>(his 1.707)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/44.webp" loading="lazy" alt="4 slices of 1/4"><figcaption>4 slices of 1/4<span>1.94295 <small>(his 1.942)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -96,7 +113,14 @@
 <figure class="it" data-m="better" data-g="1.834986"><img src="img/0112/47.webp" loading="lazy" alt="7 slices of 1/4"><figcaption>7 slices of 1/4<span>2.54641 <small>(his 2.594)</small></span><b class="better">1.8% better</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/48.webp" loading="lazy" alt="8 slices of 1/4"><figcaption>8 slices of 1/4<span>2.69937 <small>(his 2.699)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/49.webp" loading="lazy" alt="9 slices of 1/4"><figcaption>9 slices of 1/4<span>2.81061</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/51.webp" loading="lazy" alt="1 slices of 1/5"><figcaption>1 slices of 1/5<span>0.98769 <small>(his 0.987)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/410.webp" loading="lazy" alt="10 slices of 1/4"><figcaption>10 slices of 1/4<span>2.97103</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/411.webp" loading="lazy" alt="11 slices of 1/4"><figcaption>11 slices of 1/4<span>3.10845</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/412.webp" loading="lazy" alt="12 slices of 1/4"><figcaption>12 slices of 1/4<span>3.24287</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g3"><h2>Slices of 1/5<small><b class="better">2 better</b> · <b class="tie">6 tie</b> · <b class="new">4 not on his list</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/51.webp" loading="lazy" alt="1 slice of 1/5"><figcaption>1 slice of 1/5<span>0.98769 <small>(his 0.987)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/52.webp" loading="lazy" alt="2 slices of 1/5"><figcaption>2 slices of 1/5<span>1.41422 <small>(his 1.414)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/53.webp" loading="lazy" alt="3 slices of 1/5"><figcaption>3 slices of 1/5<span>1.67373 <small>(his 1.673)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/54.webp" loading="lazy" alt="4 slices of 1/5"><figcaption>4 slices of 1/5<span>1.72655 <small>(his 1.726)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -105,7 +129,14 @@
 <figure class="it" data-m="better" data-g="0.317776"><img src="img/0112/57.webp" loading="lazy" alt="7 slices of 1/5"><figcaption>7 slices of 1/5<span>2.32360 <small>(his 2.331)</small></span><b class="better">0.32% better</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/58.webp" loading="lazy" alt="8 slices of 1/5"><figcaption>8 slices of 1/5<span>2.43920 <small>(his 2.439)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/59.webp" loading="lazy" alt="9 slices of 1/5"><figcaption>9 slices of 1/5<span>2.59879</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/61.webp" loading="lazy" alt="1 slices of 1/6"><figcaption>1 slices of 1/6<span>0.96593 <small>(his 0.965)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/510.webp" loading="lazy" alt="10 slices of 1/5"><figcaption>10 slices of 1/5<span>2.72010</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/511.webp" loading="lazy" alt="11 slices of 1/5"><figcaption>11 slices of 1/5<span>2.84507</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/512.webp" loading="lazy" alt="12 slices of 1/5"><figcaption>12 slices of 1/5<span>2.95721</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g4"><h2>Slices of 1/6<small><b class="better">1 better</b> · <b class="tie">7 tie</b> · <b class="new">4 not on his list</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/61.webp" loading="lazy" alt="1 slice of 1/6"><figcaption>1 slice of 1/6<span>0.96593 <small>(his 0.965)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/62.webp" loading="lazy" alt="2 slices of 1/6"><figcaption>2 slices of 1/6<span>1.24487 <small>(his 1.244)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/63.webp" loading="lazy" alt="3 slices of 1/6"><figcaption>3 slices of 1/6<span>1.49194 <small>(his 1.491)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/64.webp" loading="lazy" alt="4 slices of 1/6"><figcaption>4 slices of 1/6<span>1.57736 <small>(his 1.577)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -114,7 +145,14 @@
 <figure class="it" data-m="better" data-g="0.067455"><img src="img/0112/67.webp" loading="lazy" alt="7 slices of 1/6"><figcaption>7 slices of 1/6<span>2.09459 <small>(his 2.096)</small></span><b class="better">0.067% better</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/68.webp" loading="lazy" alt="8 slices of 1/6"><figcaption>8 slices of 1/6<span>2.18702 <small>(his 2.187)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/69.webp" loading="lazy" alt="9 slices of 1/6"><figcaption>9 slices of 1/6<span>2.37107</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/71.webp" loading="lazy" alt="1 slices of 1/7"><figcaption>1 slices of 1/7<span>0.94389 <small>(his 0.943)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/610.webp" loading="lazy" alt="10 slices of 1/6"><figcaption>10 slices of 1/6<span>2.46570</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/611.webp" loading="lazy" alt="11 slices of 1/6"><figcaption>11 slices of 1/6<span>2.57489</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/612.webp" loading="lazy" alt="12 slices of 1/6"><figcaption>12 slices of 1/6<span>2.68800</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g5"><h2>Slices of 1/7<small><b class="better">1 better</b> · <b class="tie">7 tie</b> · <b class="new">4 not on his list</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/71.webp" loading="lazy" alt="1 slice of 1/7"><figcaption>1 slice of 1/7<span>0.94389 <small>(his 0.943)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/72.webp" loading="lazy" alt="2 slices of 1/7"><figcaption>2 slices of 1/7<span>1.10908 <small>(his 1.109)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/73.webp" loading="lazy" alt="3 slices of 1/7"><figcaption>3 slices of 1/7<span>1.34100 <small>(his 1.34)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/74.webp" loading="lazy" alt="4 slices of 1/7"><figcaption>4 slices of 1/7<span>1.48158 <small>(his 1.481)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -123,7 +161,14 @@
 <figure class="it" data-m="better" data-g="0.125401"><img src="img/0112/77.webp" loading="lazy" alt="7 slices of 1/7"><figcaption>7 slices of 1/7<span>1.93757 <small>(his 1.94)</small></span><b class="better">0.13% better</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/78.webp" loading="lazy" alt="8 slices of 1/7"><figcaption>8 slices of 1/7<span>2.02199 <small>(his 2.021)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/79.webp" loading="lazy" alt="9 slices of 1/7"><figcaption>9 slices of 1/7<span>2.16604</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/81.webp" loading="lazy" alt="1 slices of 1/8"><figcaption>1 slices of 1/8<span>0.92388 <small>(his 0.923)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/710.webp" loading="lazy" alt="10 slices of 1/7"><figcaption>10 slices of 1/7<span>2.27511</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/711.webp" loading="lazy" alt="11 slices of 1/7"><figcaption>11 slices of 1/7<span>2.37448</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/712.webp" loading="lazy" alt="12 slices of 1/7"><figcaption>12 slices of 1/7<span>2.47571</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g6"><h2>Slices of 1/8<small><b class="better">2 better</b> · <b class="tie">6 tie</b> · <b class="new">4 not on his list</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/81.webp" loading="lazy" alt="1 slice of 1/8"><figcaption>1 slice of 1/8<span>0.92388 <small>(his 0.923)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/82.webp" loading="lazy" alt="2 slices of 1/8"><figcaption>2 slices of 1/8<span>1.00000 <small>(his 1)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/83.webp" loading="lazy" alt="3 slices of 1/8"><figcaption>3 slices of 1/8<span>1.20711 <small>(his 1.207)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/84.webp" loading="lazy" alt="4 slices of 1/8"><figcaption>4 slices of 1/8<span>1.39807 <small>(his 1.398)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -132,7 +177,14 @@
 <figure class="it" data-m="better" data-g="0.196825"><img src="img/0112/87.webp" loading="lazy" alt="7 slices of 1/8"><figcaption>7 slices of 1/8<span>1.78249 <small>(his 1.786)</small></span><b class="better">0.2% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.338976"><img src="img/0112/88.webp" loading="lazy" alt="8 slices of 1/8"><figcaption>8 slices of 1/8<span>1.90851 <small>(his 1.915)</small></span><b class="better">0.34% better</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/89.webp" loading="lazy" alt="9 slices of 1/8"><figcaption>9 slices of 1/8<span>1.99193</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/91.webp" loading="lazy" alt="1 slices of 1/9"><figcaption>1 slices of 1/9<span>0.90631 <small>(his 0.906)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/810.webp" loading="lazy" alt="10 slices of 1/8"><figcaption>10 slices of 1/8<span>2.06483</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/811.webp" loading="lazy" alt="11 slices of 1/8"><figcaption>11 slices of 1/8<span>2.17332</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/812.webp" loading="lazy" alt="12 slices of 1/8"><figcaption>12 slices of 1/8<span>2.27615</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g7"><h2>Slices of 1/9<small><b class="better">2 better</b> · <b class="tie">6 tie</b> · <b class="new">4 not on his list</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/91.webp" loading="lazy" alt="1 slice of 1/9"><figcaption>1 slice of 1/9<span>0.90631 <small>(his 0.906)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/92.webp" loading="lazy" alt="2 slices of 1/9"><figcaption>2 slices of 1/9<span>0.99620 <small>(his 0.996)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/93.webp" loading="lazy" alt="3 slices of 1/9"><figcaption>3 slices of 1/9<span>1.16607 <small>(his 1.166)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/94.webp" loading="lazy" alt="4 slices of 1/9"><figcaption>4 slices of 1/9<span>1.28282 <small>(his 1.282)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -141,7 +193,14 @@
 <figure class="it" data-m="better" data-g="0.597945"><img src="img/0112/97.webp" loading="lazy" alt="7 slices of 1/9"><figcaption>7 slices of 1/9<span>1.69382 <small>(his 1.704)</small></span><b class="better">0.6% better</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/98.webp" loading="lazy" alt="8 slices of 1/9"><figcaption>8 slices of 1/9<span>1.79815 <small>(his 1.798)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/99.webp" loading="lazy" alt="9 slices of 1/9"><figcaption>9 slices of 1/9<span>1.89641</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/101.webp" loading="lazy" alt="1 slices of 1/10"><figcaption>1 slices of 1/10<span>0.89101 <small>(his 0.891)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/910.webp" loading="lazy" alt="10 slices of 1/9"><figcaption>10 slices of 1/9<span>1.97998</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/911.webp" loading="lazy" alt="11 slices of 1/9"><figcaption>11 slices of 1/9<span>2.06783</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/912.webp" loading="lazy" alt="12 slices of 1/9"><figcaption>12 slices of 1/9<span>2.15433</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g8"><h2>Slices of 1/10<small><b class="tie">8 tie</b> · <b class="new">4 not on his list</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/101.webp" loading="lazy" alt="1 slice of 1/10"><figcaption>1 slice of 1/10<span>0.89101 <small>(his 0.891)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/102.webp" loading="lazy" alt="2 slices of 1/10"><figcaption>2 slices of 1/10<span>0.98769 <small>(his 0.987)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/103.webp" loading="lazy" alt="3 slices of 1/10"><figcaption>3 slices of 1/10<span>1.10823 <small>(his 1.108)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/104.webp" loading="lazy" alt="4 slices of 1/10"><figcaption>4 slices of 1/10<span>1.18471 <small>(his 1.184)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -150,40 +209,17 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/107.webp" loading="lazy" alt="7 slices of 1/10"><figcaption>7 slices of 1/10<span>1.59427 <small>(his 1.594)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/108.webp" loading="lazy" alt="8 slices of 1/10"><figcaption>8 slices of 1/10<span>1.68120 <small>(his 1.681)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/109.webp" loading="lazy" alt="9 slices of 1/10"><figcaption>9 slices of 1/10<span>1.80079</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/210.webp" loading="lazy" alt="10 slices of 1/2"><figcaption>10 slices of 1/2<span>4.22249</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/211.webp" loading="lazy" alt="11 slices of 1/2"><figcaption>11 slices of 1/2<span>4.43895</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/212.webp" loading="lazy" alt="12 slices of 1/2"><figcaption>12 slices of 1/2<span>4.62032</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/310.webp" loading="lazy" alt="10 slices of 1/3"><figcaption>10 slices of 1/3<span>3.56001</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/311.webp" loading="lazy" alt="11 slices of 1/3"><figcaption>11 slices of 1/3<span>3.69809</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/312.webp" loading="lazy" alt="12 slices of 1/3"><figcaption>12 slices of 1/3<span>3.84382</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/410.webp" loading="lazy" alt="10 slices of 1/4"><figcaption>10 slices of 1/4<span>2.97103</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/411.webp" loading="lazy" alt="11 slices of 1/4"><figcaption>11 slices of 1/4<span>3.10845</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/412.webp" loading="lazy" alt="12 slices of 1/4"><figcaption>12 slices of 1/4<span>3.24287</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/510.webp" loading="lazy" alt="10 slices of 1/5"><figcaption>10 slices of 1/5<span>2.72010</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/511.webp" loading="lazy" alt="11 slices of 1/5"><figcaption>11 slices of 1/5<span>2.84507</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/512.webp" loading="lazy" alt="12 slices of 1/5"><figcaption>12 slices of 1/5<span>2.95721</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/610.webp" loading="lazy" alt="10 slices of 1/6"><figcaption>10 slices of 1/6<span>2.46570</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/611.webp" loading="lazy" alt="11 slices of 1/6"><figcaption>11 slices of 1/6<span>2.57489</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/612.webp" loading="lazy" alt="12 slices of 1/6"><figcaption>12 slices of 1/6<span>2.68800</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/710.webp" loading="lazy" alt="10 slices of 1/7"><figcaption>10 slices of 1/7<span>2.27511</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/711.webp" loading="lazy" alt="11 slices of 1/7"><figcaption>11 slices of 1/7<span>2.37448</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/712.webp" loading="lazy" alt="12 slices of 1/7"><figcaption>12 slices of 1/7<span>2.47571</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/810.webp" loading="lazy" alt="10 slices of 1/8"><figcaption>10 slices of 1/8<span>2.06483</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/811.webp" loading="lazy" alt="11 slices of 1/8"><figcaption>11 slices of 1/8<span>2.17332</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/812.webp" loading="lazy" alt="12 slices of 1/8"><figcaption>12 slices of 1/8<span>2.27615</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/910.webp" loading="lazy" alt="10 slices of 1/9"><figcaption>10 slices of 1/9<span>1.97998</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/911.webp" loading="lazy" alt="11 slices of 1/9"><figcaption>11 slices of 1/9<span>2.06783</span><b class="new">not on his list</b></figcaption></figure>
-<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/912.webp" loading="lazy" alt="12 slices of 1/9"><figcaption>12 slices of 1/9<span>2.15433</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/1010.webp" loading="lazy" alt="10 slices of 1/10"><figcaption>10 slices of 1/10<span>1.86234</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/1011.webp" loading="lazy" alt="11 slices of 1/10"><figcaption>11 slices of 1/10<span>1.95743</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/1012.webp" loading="lazy" alt="12 slices of 1/10"><figcaption>12 slices of 1/10<span>2.03113</span><b class="new">not on his list</b></figcaption></figure>
 </div>
+</section>
 <footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0112.html">His page</a></footer>
 </main><script>
-const its=[...document.querySelectorAll('.it')],grid=document.querySelector('.grid.all');let on='all';
-function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+const its=[...document.querySelectorAll('.it')],secs=[...document.querySelectorAll('section')].map(s=>[s,[...s.querySelectorAll('.it')]]);let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);secs.forEach(([s,a])=>s.hidden=a.every(f=>f.hidden));document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
 document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
-const o=document.getElementById('o');o.onchange=()=>{const s=o.value;grid.append(...(s?[...its].sort((a,b)=>b.dataset.g-a.dataset.g):its))};o.onchange();show();
+const o=document.getElementById('o');o.onchange=()=>{const v=o.value;secs.forEach(([s,a])=>s.querySelector('.grid').append(...(v?[...a].sort((x,y)=>y.dataset.g-x.dataset.g):a)))};o.onchange();show();
 </script>
 </body>
 </html>

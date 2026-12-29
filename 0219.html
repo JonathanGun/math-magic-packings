@@ -59,26 +59,37 @@
   .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
   .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
   @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
-  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }
+  section[hidden] { display: none; } section h2 small { font-weight: 400; margin-left: .5rem; text-transform: none; letter-spacing: 0; } .jump { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 1rem 0; font-size: .85rem; }</style>
 </head>
 <body>
 <main>
 <a class="back" href="./">Math Magic packings</a>
 <h1>Golden rectangles and squares</h1>
 <p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0219.html">February 2019</a><br>Size of the container, smaller is better.</p>
+<nav class="jump"><a href="#g0">Golden rectangles in a golden rectangle</a><a href="#g1">Golden rectangles in a square</a><a href="#g2">Unit squares in a golden rectangle</a></nav>
 <div class="view"><button data-v="all">All</button><button data-v="better">Better 9</button><button data-v="worse">Worse 7</button><button data-v="tie">Tie 43</button></div>
 <div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<section id="g0"><h2>Golden rectangles in a golden rectangle<small><b class="worse">2 worse</b> · <b class="tie">2 tie</b></small></h2>
 <div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0219/pp11.webp" loading="lazy" alt="11 golden rectangles in a golden rectangle"><figcaption>11 golden rectangles in a golden rectangle<span>3.47214 <small>(his 3.472)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-3.434422"><img src="img/0219/pp18.webp" loading="lazy" alt="18 golden rectangles in a golden rectangle"><figcaption>18 golden rectangles in a golden rectangle<span>4.47458 <small>(his 4.326)</small></span><b class="worse">3.4% worse</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0219/pp27.webp" loading="lazy" alt="27 golden rectangles in a golden rectangle"><figcaption>27 golden rectangles in a golden rectangle<span>5.32701 <small>(his 5.326)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-2.506302"><img src="img/0219/pp41.webp" loading="lazy" alt="41 golden rectangles in a golden rectangle"><figcaption>41 golden rectangles in a golden rectangle<span>6.72647 <small>(his 6.562)</small></span><b class="worse">2.5% worse</b></figcaption></figure>
+</div>
+</section>
+<section id="g1"><h2>Golden rectangles in a square<small><b class="better">1 better</b> · <b class="worse">2 worse</b> · <b class="tie">2 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0219/ps8.webp" loading="lazy" alt="8 golden rectangles in a square"><figcaption>8 golden rectangles in a square<span>3.61804 <small>(his 3.618)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0219/ps13.webp" loading="lazy" alt="13 golden rectangles in a square"><figcaption>13 golden rectangles in a square<span>4.85411 <small>(his 4.854)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-3.434422"><img src="img/0219/ps29.webp" loading="lazy" alt="29 golden rectangles in a square"><figcaption>29 golden rectangles in a square<span>7.24041 <small>(his 7)</small></span><b class="worse">3.4% worse</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-2.814746"><img src="img/0219/ps43.webp" loading="lazy" alt="43 golden rectangles in a square"><figcaption>43 golden rectangles in a square<span>8.86058 <small>(his 8.618)</small></span><b class="worse">2.8% worse</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="1.578931"><img src="img/0219/ps50.webp" loading="lazy" alt="50 golden rectangles in a square"><figcaption>50 golden rectangles in a square<span>9.09017 <small>(his 9.236)</small></span><b class="better">1.6% better</b></figcaption></figure>
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0219/sp1.webp" loading="lazy" alt="1 unit squares in a golden rectangle"><figcaption>1 unit squares in a golden rectangle<span>1.00000 <small>(his 1)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g2"><h2>Unit squares in a golden rectangle<small><b class="better">8 better</b> · <b class="worse">3 worse</b> · <b class="tie">39 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0219/sp1.webp" loading="lazy" alt="1 unit square in a golden rectangle"><figcaption>1 unit square in a golden rectangle<span>1.00000 <small>(his 1)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0219/sp2.webp" loading="lazy" alt="2 unit squares in a golden rectangle"><figcaption>2 unit squares in a golden rectangle<span>1.23607 <small>(his 1.236)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0219/sp3.webp" loading="lazy" alt="3 unit squares in a golden rectangle"><figcaption>3 unit squares in a golden rectangle<span>1.85411 <small>(his 1.854)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0219/sp4.webp" loading="lazy" alt="4 unit squares in a golden rectangle"><figcaption>4 unit squares in a golden rectangle<span>2.00000 <small>(his 2)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -129,12 +140,13 @@
 <figure class="it" data-m="better" data-g="0.973214"><img src="img/0219/sp49.webp" loading="lazy" alt="49 unit squares in a golden rectangle"><figcaption>49 unit squares in a golden rectangle<span>5.94161 <small>(his 6)</small></span><b class="better">0.97% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.326570"><img src="img/0219/sp50.webp" loading="lazy" alt="50 unit squares in a golden rectangle"><figcaption>50 unit squares in a golden rectangle<span>5.98041 <small>(his 6)</small></span><b class="better">0.33% better</b></figcaption></figure>
 </div>
+</section>
 <footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0219.html">His page</a></footer>
 </main><script>
-const its=[...document.querySelectorAll('.it')],grid=document.querySelector('.grid.all');let on='all';
-function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+const its=[...document.querySelectorAll('.it')],secs=[...document.querySelectorAll('section')].map(s=>[s,[...s.querySelectorAll('.it')]]);let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);secs.forEach(([s,a])=>s.hidden=a.every(f=>f.hidden));document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
 document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
-const o=document.getElementById('o');o.onchange=()=>{const s=o.value;grid.append(...(s?[...its].sort((a,b)=>b.dataset.g-a.dataset.g):its))};o.onchange();show();
+const o=document.getElementById('o');o.onchange=()=>{const v=o.value;secs.forEach(([s,a])=>s.querySelector('.grid').append(...(v?[...a].sort((x,y)=>y.dataset.g-x.dataset.g):a)))};o.onchange();show();
 </script>
 </body>
 </html>

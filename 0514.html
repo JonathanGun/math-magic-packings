@@ -59,15 +59,18 @@
   .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
   .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
   @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
-  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }
+  section[hidden] { display: none; } section h2 small { font-weight: 400; margin-left: .5rem; text-transform: none; letter-spacing: 0; } .jump { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 1rem 0; font-size: .85rem; }</style>
 </head>
 <body>
 <main>
 <a class="back" href="./">Math Magic packings</a>
 <h1>Two sizes of circle in a square</h1>
 <p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0514.html">May 2014</a><br>Part of the square covered by the circles, bigger is better.</p>
+<nav class="jump"><a href="#g0">1 + n circles</a><a href="#g1">2 + n circles</a><a href="#g2">3 + n circles</a><a href="#g3">4 + n circles</a><a href="#g4">5 + n circles</a><a href="#g5">6 + n circles</a><a href="#g6">7 + n circles</a><a href="#g7">8 + n circles</a><a href="#g8">9 + n circles</a></nav>
 <div class="view"><button data-v="all">All</button><button data-v="better">Better 21</button><button data-v="worse">Worse 7</button><button data-v="tie">Tie 37</button><button data-v="new">Not on his list 12</button></div>
 <div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<section id="g0"><h2>1 + n circles<small><b class="tie">8 tie</b> · <b class="new">4 not on his list</b></small></h2>
 <div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/1-1.webp" loading="lazy" alt="1 + 1 circles in a square"><figcaption>1 + 1 circles in a square<span>0.80851 <small>(his 0.808)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/1-2.webp" loading="lazy" alt="1 + 2 circles in a square"><figcaption>1 + 2 circles in a square<span>0.83163 <small>(his 0.831)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -81,6 +84,10 @@
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/1-10.webp" loading="lazy" alt="1 + 10 circles in a square"><figcaption>1 + 10 circles in a square<span>0.88236</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/1-11.webp" loading="lazy" alt="1 + 11 circles in a square"><figcaption>1 + 11 circles in a square<span>0.89205</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/1-12.webp" loading="lazy" alt="1 + 12 circles in a square"><figcaption>1 + 12 circles in a square<span>0.90175</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g1"><h2>2 + n circles<small><b class="better">2 better</b> · <b class="tie">6 tie</b> · <b class="new">3 not on his list</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/2-2.webp" loading="lazy" alt="2 + 2 circles in a square"><figcaption>2 + 2 circles in a square<span>0.81742 <small>(his 0.817)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/2-3.webp" loading="lazy" alt="2 + 3 circles in a square"><figcaption>2 + 3 circles in a square<span>0.73311 <small>(his 0.733)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/2-4.webp" loading="lazy" alt="2 + 4 circles in a square"><figcaption>2 + 4 circles in a square<span>0.80994 <small>(his 0.809)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -92,6 +99,10 @@
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/2-10.webp" loading="lazy" alt="2 + 10 circles in a square"><figcaption>2 + 10 circles in a square<span>0.78014</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/2-11.webp" loading="lazy" alt="2 + 11 circles in a square"><figcaption>2 + 11 circles in a square<span>0.77524</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/2-12.webp" loading="lazy" alt="2 + 12 circles in a square"><figcaption>2 + 12 circles in a square<span>0.79143</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g2"><h2>3 + n circles<small><b class="better">1 better</b> · <b class="tie">7 tie</b> · <b class="new">2 not on his list</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/3-3.webp" loading="lazy" alt="3 + 3 circles in a square"><figcaption>3 + 3 circles in a square<span>0.75890 <small>(his 0.758)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/3-4.webp" loading="lazy" alt="3 + 4 circles in a square"><figcaption>3 + 4 circles in a square<span>0.82221 <small>(his 0.822)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/3-5.webp" loading="lazy" alt="3 + 5 circles in a square"><figcaption>3 + 5 circles in a square<span>0.78099 <small>(his 0.78)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -102,6 +113,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/3-10.webp" loading="lazy" alt="3 + 10 circles in a square"><figcaption>3 + 10 circles in a square<span>0.80269 <small>(his 0.802)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/3-11.webp" loading="lazy" alt="3 + 11 circles in a square"><figcaption>3 + 11 circles in a square<span>0.79977</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/3-12.webp" loading="lazy" alt="3 + 12 circles in a square"><figcaption>3 + 12 circles in a square<span>0.81671</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g3"><h2>4 + n circles<small><b class="better">1 better</b> · <b class="tie">7 tie</b> · <b class="new">1 not on his list</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/4-4.webp" loading="lazy" alt="4 + 4 circles in a square"><figcaption>4 + 4 circles in a square<span>0.83448 <small>(his 0.834)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/4-5.webp" loading="lazy" alt="4 + 5 circles in a square"><figcaption>4 + 5 circles in a square<span>0.84675 <small>(his 0.846)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/4-6.webp" loading="lazy" alt="4 + 6 circles in a square"><figcaption>4 + 6 circles in a square<span>0.85902 <small>(his 0.859)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -111,6 +126,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/4-10.webp" loading="lazy" alt="4 + 10 circles in a square"><figcaption>4 + 10 circles in a square<span>0.84381 <small>(his 0.843)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.177577"><img src="img/0514/4-11.webp" loading="lazy" alt="4 + 11 circles in a square"><figcaption>4 + 11 circles in a square<span>0.84950 <small>(his 0.848)</small></span><b class="better">0.18% better</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/4-12.webp" loading="lazy" alt="4 + 12 circles in a square"><figcaption>4 + 12 circles in a square<span>0.85475</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g4"><h2>5 + n circles<small><b class="better">2 better</b> · <b class="tie">6 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="better" data-g="4.105831"><img src="img/0514/5-5.webp" loading="lazy" alt="5 + 5 circles in a square"><figcaption>5 + 5 circles in a square<span>0.79432 <small>(his 0.763)</small></span><b class="better">4.1% better</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/5-6.webp" loading="lazy" alt="5 + 6 circles in a square"><figcaption>5 + 6 circles in a square<span>0.78165 <small>(his 0.781)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/5-7.webp" loading="lazy" alt="5 + 7 circles in a square"><figcaption>5 + 7 circles in a square<span>0.79963 <small>(his 0.799)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -119,6 +138,10 @@
 <figure class="it" data-m="better" data-g="0.506439"><img src="img/0514/5-10.webp" loading="lazy" alt="5 + 10 circles in a square"><figcaption>5 + 10 circles in a square<span>0.80405 <small>(his 0.8)</small></span><b class="better">0.51% better</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/5-11.webp" loading="lazy" alt="5 + 11 circles in a square"><figcaption>5 + 11 circles in a square<span>0.81316 <small>(his 0.813)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/5-12.webp" loading="lazy" alt="5 + 12 circles in a square"><figcaption>5 + 12 circles in a square<span>0.82583 <small>(his 0.825)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g5"><h2>6 + n circles<small><b class="better">6 better</b> · <b class="worse">1 worse</b> · <b class="tie">1 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="better" data-g="1.614237"><img src="img/0514/6-6.webp" loading="lazy" alt="6 + 6 circles in a square"><figcaption>6 + 6 circles in a square<span>0.78344 <small>(his 0.771)</small></span><b class="better">1.6% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="1.174240"><img src="img/0514/6-7.webp" loading="lazy" alt="6 + 7 circles in a square"><figcaption>6 + 7 circles in a square<span>0.79219 <small>(his 0.783)</small></span><b class="better">1.2% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="2.235483"><img src="img/0514/6-8.webp" loading="lazy" alt="6 + 8 circles in a square"><figcaption>6 + 8 circles in a square<span>0.82095 <small>(his 0.803)</small></span><b class="better">2.2% better</b></figcaption></figure>
@@ -127,6 +150,10 @@
 <figure class="it" data-m="better" data-g="1.769337"><img src="img/0514/6-11.webp" loading="lazy" alt="6 + 11 circles in a square"><figcaption>6 + 11 circles in a square<span>0.82636 <small>(his 0.812)</small></span><b class="better">1.8% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.282613"><img src="img/0514/6-12.webp" loading="lazy" alt="6 + 12 circles in a square"><figcaption>6 + 12 circles in a square<span>0.83435 <small>(his 0.832)</small></span><b class="better">0.28% better</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.150998"><img src="img/0514/6-13.webp" loading="lazy" alt="6 + 13 circles in a square"><figcaption>6 + 13 circles in a square<span>0.81976 <small>(his 0.821)</small></span><b class="worse">0.15% worse</b></figcaption></figure>
+</div>
+</section>
+<section id="g6"><h2>7 + n circles<small><b class="better">6 better</b> · <b class="worse">2 worse</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="better" data-g="2.074807"><img src="img/0514/7-7.webp" loading="lazy" alt="7 + 7 circles in a square"><figcaption>7 + 7 circles in a square<span>0.80639 <small>(his 0.79)</small></span><b class="better">2.1% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="1.061688"><img src="img/0514/7-8.webp" loading="lazy" alt="7 + 8 circles in a square"><figcaption>7 + 8 circles in a square<span>0.82365 <small>(his 0.815)</small></span><b class="better">1.1% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.134758"><img src="img/0514/7-9.webp" loading="lazy" alt="7 + 9 circles in a square"><figcaption>7 + 9 circles in a square<span>0.82410 <small>(his 0.823)</small></span><b class="better">0.13% better</b></figcaption></figure>
@@ -135,6 +162,10 @@
 <figure class="it" data-m="better" data-g="0.374279"><img src="img/0514/7-12.webp" loading="lazy" alt="7 + 12 circles in a square"><figcaption>7 + 12 circles in a square<span>0.80801 <small>(his 0.805)</small></span><b class="better">0.37% better</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.045225"><img src="img/0514/7-13.webp" loading="lazy" alt="7 + 13 circles in a square"><figcaption>7 + 13 circles in a square<span>0.81163 <small>(his 0.812)</small></span><b class="worse">0.045% worse</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.466712"><img src="img/0514/7-14.webp" loading="lazy" alt="7 + 14 circles in a square"><figcaption>7 + 14 circles in a square<span>0.81517 <small>(his 0.819)</small></span><b class="worse">0.47% worse</b></figcaption></figure>
+</div>
+</section>
+<section id="g7"><h2>8 + n circles<small><b class="better">3 better</b> · <b class="worse">4 worse</b> · <b class="tie">1 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/8-8.webp" loading="lazy" alt="8 + 8 circles in a square"><figcaption>8 + 8 circles in a square<span>0.82754 <small>(his 0.827)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-1.188154"><img src="img/0514/8-9.webp" loading="lazy" alt="8 + 9 circles in a square"><figcaption>8 + 9 circles in a square<span>0.82903 <small>(his 0.839)</small></span><b class="worse">1.2% worse</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.671470"><img src="img/0514/8-10.webp" loading="lazy" alt="8 + 10 circles in a square"><figcaption>8 + 10 circles in a square<span>0.82047 <small>(his 0.815)</small></span><b class="better">0.67% better</b></figcaption></figure>
@@ -143,16 +174,21 @@
 <figure class="it" data-m="worse" data-g="-0.199488"><img src="img/0514/8-13.webp" loading="lazy" alt="8 + 13 circles in a square"><figcaption>8 + 13 circles in a square<span>0.82135 <small>(his 0.823)</small></span><b class="worse">0.2% worse</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-1.051208"><img src="img/0514/8-14.webp" loading="lazy" alt="8 + 14 circles in a square"><figcaption>8 + 14 circles in a square<span>0.82127 <small>(his 0.83)</small></span><b class="worse">1.1% worse</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-1.726454"><img src="img/0514/8-15.webp" loading="lazy" alt="8 + 15 circles in a square"><figcaption>8 + 15 circles in a square<span>0.82254 <small>(his 0.837)</small></span><b class="worse">1.7% worse</b></figcaption></figure>
+</div>
+</section>
+<section id="g8"><h2>9 + n circles<small><b class="tie">1 tie</b> · <b class="new">2 not on his list</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0514/9-9.webp" loading="lazy" alt="9 + 9 circles in a square"><figcaption>9 + 9 circles in a square<span>0.83448 <small>(his 0.834)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/9-10.webp" loading="lazy" alt="9 + 10 circles in a square"><figcaption>9 + 10 circles in a square<span>0.83993</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0514/9-11.webp" loading="lazy" alt="9 + 11 circles in a square"><figcaption>9 + 11 circles in a square<span>0.84539</span><b class="new">not on his list</b></figcaption></figure>
 </div>
+</section>
 <footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0514.html">His page</a></footer>
 </main><script>
-const its=[...document.querySelectorAll('.it')],grid=document.querySelector('.grid.all');let on='all';
-function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+const its=[...document.querySelectorAll('.it')],secs=[...document.querySelectorAll('section')].map(s=>[s,[...s.querySelectorAll('.it')]]);let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);secs.forEach(([s,a])=>s.hidden=a.every(f=>f.hidden));document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
 document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
-const o=document.getElementById('o');o.onchange=()=>{const s=o.value;grid.append(...(s?[...its].sort((a,b)=>b.dataset.g-a.dataset.g):its))};o.onchange();show();
+const o=document.getElementById('o');o.onchange=()=>{const v=o.value;secs.forEach(([s,a])=>s.querySelector('.grid').append(...(v?[...a].sort((x,y)=>y.dataset.g-x.dataset.g):a)))};o.onchange();show();
 </script>
 </body>
 </html>

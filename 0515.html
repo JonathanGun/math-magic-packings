@@ -59,15 +59,18 @@
   .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
   .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
   @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
-  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }
+  section[hidden] { display: none; } section h2 small { font-weight: 400; margin-left: .5rem; text-transform: none; letter-spacing: 0; } .jump { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 1rem 0; font-size: .85rem; }</style>
 </head>
 <body>
 <main>
 <a class="back" href="./">Math Magic packings</a>
 <h1>Longest loop that always goes to the nearest point</h1>
 <p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0515.html">May 2015</a><br>Length of the loop, longer is better.</p>
+<nav class="jump"><a href="#g0">Points in a circle</a><a href="#g1">Points in a square</a><a href="#g2">Points in a triangle</a></nav>
 <div class="view"><button data-v="all">All</button><button data-v="better">Better 15</button><button data-v="worse">Worse 2</button><button data-v="tie">Tie 40</button><button data-v="new">Not on his list 15</button></div>
 <div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<section id="g0"><h2>Points in a circle<small><b class="better">5 better</b> · <b class="tie">14 tie</b> · <b class="new">5 not on his list</b></small></h2>
 <div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-3.webp" loading="lazy" alt="3 points in a circle"><figcaption>3 points in a circle<span>2.59807 <small>(his 2.598)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-4.webp" loading="lazy" alt="4 points in a circle"><figcaption>4 points in a circle<span>3.23238 <small>(his 3.232)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -93,6 +96,10 @@
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/C-24.webp" loading="lazy" alt="24 points in a circle"><figcaption>24 points in a circle<span>8.56881</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/C-25.webp" loading="lazy" alt="25 points in a circle"><figcaption>25 points in a circle<span>8.73177</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/C-26.webp" loading="lazy" alt="26 points in a circle"><figcaption>26 points in a circle<span>8.89707</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g1"><h2>Points in a square<small><b class="better">7 better</b> · <b class="worse">2 worse</b> · <b class="tie">10 tie</b> · <b class="new">5 not on his list</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-3.webp" loading="lazy" alt="3 points in a square"><figcaption>3 points in a square<span>3.41421 <small>(his 3.414)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-4.webp" loading="lazy" alt="4 points in a square"><figcaption>4 points in a square<span>4.21681 <small>(his 4.216)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-5.webp" loading="lazy" alt="5 points in a square"><figcaption>5 points in a square<span>4.93185 <small>(his 4.931)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -117,6 +124,10 @@
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/S-24.webp" loading="lazy" alt="24 points in a square"><figcaption>24 points in a square<span>11.05160</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/S-25.webp" loading="lazy" alt="25 points in a square"><figcaption>25 points in a square<span>11.25192</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/S-26.webp" loading="lazy" alt="26 points in a square"><figcaption>26 points in a square<span>11.42791</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+</section>
+<section id="g2"><h2>Points in a triangle<small><b class="better">3 better</b> · <b class="tie">16 tie</b> · <b class="new">5 not on his list</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-3.webp" loading="lazy" alt="3 points in a triangle"><figcaption>3 points in a triangle<span>3.00000 <small>(his 3)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-4.webp" loading="lazy" alt="4 points in a triangle"><figcaption>4 points in a triangle<span>3.36602 <small>(his 3.366)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-5.webp" loading="lazy" alt="5 points in a triangle"><figcaption>5 points in a triangle<span>3.86602 <small>(his 3.866)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -142,12 +153,13 @@
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/T-25.webp" loading="lazy" alt="25 points in a triangle"><figcaption>25 points in a triangle<span>8.08446</span><b class="new">not on his list</b></figcaption></figure>
 <figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/T-26.webp" loading="lazy" alt="26 points in a triangle"><figcaption>26 points in a triangle<span>8.22371</span><b class="new">not on his list</b></figcaption></figure>
 </div>
+</section>
 <footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0515.html">His page</a></footer>
 </main><script>
-const its=[...document.querySelectorAll('.it')],grid=document.querySelector('.grid.all');let on='all';
-function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+const its=[...document.querySelectorAll('.it')],secs=[...document.querySelectorAll('section')].map(s=>[s,[...s.querySelectorAll('.it')]]);let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);secs.forEach(([s,a])=>s.hidden=a.every(f=>f.hidden));document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
 document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
-const o=document.getElementById('o');o.onchange=()=>{const s=o.value;grid.append(...(s?[...its].sort((a,b)=>b.dataset.g-a.dataset.g):its))};o.onchange();show();
+const o=document.getElementById('o');o.onchange=()=>{const v=o.value;secs.forEach(([s,a])=>s.querySelector('.grid').append(...(v?[...a].sort((x,y)=>y.dataset.g-x.dataset.g):a)))};o.onchange();show();
 </script>
 </body>
 </html>

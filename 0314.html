@@ -59,15 +59,18 @@
   .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
   .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
   @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
-  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }
+  section[hidden] { display: none; } section h2 small { font-weight: 400; margin-left: .5rem; text-transform: none; letter-spacing: 0; } .jump { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 1rem 0; font-size: .85rem; }</style>
 </head>
 <body>
 <main>
 <a class="back" href="./">Math Magic packings</a>
 <h1>Squares of area 1 and 2 in a square</h1>
 <p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0314.html">March 2014</a><br>Size of the container, smaller is better.</p>
+<nav class="jump"><a href="#g0">1 of area 2</a><a href="#g1">2 of area 2</a><a href="#g2">3 of area 2</a><a href="#g3">4 of area 2</a><a href="#g4">5 of area 2</a><a href="#g5">6 of area 2</a><a href="#g6">7 of area 2</a><a href="#g7">8 of area 2</a><a href="#g8">9 of area 2</a><a href="#g9">10 of area 2</a><a href="#g10">11 of area 2</a><a href="#g11">12 of area 2</a><a href="#g12">13 of area 2</a><a href="#g13">14 of area 2</a><a href="#g14">15 of area 2</a><a href="#g15">16 of area 2</a><a href="#g16">17 of area 2</a><a href="#g17">18 of area 2</a><a href="#g18">19 of area 2</a><a href="#g19">20 of area 2</a></nav>
 <div class="view"><button data-v="all">All</button><button data-v="better">Better 9</button><button data-v="worse">Worse 10</button><button data-v="tie">Tie 192</button></div>
 <div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<section id="g0"><h2>1 of area 2<small><b class="tie">14 tie</b></small></h2>
 <div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/1-1.webp" loading="lazy" alt="1 of area 2, 1 of area 1"><figcaption>1 of area 2, 1 of area 1<span>2.41422 <small>(his 2.41421)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/1-4.webp" loading="lazy" alt="1 of area 2, 4 of area 1"><figcaption>1 of area 2, 4 of area 1<span>2.99961 <small>(his 2.999)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -83,6 +86,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/1-17.webp" loading="lazy" alt="1 of area 2, 17 of area 1"><figcaption>1 of area 2, 17 of area 1<span>4.83989 <small>(his 4.839)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/1-18.webp" loading="lazy" alt="1 of area 2, 18 of area 1"><figcaption>1 of area 2, 18 of area 1<span>4.96284 <small>(his 4.962)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/1-19.webp" loading="lazy" alt="1 of area 2, 19 of area 1"><figcaption>1 of area 2, 19 of area 1<span>5.00000 <small>(his 5)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g1"><h2>2 of area 2<small><b class="tie">10 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/2-3.webp" loading="lazy" alt="2 of area 2, 3 of area 1"><figcaption>2 of area 2, 3 of area 1<span>3.00000 <small>(his 3)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/2-4.webp" loading="lazy" alt="2 of area 2, 4 of area 1"><figcaption>2 of area 2, 4 of area 1<span>3.41422 <small>(his 3.41421)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/2-8.webp" loading="lazy" alt="2 of area 2, 8 of area 1"><figcaption>2 of area 2, 8 of area 1<span>3.88321 <small>(his 3.883)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -93,6 +100,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/2-16.webp" loading="lazy" alt="2 of area 2, 16 of area 1"><figcaption>2 of area 2, 16 of area 1<span>4.88655 <small>(his 4.886)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/2-17.webp" loading="lazy" alt="2 of area 2, 17 of area 1"><figcaption>2 of area 2, 17 of area 1<span>5.00000 <small>(his 5)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/2-20.webp" loading="lazy" alt="2 of area 2, 20 of area 1"><figcaption>2 of area 2, 20 of area 1<span>5.35071 <small>(his 5.35)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g2"><h2>3 of area 2<small><b class="tie">13 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/3-2.webp" loading="lazy" alt="3 of area 2, 2 of area 1"><figcaption>3 of area 2, 2 of area 1<span>3.41387 <small>(his 3.413)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/3-3.webp" loading="lazy" alt="3 of area 2, 3 of area 1"><figcaption>3 of area 2, 3 of area 1<span>3.41422 <small>(his 3.41421)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/3-5.webp" loading="lazy" alt="3 of area 2, 5 of area 1"><figcaption>3 of area 2, 5 of area 1<span>3.77124 <small>(his 3.77124)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -106,6 +117,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/3-16.webp" loading="lazy" alt="3 of area 2, 16 of area 1"><figcaption>3 of area 2, 16 of area 1<span>5.00000 <small>(his 5)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/3-18.webp" loading="lazy" alt="3 of area 2, 18 of area 1"><figcaption>3 of area 2, 18 of area 1<span>5.29742 <small>(his 5.297)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/3-19.webp" loading="lazy" alt="3 of area 2, 19 of area 1"><figcaption>3 of area 2, 19 of area 1<span>5.41422 <small>(his 5.41421)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g3"><h2>4 of area 2<small><b class="tie">12 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/4-1.webp" loading="lazy" alt="4 of area 2, 1 of area 1"><figcaption>4 of area 2, 1 of area 1<span>3.53554 <small>(his 3.53553)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/4-2.webp" loading="lazy" alt="4 of area 2, 2 of area 1"><figcaption>4 of area 2, 2 of area 1<span>3.82833 <small>(his 3.828)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/4-3.webp" loading="lazy" alt="4 of area 2, 3 of area 1"><figcaption>4 of area 2, 3 of area 1<span>3.82843 <small>(his 3.82843)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -118,6 +133,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/4-14.webp" loading="lazy" alt="4 of area 2, 14 of area 1"><figcaption>4 of area 2, 14 of area 1<span>5.00000 <small>(his 5)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/4-17.webp" loading="lazy" alt="4 of area 2, 17 of area 1"><figcaption>4 of area 2, 17 of area 1<span>5.34611 <small>(his 5.346)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/4-18.webp" loading="lazy" alt="4 of area 2, 18 of area 1"><figcaption>4 of area 2, 18 of area 1<span>5.41422 <small>(his 5.41421)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g4"><h2>5 of area 2<small><b class="tie">12 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/5-1.webp" loading="lazy" alt="5 of area 2, 1 of area 1"><figcaption>5 of area 2, 1 of area 1<span>3.88562 <small>(his 3.88562)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/5-2.webp" loading="lazy" alt="5 of area 2, 2 of area 1"><figcaption>5 of area 2, 2 of area 1<span>3.88784 <small>(his 3.887)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/5-5.webp" loading="lazy" alt="5 of area 2, 5 of area 1"><figcaption>5 of area 2, 5 of area 1<span>4.24265 <small>(his 4.24264)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -130,6 +149,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/5-16.webp" loading="lazy" alt="5 of area 2, 16 of area 1"><figcaption>5 of area 2, 16 of area 1<span>5.41422 <small>(his 5.41421)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/5-19.webp" loading="lazy" alt="5 of area 2, 19 of area 1"><figcaption>5 of area 2, 19 of area 1<span>5.76500 <small>(his 5.764)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/5-20.webp" loading="lazy" alt="5 of area 2, 20 of area 1"><figcaption>5 of area 2, 20 of area 1<span>5.82843 <small>(his 5.82843)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g5"><h2>6 of area 2<small><b class="tie">10 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/6-5.webp" loading="lazy" alt="6 of area 2, 5 of area 1"><figcaption>6 of area 2, 5 of area 1<span>4.41422 <small>(his 4.41421)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/6-6.webp" loading="lazy" alt="6 of area 2, 6 of area 1"><figcaption>6 of area 2, 6 of area 1<span>4.67619 <small>(his 4.676)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/6-7.webp" loading="lazy" alt="6 of area 2, 7 of area 1"><figcaption>6 of area 2, 7 of area 1<span>4.82502 <small>(his 4.825)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -140,6 +163,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/6-17.webp" loading="lazy" alt="6 of area 2, 17 of area 1"><figcaption>6 of area 2, 17 of area 1<span>5.65686 <small>(his 5.65685)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/6-18.webp" loading="lazy" alt="6 of area 2, 18 of area 1"><figcaption>6 of area 2, 18 of area 1<span>5.82843 <small>(his 5.82843)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/6-20.webp" loading="lazy" alt="6 of area 2, 20 of area 1"><figcaption>6 of area 2, 20 of area 1<span>5.88330 <small>(his 5.883)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g6"><h2>7 of area 2<small><b class="tie">11 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/7-3.webp" loading="lazy" alt="7 of area 2, 3 of area 1"><figcaption>7 of area 2, 3 of area 1<span>4.41422 <small>(his 4.41421)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/7-4.webp" loading="lazy" alt="7 of area 2, 4 of area 1"><figcaption>7 of area 2, 4 of area 1<span>4.74265 <small>(his 4.74264)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/7-5.webp" loading="lazy" alt="7 of area 2, 5 of area 1"><figcaption>7 of area 2, 5 of area 1<span>4.82843 <small>(his 4.82843)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -151,6 +178,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/7-17.webp" loading="lazy" alt="7 of area 2, 17 of area 1"><figcaption>7 of area 2, 17 of area 1<span>5.82843 <small>(his 5.82843)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/7-19.webp" loading="lazy" alt="7 of area 2, 19 of area 1"><figcaption>7 of area 2, 19 of area 1<span>5.95417 <small>(his 5.954)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/7-20.webp" loading="lazy" alt="7 of area 2, 20 of area 1"><figcaption>7 of area 2, 20 of area 1<span>6.14983 <small>(his 6.149)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g7"><h2>8 of area 2<small><b class="tie">12 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/8-2.webp" loading="lazy" alt="8 of area 2, 2 of area 1"><figcaption>8 of area 2, 2 of area 1<span>4.82773 <small>(his 4.827)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/8-3.webp" loading="lazy" alt="8 of area 2, 3 of area 1"><figcaption>8 of area 2, 3 of area 1<span>4.82843 <small>(his 4.82843)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/8-5.webp" loading="lazy" alt="8 of area 2, 5 of area 1"><figcaption>8 of area 2, 5 of area 1<span>5.03214 <small>(his 5.032)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -163,6 +194,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/8-18.webp" loading="lazy" alt="8 of area 2, 18 of area 1"><figcaption>8 of area 2, 18 of area 1<span>6.00000 <small>(his 6)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/8-19.webp" loading="lazy" alt="8 of area 2, 19 of area 1"><figcaption>8 of area 2, 19 of area 1<span>6.21598 <small>(his 6.215)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/8-20.webp" loading="lazy" alt="8 of area 2, 20 of area 1"><figcaption>8 of area 2, 20 of area 1<span>6.24265 <small>(his 6.24264)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g8"><h2>9 of area 2<small><b class="better">1 better</b> · <b class="tie">9 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/9-1.webp" loading="lazy" alt="9 of area 2, 1 of area 1"><figcaption>9 of area 2, 1 of area 1<span>4.94975 <small>(his 4.94975)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/9-2.webp" loading="lazy" alt="9 of area 2, 2 of area 1"><figcaption>9 of area 2, 2 of area 1<span>5.11910 <small>(his 5.119)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/9-3.webp" loading="lazy" alt="9 of area 2, 3 of area 1"><figcaption>9 of area 2, 3 of area 1<span>5.21990 <small>(his 5.219)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -173,6 +208,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/9-15.webp" loading="lazy" alt="9 of area 2, 15 of area 1"><figcaption>9 of area 2, 15 of area 1<span>6.08576 <small>(his 6.085)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/9-16.webp" loading="lazy" alt="9 of area 2, 16 of area 1"><figcaption>9 of area 2, 16 of area 1<span>6.20143 <small>(his 6.201)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/9-17.webp" loading="lazy" alt="9 of area 2, 17 of area 1"><figcaption>9 of area 2, 17 of area 1<span>6.24265 <small>(his 6.24264)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g9"><h2>10 of area 2<small><b class="better">1 better</b> · <b class="tie">10 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/10-5.webp" loading="lazy" alt="10 of area 2, 5 of area 1"><figcaption>10 of area 2, 5 of area 1<span>5.29813 <small>(his 5.298)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/10-6.webp" loading="lazy" alt="10 of area 2, 6 of area 1"><figcaption>10 of area 2, 6 of area 1<span>5.30206 <small>(his 5.302)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/10-7.webp" loading="lazy" alt="10 of area 2, 7 of area 1"><figcaption>10 of area 2, 7 of area 1<span>5.56825 <small>(his 5.568)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -184,6 +223,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/10-17.webp" loading="lazy" alt="10 of area 2, 17 of area 1"><figcaption>10 of area 2, 17 of area 1<span>6.30206 <small>(his 6.302)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/10-18.webp" loading="lazy" alt="10 of area 2, 18 of area 1"><figcaption>10 of area 2, 18 of area 1<span>6.41422 <small>(his 6.41421)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/10-20.webp" loading="lazy" alt="10 of area 2, 20 of area 1"><figcaption>10 of area 2, 20 of area 1<span>6.65686 <small>(his 6.65685)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g10"><h2>11 of area 2<small><b class="better">1 better</b> · <b class="tie">12 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/11-2.webp" loading="lazy" alt="11 of area 2, 2 of area 1"><figcaption>11 of area 2, 2 of area 1<span>5.51922 <small>(his 5.519)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/11-3.webp" loading="lazy" alt="11 of area 2, 3 of area 1"><figcaption>11 of area 2, 3 of area 1<span>5.53554 <small>(his 5.53553)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/11-4.webp" loading="lazy" alt="11 of area 2, 4 of area 1"><figcaption>11 of area 2, 4 of area 1<span>5.55867 <small>(his 5.558)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -197,12 +240,20 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/11-17.webp" loading="lazy" alt="11 of area 2, 17 of area 1"><figcaption>11 of area 2, 17 of area 1<span>6.56050 <small>(his 6.56)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/11-18.webp" loading="lazy" alt="11 of area 2, 18 of area 1"><figcaption>11 of area 2, 18 of area 1<span>6.65686 <small>(his 6.65685)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/11-20.webp" loading="lazy" alt="11 of area 2, 20 of area 1"><figcaption>11 of area 2, 20 of area 1<span>6.82843 <small>(his 6.82843)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g11"><h2>12 of area 2<small><b class="worse">2 worse</b> · <b class="tie">4 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/12-6.webp" loading="lazy" alt="12 of area 2, 6 of area 1"><figcaption>12 of area 2, 6 of area 1<span>5.82843 <small>(his 5.82843)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/12-10.webp" loading="lazy" alt="12 of area 2, 10 of area 1"><figcaption>12 of area 2, 10 of area 1<span>6.24265 <small>(his 6.24264)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.408022"><img src="img/0314/12-15.webp" loading="lazy" alt="12 of area 2, 15 of area 1"><figcaption>12 of area 2, 15 of area 1<span>6.55163 <small>(his 6.525)</small></span><b class="worse">0.41% worse</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/12-16.webp" loading="lazy" alt="12 of area 2, 16 of area 1"><figcaption>12 of area 2, 16 of area 1<span>6.65686 <small>(his 6.65685)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.018356"><img src="img/0314/12-18.webp" loading="lazy" alt="12 of area 2, 18 of area 1"><figcaption>12 of area 2, 18 of area 1<span>6.75424 <small>(his 6.753)</small></span><b class="worse">0.018% worse</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/12-19.webp" loading="lazy" alt="12 of area 2, 19 of area 1"><figcaption>12 of area 2, 19 of area 1<span>6.82843 <small>(his 6.82843)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g12"><h2>13 of area 2<small><b class="better">1 better</b> · <b class="worse">1 worse</b> · <b class="tie">7 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/13-5.webp" loading="lazy" alt="13 of area 2, 5 of area 1"><figcaption>13 of area 2, 5 of area 1<span>5.82843 <small>(his 5.82843)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/13-6.webp" loading="lazy" alt="13 of area 2, 6 of area 1"><figcaption>13 of area 2, 6 of area 1<span>6.09040 <small>(his 6.09)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/13-7.webp" loading="lazy" alt="13 of area 2, 7 of area 1"><figcaption>13 of area 2, 7 of area 1<span>6.20138 <small>(his 6.201)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -212,6 +263,10 @@
 <figure class="it" data-m="worse" data-g="-0.108886"><img src="img/0314/13-17.webp" loading="lazy" alt="13 of area 2, 17 of area 1"><figcaption>13 of area 2, 17 of area 1<span>6.82843 <small>(his 6.821)</small></span><b class="worse">0.11% worse</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/13-18.webp" loading="lazy" alt="13 of area 2, 18 of area 1"><figcaption>13 of area 2, 18 of area 1<span>6.82843 <small>(his 6.82843)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/13-20.webp" loading="lazy" alt="13 of area 2, 20 of area 1"><figcaption>13 of area 2, 20 of area 1<span>7.07107 <small>(his 7.07107)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g13"><h2>14 of area 2<small><b class="better">1 better</b> · <b class="worse">2 worse</b> · <b class="tie">8 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/14-3.webp" loading="lazy" alt="14 of area 2, 3 of area 1"><figcaption>14 of area 2, 3 of area 1<span>5.82843 <small>(his 5.82843)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/14-4.webp" loading="lazy" alt="14 of area 2, 4 of area 1"><figcaption>14 of area 2, 4 of area 1<span>6.15686 <small>(his 6.15685)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/14-5.webp" loading="lazy" alt="14 of area 2, 5 of area 1"><figcaption>14 of area 2, 5 of area 1<span>6.24265 <small>(his 6.24264)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -223,6 +278,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/14-16.webp" loading="lazy" alt="14 of area 2, 16 of area 1"><figcaption>14 of area 2, 16 of area 1<span>6.82843 <small>(his 6.82843)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/14-18.webp" loading="lazy" alt="14 of area 2, 18 of area 1"><figcaption>14 of area 2, 18 of area 1<span>7.07107 <small>(his 7.07107)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/14-20.webp" loading="lazy" alt="14 of area 2, 20 of area 1"><figcaption>14 of area 2, 20 of area 1<span>7.24265 <small>(his 7.24264)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g14"><h2>15 of area 2<small><b class="better">1 better</b> · <b class="worse">1 worse</b> · <b class="tie">9 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/15-2.webp" loading="lazy" alt="15 of area 2, 2 of area 1"><figcaption>15 of area 2, 2 of area 1<span>6.24199 <small>(his 6.241)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/15-3.webp" loading="lazy" alt="15 of area 2, 3 of area 1"><figcaption>15 of area 2, 3 of area 1<span>6.24265 <small>(his 6.24264)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/15-5.webp" loading="lazy" alt="15 of area 2, 5 of area 1"><figcaption>15 of area 2, 5 of area 1<span>6.36397 <small>(his 6.36396)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -234,6 +293,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/15-14.webp" loading="lazy" alt="15 of area 2, 14 of area 1"><figcaption>15 of area 2, 14 of area 1<span>6.82843 <small>(his 6.82843)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/15-15.webp" loading="lazy" alt="15 of area 2, 15 of area 1"><figcaption>15 of area 2, 15 of area 1<span>7.07107 <small>(his 7.07107)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/15-18.webp" loading="lazy" alt="15 of area 2, 18 of area 1"><figcaption>15 of area 2, 18 of area 1<span>7.24265 <small>(his 7.24264)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g15"><h2>16 of area 2<small><b class="better">1 better</b> · <b class="tie">8 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/16-1.webp" loading="lazy" alt="16 of area 2, 1 of area 1"><figcaption>16 of area 2, 1 of area 1<span>6.36397 <small>(his 6.36396)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/16-2.webp" loading="lazy" alt="16 of area 2, 2 of area 1"><figcaption>16 of area 2, 2 of area 1<span>6.43882 <small>(his 6.438)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/16-3.webp" loading="lazy" alt="16 of area 2, 3 of area 1"><figcaption>16 of area 2, 3 of area 1<span>6.53554 <small>(his 6.535)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -243,6 +306,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/16-14.webp" loading="lazy" alt="16 of area 2, 14 of area 1"><figcaption>16 of area 2, 14 of area 1<span>7.07107 <small>(his 7.07107)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/16-17.webp" loading="lazy" alt="16 of area 2, 17 of area 1"><figcaption>16 of area 2, 17 of area 1<span>7.24265 <small>(his 7.24264)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/16-20.webp" loading="lazy" alt="16 of area 2, 20 of area 1"><figcaption>16 of area 2, 20 of area 1<span>7.59342 <small>(his 7.593)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g16"><h2>17 of area 2<small><b class="worse">1 worse</b> · <b class="tie">8 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/17-1.webp" loading="lazy" alt="17 of area 2, 1 of area 1"><figcaption>17 of area 2, 1 of area 1<span>6.63317 <small>(his 6.63316)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/17-2.webp" loading="lazy" alt="17 of area 2, 2 of area 1"><figcaption>17 of area 2, 2 of area 1<span>6.65686 <small>(his 6.65685)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/17-9.webp" loading="lazy" alt="17 of area 2, 9 of area 1"><figcaption>17 of area 2, 9 of area 1<span>6.82273 <small>(his 6.822)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -252,6 +319,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/17-14.webp" loading="lazy" alt="17 of area 2, 14 of area 1"><figcaption>17 of area 2, 14 of area 1<span>7.24265 <small>(his 7.24264)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.351956"><img src="img/0314/17-19.webp" loading="lazy" alt="17 of area 2, 19 of area 1"><figcaption>17 of area 2, 19 of area 1<span>7.65686 <small>(his 7.63)</small></span><b class="worse">0.35% worse</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/17-20.webp" loading="lazy" alt="17 of area 2, 20 of area 1"><figcaption>17 of area 2, 20 of area 1<span>7.65686 <small>(his 7.65685)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g17"><h2>18 of area 2<small><b class="worse">1 worse</b> · <b class="tie">8 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/18-6.webp" loading="lazy" alt="18 of area 2, 6 of area 1"><figcaption>18 of area 2, 6 of area 1<span>6.82165 <small>(his 6.821)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/18-7.webp" loading="lazy" alt="18 of area 2, 7 of area 1"><figcaption>18 of area 2, 7 of area 1<span>6.87227 <small>(his 6.872)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/18-8.webp" loading="lazy" alt="18 of area 2, 8 of area 1"><figcaption>18 of area 2, 8 of area 1<span>7.01360 <small>(his 7.013)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -261,6 +332,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/18-12.webp" loading="lazy" alt="18 of area 2, 12 of area 1"><figcaption>18 of area 2, 12 of area 1<span>7.24265 <small>(his 7.24264)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.612877"><img src="img/0314/18-15.webp" loading="lazy" alt="18 of area 2, 15 of area 1"><figcaption>18 of area 2, 15 of area 1<span>7.54496 <small>(his 7.499)</small></span><b class="worse">0.61% worse</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/18-16.webp" loading="lazy" alt="18 of area 2, 16 of area 1"><figcaption>18 of area 2, 16 of area 1<span>7.65686 <small>(his 7.65685)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g18"><h2>19 of area 2<small><b class="better">1 better</b> · <b class="tie">11 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/19-1.webp" loading="lazy" alt="19 of area 2, 1 of area 1"><figcaption>19 of area 2, 1 of area 1<span>6.91091 <small>(his 6.91)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/19-2.webp" loading="lazy" alt="19 of area 2, 2 of area 1"><figcaption>19 of area 2, 2 of area 1<span>6.92251 <small>(his 6.922)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/19-3.webp" loading="lazy" alt="19 of area 2, 3 of area 1"><figcaption>19 of area 2, 3 of area 1<span>6.99019 <small>(his 6.99019)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -273,6 +348,10 @@
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/19-14.webp" loading="lazy" alt="19 of area 2, 14 of area 1"><figcaption>19 of area 2, 14 of area 1<span>7.65686 <small>(his 7.65685)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="1.263385"><img src="img/0314/19-19.webp" loading="lazy" alt="19 of area 2, 19 of area 1"><figcaption>19 of area 2, 19 of area 1<span>7.71627 <small>(his 7.815)</small></span><b class="better">1.3% better</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/19-20.webp" loading="lazy" alt="19 of area 2, 20 of area 1"><figcaption>19 of area 2, 20 of area 1<span>7.82843 <small>(his 7.82843)</small></span><b class="tie">tie</b></figcaption></figure>
+</div>
+</section>
+<section id="g19"><h2>20 of area 2<small><b class="better">1 better</b> · <b class="worse">2 worse</b> · <b class="tie">4 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="worse" data-g="-0.956798"><img src="img/0314/20-8.webp" loading="lazy" alt="20 of area 2, 8 of area 1"><figcaption>20 of area 2, 8 of area 1<span>7.24265 <small>(his 7.174)</small></span><b class="worse">0.96% worse</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/20-9.webp" loading="lazy" alt="20 of area 2, 9 of area 1"><figcaption>20 of area 2, 9 of area 1<span>7.24265 <small>(his 7.24264)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.059134"><img src="img/0314/20-11.webp" loading="lazy" alt="20 of area 2, 11 of area 1"><figcaption>20 of area 2, 11 of area 1<span>7.58851 <small>(his 7.593)</small></span><b class="better">0.059% better</b></figcaption></figure>
@@ -281,12 +360,13 @@
 <figure class="it" data-m="worse" data-g="-0.486402"><img src="img/0314/20-19.webp" loading="lazy" alt="20 of area 2, 19 of area 1"><figcaption>20 of area 2, 19 of area 1<span>8.07107 <small>(his 8.032)</small></span><b class="worse">0.49% worse</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0314/20-20.webp" loading="lazy" alt="20 of area 2, 20 of area 1"><figcaption>20 of area 2, 20 of area 1<span>8.07107 <small>(his 8.07107)</small></span><b class="tie">tie</b></figcaption></figure>
 </div>
+</section>
 <footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0314.html">His page</a></footer>
 </main><script>
-const its=[...document.querySelectorAll('.it')],grid=document.querySelector('.grid.all');let on='all';
-function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+const its=[...document.querySelectorAll('.it')],secs=[...document.querySelectorAll('section')].map(s=>[s,[...s.querySelectorAll('.it')]]);let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);secs.forEach(([s,a])=>s.hidden=a.every(f=>f.hidden));document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
 document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
-const o=document.getElementById('o');o.onchange=()=>{const s=o.value;grid.append(...(s?[...its].sort((a,b)=>b.dataset.g-a.dataset.g):its))};o.onchange();show();
+const o=document.getElementById('o');o.onchange=()=>{const v=o.value;secs.forEach(([s,a])=>s.querySelector('.grid').append(...(v?[...a].sort((x,y)=>y.dataset.g-x.dataset.g):a)))};o.onchange();show();
 </script>
 </body>
 </html>

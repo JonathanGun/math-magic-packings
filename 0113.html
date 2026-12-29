@@ -59,15 +59,18 @@
   .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
   .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
   @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
-  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }
+  section[hidden] { display: none; } section h2 small { font-weight: 400; margin-left: .5rem; text-transform: none; letter-spacing: 0; } .jump { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 1rem 0; font-size: .85rem; }</style>
 </head>
 <body>
 <main>
 <a class="back" href="./">Math Magic packings</a>
 <h1>k squares of each area 1 to n in a square</h1>
 <p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0113.html">January 2013</a><br>Size of the container, smaller is better.</p>
+<nav class="jump"><a href="#g0">Areas 1 to 2</a><a href="#g1">Areas 1 to 3</a><a href="#g2">Areas 1 to 4</a><a href="#g3">Areas 1 to 5</a><a href="#g4">Areas 1 to 6</a><a href="#g5">Areas 1 to 7</a></nav>
 <div class="view"><button data-v="all">All</button><button data-v="better">Better 207</button><button data-v="worse">Worse 24</button><button data-v="tie">Tie 49</button></div>
 <div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<section id="g0"><h2>Areas 1 to 2<small><b class="better">19 better</b> · <b class="worse">5 worse</b> · <b class="tie">20 tie</b></small></h2>
 <div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0113/2.7.webp" loading="lazy" alt="areas 1 to 2, 7 of each"><figcaption>areas 1 to 2, 7 of each<span>4.82843 <small>(his 2 + 2√2)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.530023"><img src="img/0113/2.8.webp" loading="lazy" alt="areas 1 to 2, 8 of each"><figcaption>areas 1 to 2, 8 of each<span>5.24265 <small>(his 5.215+)</small></span><b class="worse">0.53% worse</b></figcaption></figure>
@@ -113,6 +116,10 @@
 <figure class="it" data-m="better" data-g="1.374269"><img src="img/0113/2.48.webp" loading="lazy" alt="areas 1 to 2, 48 of each"><figcaption>areas 1 to 2, 48 of each<span>12.31371 <small>(his 12.48529+)</small></span><b class="better">1.4% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="1.374348"><img src="img/0113/2.49.webp" loading="lazy" alt="areas 1 to 2, 49 of each"><figcaption>areas 1 to 2, 49 of each<span>12.31371 <small>(his 12.48530+)</small></span><b class="better">1.4% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="2.529253"><img src="img/0113/2.50.webp" loading="lazy" alt="areas 1 to 2, 50 of each"><figcaption>areas 1 to 2, 50 of each<span>12.48529 <small>(his 12.80926+)</small></span><b class="better">2.5% better</b></figcaption></figure>
+</div>
+</section>
+<section id="g1"><h2>Areas 1 to 3<small><b class="better">31 better</b> · <b class="worse">3 worse</b> · <b class="tie">11 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0113/3.5.webp" loading="lazy" alt="areas 1 to 3, 5 of each"><figcaption>areas 1 to 3, 5 of each<span>5.87832 <small>(his 1+√2+2√3)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.394216"><img src="img/0113/3.6.webp" loading="lazy" alt="areas 1 to 3, 6 of each"><figcaption>areas 1 to 3, 6 of each<span>6.29253 <small>(his 6.26782+)</small></span><b class="worse">0.39% worse</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0113/3.7.webp" loading="lazy" alt="areas 1 to 3, 7 of each"><figcaption>areas 1 to 3, 7 of each<span>6.61037 <small>(his √2 + 3√3)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -158,6 +165,10 @@
 <figure class="it" data-m="better" data-g="2.213029"><img src="img/0113/3.48.webp" loading="lazy" alt="areas 1 to 3, 48 of each"><figcaption>areas 1 to 3, 48 of each<span>17.12101 <small>(his 17.50847+)</small></span><b class="better">2.2% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="3.123672"><img src="img/0113/3.49.webp" loading="lazy" alt="areas 1 to 3, 49 of each"><figcaption>areas 1 to 3, 49 of each<span>17.27075 <small>(his 17.82762+)</small></span><b class="better">3.1% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="3.245281"><img src="img/0113/3.50.webp" loading="lazy" alt="areas 1 to 3, 50 of each"><figcaption>areas 1 to 3, 50 of each<span>17.46353 <small>(his 18.04927+)</small></span><b class="better">3.2% better</b></figcaption></figure>
+</div>
+</section>
+<section id="g2"><h2>Areas 1 to 4<small><b class="better">34 better</b> · <b class="worse">6 worse</b> · <b class="tie">7 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0113/4.4.webp" loading="lazy" alt="areas 1 to 4, 4 of each"><figcaption>areas 1 to 4, 4 of each<span>6.56048 <small>(his 2+2√2+√3)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.042554"><img src="img/0113/4.5.webp" loading="lazy" alt="areas 1 to 4, 5 of each"><figcaption>areas 1 to 4, 5 of each<span>7.24265 <small>(his 7.23956+)</small></span><b class="worse">0.043% worse</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.629248"><img src="img/0113/4.6.webp" loading="lazy" alt="areas 1 to 4, 6 of each"><figcaption>areas 1 to 4, 6 of each<span>7.87832 <small>(his 1 + 4√3)</small></span><b class="better">0.63% better</b></figcaption></figure>
@@ -205,6 +216,10 @@
 <figure class="it" data-m="worse" data-g="-0.891494"><img src="img/0113/4.48.webp" loading="lazy" alt="areas 1 to 4, 48 of each"><figcaption>areas 1 to 4, 48 of each<span>22.19883 <small>(his 5+√2+9√3)</small></span><b class="worse">0.89% worse</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="2.854264"><img src="img/0113/4.49.webp" loading="lazy" alt="areas 1 to 4, 49 of each"><figcaption>areas 1 to 4, 49 of each<span>22.26445 <small>(his 22.91860+)</small></span><b class="better">2.9% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="2.389348"><img src="img/0113/4.50.webp" loading="lazy" alt="areas 1 to 4, 50 of each"><figcaption>areas 1 to 4, 50 of each<span>22.48899 <small>(his 23.03948+)</small></span><b class="better">2.4% better</b></figcaption></figure>
+</div>
+</section>
+<section id="g3"><h2>Areas 1 to 5<small><b class="better">35 better</b> · <b class="worse">8 worse</b> · <b class="tie">5 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0113/5.3.webp" loading="lazy" alt="areas 1 to 5, 3 of each"><figcaption>areas 1 to 5, 3 of each<span>7.06450 <small>(his 2+2√2+√5)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0113/5.4.webp" loading="lazy" alt="areas 1 to 5, 4 of each"><figcaption>areas 1 to 5, 4 of each<span>7.88635 <small>(his 2+2√5+√2)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.009541"><img src="img/0113/5.5.webp" loading="lazy" alt="areas 1 to 5, 5 of each"><figcaption>areas 1 to 5, 5 of each<span>8.84644 <small>(his 8.84559+)</small></span><b class="worse">0.0095% worse</b></figcaption></figure>
@@ -253,6 +268,10 @@
 <figure class="it" data-m="better" data-g="0.008794"><img src="img/0113/5.48.webp" loading="lazy" alt="areas 1 to 5, 48 of each"><figcaption>areas 1 to 5, 48 of each<span>26.94458 <small>(his 1+√2+9√3+4√5)</small></span><b class="better">0.0088% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.045193"><img src="img/0113/5.49.webp" loading="lazy" alt="areas 1 to 5, 49 of each"><figcaption>areas 1 to 5, 49 of each<span>27.23253 <small>(his 11+2√2+6√5)</small></span><b class="better">0.045% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.129511"><img src="img/0113/5.50.webp" loading="lazy" alt="areas 1 to 5, 50 of each"><figcaption>areas 1 to 5, 50 of each<span>27.48103 <small>(his 5+13√3)</small></span><b class="better">0.13% better</b></figcaption></figure>
+</div>
+</section>
+<section id="g4"><h2>Areas 1 to 6<small><b class="better">43 better</b> · <b class="worse">1 worse</b> · <b class="tie">4 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="worse" data-g="-15.326899"><img src="img/0113/6.2.webp" loading="lazy" alt="areas 1 to 6, 2 of each"><figcaption>areas 1 to 6, 2 of each<span>7.71025 <small>(his 2+√6+√5)</small></span><b class="worse">15% worse</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0113/6.3.webp" loading="lazy" alt="areas 1 to 6, 3 of each"><figcaption>areas 1 to 6, 3 of each<span>8.14966 <small>(his 8.14965+)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0113/6.4.webp" loading="lazy" alt="areas 1 to 6, 4 of each"><figcaption>areas 1 to 6, 4 of each<span>9.27792 <small>(his 4+√6+2√2)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -301,6 +320,10 @@
 <figure class="it" data-m="better" data-g="0.090166"><img src="img/0113/6.48.webp" loading="lazy" alt="areas 1 to 6, 48 of each"><figcaption>areas 1 to 6, 48 of each<span>31.84369 <small>(his 12+√2+5√3+4√6)</small></span><b class="better">0.09% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.104841"><img src="img/0113/6.49.webp" loading="lazy" alt="areas 1 to 6, 49 of each"><figcaption>areas 1 to 6, 49 of each<span>32.17257 <small>(his 10+2√3+4√5+4√6)</small></span><b class="better">0.1% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.045193"><img src="img/0113/6.50.webp" loading="lazy" alt="areas 1 to 6, 50 of each"><figcaption>areas 1 to 6, 50 of each<span>32.52544 <small>(his √2+√3+12√6)</small></span><b class="better">0.045% better</b></figcaption></figure>
+</div>
+</section>
+<section id="g5"><h2>Areas 1 to 7<small><b class="better">45 better</b> · <b class="worse">1 worse</b> · <b class="tie">2 tie</b></small></h2>
+<div class="grid all">
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0113/7.2.webp" loading="lazy" alt="areas 1 to 7, 2 of each"><figcaption>areas 1 to 7, 2 of each<span>7.71025 <small>(his √7+√5+2√2)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.156649"><img src="img/0113/7.3.webp" loading="lazy" alt="areas 1 to 7, 3 of each"><figcaption>areas 1 to 7, 3 of each<span>9.31320 <small>(his 2+√2+2√3+√6)</small></span><b class="better">0.16% better</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/0113/7.4.webp" loading="lazy" alt="areas 1 to 7, 4 of each"><figcaption>areas 1 to 7, 4 of each<span>10.74553 <small>(his 2+√2+√5+√6+√7)</small></span><b class="tie">tie</b></figcaption></figure>
@@ -350,12 +373,13 @@
 <figure class="it" data-m="better" data-g="0.090176"><img src="img/0113/7.49.webp" loading="lazy" alt="areas 1 to 7, 49 of each"><figcaption>areas 1 to 7, 49 of each<span>37.12972 <small>(his 4+√2+12√7)</small></span><b class="better">0.09% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="0.045193"><img src="img/0113/7.50.webp" loading="lazy" alt="areas 1 to 7, 50 of each"><figcaption>areas 1 to 7, 50 of each<span>37.52114 <small>(his 2+6√2+4√3+9√5)</small></span><b class="better">0.045% better</b></figcaption></figure>
 </div>
+</section>
 <footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0113.html">His page</a></footer>
 </main><script>
-const its=[...document.querySelectorAll('.it')],grid=document.querySelector('.grid.all');let on='all';
-function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+const its=[...document.querySelectorAll('.it')],secs=[...document.querySelectorAll('section')].map(s=>[s,[...s.querySelectorAll('.it')]]);let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);secs.forEach(([s,a])=>s.hidden=a.every(f=>f.hidden));document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
 document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
-const o=document.getElementById('o');o.onchange=()=>{const s=o.value;grid.append(...(s?[...its].sort((a,b)=>b.dataset.g-a.dataset.g):its))};o.onchange();show();
+const o=document.getElementById('o');o.onchange=()=>{const v=o.value;secs.forEach(([s,a])=>s.querySelector('.grid').append(...(v?[...a].sort((x,y)=>y.dataset.g-x.dataset.g):a)))};o.onchange();show();
 </script>
 </body>
 </html>
