@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>May 2015: Longest loop that always goes to the nearest point</title>
+<meta name="author" content="Jonathan Yudi Gunawan">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 0 0 1rem; }
+  .stats b { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .stats span { color: var(--muted); font-size: .85rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  h2 a { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: .5rem; }
+  p, li { max-width: 40rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: .75rem 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 4px; border-radius: 8px; display: block; background: #fff; }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  h3 a { font-weight: 400; font-size: .85rem; margin-left: .5rem; }
+  figure.tie img, figure.behind img { opacity: .55; }
+  figure.behind .st { color: var(--fg); }
+  .j { color: var(--muted); font-size: .75rem; margin-left: .3rem; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  pre { font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; overflow-x: auto; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .view { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: .5rem 0 0; }
+  .view button { font: inherit; font-size: .85rem; padding: .3rem .9rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .view button.on { background: var(--line); color: var(--fg); }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.5rem 0 .75rem; }
+  .filters select, .filters input { font: inherit; font-size: .85rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; width: 100%; }
+  th, td { text-align: left; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+  th[data-s]:not([data-s=''])::after { content: ' ' attr(data-s); }
+  .r { text-align: right; }
+
+  .better { color: #1a7f37; } .worse { color: #b3432b; } .tie, .new { color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .better { color: #56d364; } .worse { color: #ff8f73; } }
+  figcaption span.better, figcaption span.worse { color: inherit; } figcaption b { font-weight: 600; }
+  figure.tie img, figure.behind img { opacity: 1; } figure[hidden] { display: none; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; margin: 1rem 0; } @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .todo { list-style: none; padding: 0; margin: .5rem 0 0; columns: 3; font-size: .85rem; color: var(--muted); } .todo span { display: inline-block; width: 2.2rem; } .todo li { break-inside: avoid; } @media (max-width: 640px) { .todo { columns: 1; } }
+  .note { margin: 1rem 0 0; }
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">Math Magic packings</a>
+<h1>Longest loop that always goes to the nearest point</h1>
+<p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0515.html">May 2015</a></p>
+<div class="view"><button data-v="all">All</button><button data-v="better">Better 14</button><button data-v="worse">Worse 2</button><button data-v="tie">Tie 41</button><button data-v="new">Not on his list 15</button></div>
+<div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-3.webp" loading="lazy" alt="3 points in a circle"><figcaption>3 points in a circle<span>2.59807 <small>(his 2.598)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-4.webp" loading="lazy" alt="4 points in a circle"><figcaption>4 points in a circle<span>3.23238 <small>(his 3.232)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-5.webp" loading="lazy" alt="5 points in a circle"><figcaption>5 points in a circle<span>3.73205 <small>(his 3.732)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-6.webp" loading="lazy" alt="6 points in a circle"><figcaption>6 points in a circle<span>4.23205 <small>(his 4.232)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-7.webp" loading="lazy" alt="7 points in a circle"><figcaption>7 points in a circle<span>4.61436 <small>(his 4.614)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-8.webp" loading="lazy" alt="8 points in a circle"><figcaption>8 points in a circle<span>4.94888 <small>(his 4.948)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-9.webp" loading="lazy" alt="9 points in a circle"><figcaption>9 points in a circle<span>5.26551 <small>(his 5.265)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-10.webp" loading="lazy" alt="10 points in a circle"><figcaption>10 points in a circle<span>5.55439 <small>(his 5.554)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-11.webp" loading="lazy" alt="11 points in a circle"><figcaption>11 points in a circle<span>5.82416 <small>(his 5.824)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-12.webp" loading="lazy" alt="12 points in a circle"><figcaption>12 points in a circle<span>6.08481 <small>(his 6.084)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-13.webp" loading="lazy" alt="13 points in a circle"><figcaption>13 points in a circle<span>6.33560 <small>(his 6.335)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-14.webp" loading="lazy" alt="14 points in a circle"><figcaption>14 points in a circle<span>6.59536 <small>(his 6.595)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-15.webp" loading="lazy" alt="15 points in a circle"><figcaption>15 points in a circle<span>6.84606 <small>(his 6.846)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.127736"><img src="img/0515/C-16.webp" loading="lazy" alt="16 points in a circle"><figcaption>16 points in a circle<span>7.07502 <small>(his 7.066)</small></span><b class="better">0.13% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.136968"><img src="img/0515/C-17.webp" loading="lazy" alt="17 points in a circle"><figcaption>17 points in a circle<span>7.29597 <small>(his 7.286)</small></span><b class="better">0.14% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.217617"><img src="img/0515/C-18.webp" loading="lazy" alt="18 points in a circle"><figcaption>18 points in a circle<span>7.50629 <small>(his 7.49)</small></span><b class="better">0.22% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.191414"><img src="img/0515/C-19.webp" loading="lazy" alt="19 points in a circle"><figcaption>19 points in a circle<span>7.73778 <small>(his 7.723)</small></span><b class="better">0.19% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/C-20.webp" loading="lazy" alt="20 points in a circle"><figcaption>20 points in a circle<span>7.90376 <small>(his 7.903)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.448672"><img src="img/0515/C-21.webp" loading="lazy" alt="21 points in a circle"><figcaption>21 points in a circle<span>8.07305 <small>(his 8.037)</small></span><b class="better">0.45% better</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/C-22.webp" loading="lazy" alt="22 points in a circle"><figcaption>22 points in a circle<span>8.23380</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/C-23.webp" loading="lazy" alt="23 points in a circle"><figcaption>23 points in a circle<span>8.43890</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/C-24.webp" loading="lazy" alt="24 points in a circle"><figcaption>24 points in a circle<span>8.56881</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/C-25.webp" loading="lazy" alt="25 points in a circle"><figcaption>25 points in a circle<span>8.72953</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/C-26.webp" loading="lazy" alt="26 points in a circle"><figcaption>26 points in a circle<span>8.89707</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-3.webp" loading="lazy" alt="3 points in a square"><figcaption>3 points in a square<span>3.41421 <small>(his 3.414)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-4.webp" loading="lazy" alt="4 points in a square"><figcaption>4 points in a square<span>4.21681 <small>(his 4.216)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-5.webp" loading="lazy" alt="5 points in a square"><figcaption>5 points in a square<span>4.93185 <small>(his 4.931)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-6.webp" loading="lazy" alt="6 points in a square"><figcaption>6 points in a square<span>5.54988 <small>(his 5.549)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-7.webp" loading="lazy" alt="7 points in a square"><figcaption>7 points in a square<span>6.10690 <small>(his 6.106)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-8.webp" loading="lazy" alt="8 points in a square"><figcaption>8 points in a square<span>6.60708 <small>(his 6.607)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-0.023114"><img src="img/0515/S-9.webp" loading="lazy" alt="9 points in a square"><figcaption>9 points in a square<span>6.99438 <small>(his 6.996)</small></span><b class="worse">0.023% worse</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-10.webp" loading="lazy" alt="10 points in a square"><figcaption>10 points in a square<span>7.34273 <small>(his 7.342)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-11.webp" loading="lazy" alt="11 points in a square"><figcaption>11 points in a square<span>7.66830 <small>(his 7.668)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-12.webp" loading="lazy" alt="12 points in a square"><figcaption>12 points in a square<span>7.97113 <small>(his 7.971)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/S-13.webp" loading="lazy" alt="13 points in a square"><figcaption>13 points in a square<span>8.31636 <small>(his 8.316)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.246236"><img src="img/0515/S-14.webp" loading="lazy" alt="14 points in a square"><figcaption>14 points in a square<span>8.66227 <small>(his 8.641)</small></span><b class="better">0.25% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.027608"><img src="img/0515/S-15.webp" loading="lazy" alt="15 points in a square"><figcaption>15 points in a square<span>8.94646 <small>(his 8.944)</small></span><b class="better">0.028% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.131381"><img src="img/0515/S-16.webp" loading="lazy" alt="16 points in a square"><figcaption>16 points in a square<span>9.20507 <small>(his 9.193)</small></span><b class="better">0.13% better</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-0.032190"><img src="img/0515/S-17.webp" loading="lazy" alt="17 points in a square"><figcaption>17 points in a square<span>9.46795 <small>(his 9.471)</small></span><b class="worse">0.032% worse</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.155775"><img src="img/0515/S-18.webp" loading="lazy" alt="18 points in a square"><figcaption>18 points in a square<span>9.73413 <small>(his 9.719)</small></span><b class="better">0.16% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.470736"><img src="img/0515/S-19.webp" loading="lazy" alt="19 points in a square"><figcaption>19 points in a square<span>9.98076 <small>(his 9.934)</small></span><b class="better">0.47% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.630427"><img src="img/0515/S-20.webp" loading="lazy" alt="20 points in a square"><figcaption>20 points in a square<span>10.18681 <small>(his 10.123)</small></span><b class="better">0.63% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.149960"><img src="img/0515/S-21.webp" loading="lazy" alt="21 points in a square"><figcaption>21 points in a square<span>10.39456 <small>(his 10.379)</small></span><b class="better">0.15% better</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/S-22.webp" loading="lazy" alt="22 points in a square"><figcaption>22 points in a square<span>10.61582</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/S-23.webp" loading="lazy" alt="23 points in a square"><figcaption>23 points in a square<span>10.82431</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/S-24.webp" loading="lazy" alt="24 points in a square"><figcaption>24 points in a square<span>11.05160</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/S-25.webp" loading="lazy" alt="25 points in a square"><figcaption>25 points in a square<span>11.25192</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/S-26.webp" loading="lazy" alt="26 points in a square"><figcaption>26 points in a square<span>11.42791</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-3.webp" loading="lazy" alt="3 points in a triangle"><figcaption>3 points in a triangle<span>3.00000 <small>(his 3)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-4.webp" loading="lazy" alt="4 points in a triangle"><figcaption>4 points in a triangle<span>3.36602 <small>(his 3.366)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-5.webp" loading="lazy" alt="5 points in a triangle"><figcaption>5 points in a triangle<span>3.86602 <small>(his 3.866)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-6.webp" loading="lazy" alt="6 points in a triangle"><figcaption>6 points in a triangle<span>4.36602 <small>(his 4.366)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-7.webp" loading="lazy" alt="7 points in a triangle"><figcaption>7 points in a triangle<span>4.65138 <small>(his 4.651)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-8.webp" loading="lazy" alt="8 points in a triangle"><figcaption>8 points in a triangle<span>4.91020 <small>(his 4.91)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-9.webp" loading="lazy" alt="9 points in a triangle"><figcaption>9 points in a triangle<span>5.17197 <small>(his 5.171)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-10.webp" loading="lazy" alt="10 points in a triangle"><figcaption>10 points in a triangle<span>5.46065 <small>(his 5.46)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-11.webp" loading="lazy" alt="11 points in a triangle"><figcaption>11 points in a triangle<span>5.68096 <small>(his 5.68)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-12.webp" loading="lazy" alt="12 points in a triangle"><figcaption>12 points in a triangle<span>5.91020 <small>(his 5.91)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-13.webp" loading="lazy" alt="13 points in a triangle"><figcaption>13 points in a triangle<span>6.16020 <small>(his 6.16)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-14.webp" loading="lazy" alt="14 points in a triangle"><figcaption>14 points in a triangle<span>6.37343 <small>(his 6.373)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-15.webp" loading="lazy" alt="15 points in a triangle"><figcaption>15 points in a triangle<span>6.59627 <small>(his 6.596)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-16.webp" loading="lazy" alt="16 points in a triangle"><figcaption>16 points in a triangle<span>6.76361 <small>(his 6.763)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-17.webp" loading="lazy" alt="17 points in a triangle"><figcaption>17 points in a triangle<span>6.91774 <small>(his 6.917)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.015359"><img src="img/0515/T-18.webp" loading="lazy" alt="18 points in a triangle"><figcaption>18 points in a triangle<span>7.08508 <small>(his 7.084)</small></span><b class="better">0.015% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-19.webp" loading="lazy" alt="19 points in a triangle"><figcaption>19 points in a triangle<span>7.22572 <small>(his 7.225)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0515/T-20.webp" loading="lazy" alt="20 points in a triangle"><figcaption>20 points in a triangle<span>7.35072 <small>(his 7.35)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.183845"><img src="img/0515/T-21.webp" loading="lazy" alt="21 points in a triangle"><figcaption>21 points in a triangle<span>7.49375 <small>(his 7.48)</small></span><b class="better">0.18% better</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/T-22.webp" loading="lazy" alt="22 points in a triangle"><figcaption>22 points in a triangle<span>7.61662</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/T-23.webp" loading="lazy" alt="23 points in a triangle"><figcaption>23 points in a triangle<span>7.77020</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/T-24.webp" loading="lazy" alt="24 points in a triangle"><figcaption>24 points in a triangle<span>7.92676</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/T-25.webp" loading="lazy" alt="25 points in a triangle"><figcaption>25 points in a triangle<span>8.06739</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0515/T-26.webp" loading="lazy" alt="26 points in a triangle"><figcaption>26 points in a triangle<span>8.22371</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+<footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0515.html">His page</a></footer>
+</main><script>
+const its=[...document.querySelectorAll('.it')],grid=document.querySelector('.grid.all');let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
+const o=document.getElementById('o');o.onchange=()=>{const s=o.value;grid.append(...(s?[...its].sort((a,b)=>b.dataset.g-a.dataset.g):its))};o.onchange();show();
+</script>
+</body>
+</html>

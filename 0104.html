@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>January 2004: Squares of areas 1 to n in a square</title>
+<meta name="author" content="Jonathan Yudi Gunawan">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 0 0 1rem; }
+  .stats b { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .stats span { color: var(--muted); font-size: .85rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  h2 a { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: .5rem; }
+  p, li { max-width: 40rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: .75rem 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 4px; border-radius: 8px; display: block; background: #fff; }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  h3 a { font-weight: 400; font-size: .85rem; margin-left: .5rem; }
+  figure.tie img, figure.behind img { opacity: .55; }
+  figure.behind .st { color: var(--fg); }
+  .j { color: var(--muted); font-size: .75rem; margin-left: .3rem; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  pre { font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; overflow-x: auto; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .view { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: .5rem 0 0; }
+  .view button { font: inherit; font-size: .85rem; padding: .3rem .9rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .view button.on { background: var(--line); color: var(--fg); }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.5rem 0 .75rem; }
+  .filters select, .filters input { font: inherit; font-size: .85rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; width: 100%; }
+  th, td { text-align: left; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+  th[data-s]:not([data-s=''])::after { content: ' ' attr(data-s); }
+  .r { text-align: right; }
+
+  .better { color: #1a7f37; } .worse { color: #b3432b; } .tie, .new { color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .better { color: #56d364; } .worse { color: #ff8f73; } }
+  figcaption span.better, figcaption span.worse { color: inherit; } figcaption b { font-weight: 600; }
+  figure.tie img, figure.behind img { opacity: 1; } figure[hidden] { display: none; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; margin: 1rem 0; } @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .todo { list-style: none; padding: 0; margin: .5rem 0 0; columns: 3; font-size: .85rem; color: var(--muted); } .todo span { display: inline-block; width: 2.2rem; } .todo li { break-inside: avoid; } @media (max-width: 640px) { .todo { columns: 1; } }
+  .note { margin: 1rem 0 0; }
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">Math Magic packings</a>
+<h1>Squares of areas 1 to n in a square</h1>
+<p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0104.html">January 2004</a></p>
+<div class="view"><button data-v="all">All</button><button data-v="better">Better 28</button><button data-v="worse">Worse 3</button><button data-v="tie">Tie 6</button></div>
+<div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<div class="grid all">
+<figure class="it" data-m="worse" data-g="-0.117829"><img src="img/0104/sr14.webp" loading="lazy" alt="n = 14"><figcaption>n = 14<span>10.52239 <small>(his 10.510+)</small></span><b class="worse">0.12% worse</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0104/sr15.webp" loading="lazy" alt="n = 15"><figcaption>n = 15<span>11.29111 <small>(his √13+√9+√6+√5 = 11.291+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0104/sr16.webp" loading="lazy" alt="n = 16"><figcaption>n = 16<span>11.99918 <small>(his √14+√10+√7+√6 = 11.999+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0104/sr17.webp" loading="lazy" alt="n = 17"><figcaption>n = 17<span>12.73237 <small>(his √14+√10+√9+√8 = 12.732+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0104/sr18.webp" loading="lazy" alt="n = 18"><figcaption>n = 18<span>13.35189 <small>(his √15+√11+√10+√9 = 13.351+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.002493"><img src="img/0104/sr19.webp" loading="lazy" alt="n = 19"><figcaption>n = 19<span>14.05067 <small>(his 14.05102+)</small></span><b class="better">0.0025% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0104/sr20.webp" loading="lazy" alt="n = 20"><figcaption>n = 20<span>14.68571 <small>(his √18+√15+√14+√8 =14.68570+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.044358"><img src="img/0104/sr21.webp" loading="lazy" alt="n = 21"><figcaption>n = 21<span>15.36331 <small>(his 15.37012+)</small></span><b class="better">0.044% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0104/sr22.webp" loading="lazy" alt="n = 22"><figcaption>n = 22<span>16.05095 <small>(his 16.05094+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.093892"><img src="img/0104/sr23.webp" loading="lazy" alt="n = 23"><figcaption>n = 23<span>16.75526 <small>(his √23+√22+√17+√10 = 16.771+)</small></span><b class="better">0.094% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.126262"><img src="img/0104/sr24.webp" loading="lazy" alt="n = 24"><figcaption>n = 24<span>17.46093 <small>(his √24+√23+√20+√11 = 17.483+)</small></span><b class="better">0.13% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.101739"><img src="img/0104/sr25.webp" loading="lazy" alt="n = 25"><figcaption>n = 25<span>18.17782 <small>(his 18.19633+)</small></span><b class="better">0.1% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.431541"><img src="img/0104/sr26.webp" loading="lazy" alt="n = 26"><figcaption>n = 26<span>18.91255 <small>(his 18.99451+)</small></span><b class="better">0.43% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.169940"><img src="img/0104/sr27.webp" loading="lazy" alt="n = 27"><figcaption>n = 27<span>19.59152 <small>(his 19.62487+)</small></span><b class="better">0.17% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.331183"><img src="img/0104/sr28.webp" loading="lazy" alt="n = 28"><figcaption>n = 28<span>20.32973 <small>(his 20.39728+)</small></span><b class="better">0.33% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.674149"><img src="img/0104/sr29.webp" loading="lazy" alt="n = 29"><figcaption>n = 29<span>21.01283 <small>(his 21.15544+)</small></span><b class="better">0.67% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.133288"><img src="img/0104/sr30.webp" loading="lazy" alt="n = 30"><figcaption>n = 30<span>21.74752 <small>(his 21.77654+)</small></span><b class="better">0.13% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.137016"><img src="img/0104/sr31.webp" loading="lazy" alt="n = 31"><figcaption>n = 31<span>22.48358 <small>(his 22.51442+)</small></span><b class="better">0.14% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.396958"><img src="img/0104/sr32.webp" loading="lazy" alt="n = 32"><figcaption>n = 32<span>23.16243 <small>(his 23.25474+)</small></span><b class="better">0.4% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.349635"><img src="img/0104/sr33.webp" loading="lazy" alt="n = 33"><figcaption>n = 33<span>23.89001 <small>(his 23.97383+)</small></span><b class="better">0.35% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.296604"><img src="img/0104/sr34.webp" loading="lazy" alt="n = 34"><figcaption>n = 34<span>24.57739 <small>(his 24.65050+)</small></span><b class="better">0.3% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.281013"><img src="img/0104/sr35.webp" loading="lazy" alt="n = 35"><figcaption>n = 35<span>25.29061 <small>(his 25.36188+)</small></span><b class="better">0.28% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.113677"><img src="img/0104/sr36.webp" loading="lazy" alt="n = 36"><figcaption>n = 36<span>25.98580 <small>(his 26.01537+)</small></span><b class="better">0.11% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.282015"><img src="img/0104/sr37.webp" loading="lazy" alt="n = 37"><figcaption>n = 37<span>26.70613 <small>(his 26.78165+)</small></span><b class="better">0.28% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.018474"><img src="img/0104/sr38.webp" loading="lazy" alt="n = 38"><figcaption>n = 38<span>27.39309 <small>(his 27.39815+)</small></span><b class="better">0.018% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.228884"><img src="img/0104/sr39.webp" loading="lazy" alt="n = 39"><figcaption>n = 39<span>28.12360 <small>(his 28.18811+)</small></span><b class="better">0.23% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.242589"><img src="img/0104/sr40.webp" loading="lazy" alt="n = 40"><figcaption>n = 40<span>28.84669 <small>(his 28.91683+)</small></span><b class="better">0.24% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.053335"><img src="img/0104/sr41.webp" loading="lazy" alt="n = 41"><figcaption>n = 41<span>29.54641 <small>(his 29.56217+)</small></span><b class="better">0.053% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.345734"><img src="img/0104/sr42.webp" loading="lazy" alt="n = 42"><figcaption>n = 42<span>30.26684 <small>(his 30.37184+)</small></span><b class="better">0.35% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.270328"><img src="img/0104/sr43.webp" loading="lazy" alt="n = 43"><figcaption>n = 43<span>30.95546 <small>(his 31.03936+)</small></span><b class="better">0.27% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.129262"><img src="img/0104/sr44.webp" loading="lazy" alt="n = 44"><figcaption>n = 44<span>31.66807 <small>(his 31.70905+)</small></span><b class="better">0.13% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.114524"><img src="img/0104/sr45.webp" loading="lazy" alt="n = 45"><figcaption>n = 45<span>32.40654 <small>(his 32.44369+)</small></span><b class="better">0.11% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.086692"><img src="img/0104/sr46.webp" loading="lazy" alt="n = 46"><figcaption>n = 46<span>33.10145 <small>(his 33.13017+)</small></span><b class="better">0.087% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.306826"><img src="img/0104/sr47.webp" loading="lazy" alt="n = 47"><figcaption>n = 47<span>33.82506 <small>(his 33.92916+)</small></span><b class="better">0.31% better</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-0.227017"><img src="img/0104/sr48.webp" loading="lazy" alt="n = 48"><figcaption>n = 48<span>34.52866 <small>(his 34.45045+)</small></span><b class="worse">0.23% worse</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.045421"><img src="img/0104/sr49.webp" loading="lazy" alt="n = 49"><figcaption>n = 49<span>35.22067 <small>(his 35.23667+)</small></span><b class="better">0.045% better</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-0.085634"><img src="img/0104/sr50.webp" loading="lazy" alt="n = 50"><figcaption>n = 50<span>35.93450 <small>(his 35.90375+)</small></span><b class="worse">0.086% worse</b></figcaption></figure>
+</div>
+<footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0104.html">His page</a></footer>
+</main><script>
+const its=[...document.querySelectorAll('.it')],grid=document.querySelector('.grid.all');let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
+const o=document.getElementById('o');o.onchange=()=>{const s=o.value;grid.append(...(s?[...its].sort((a,b)=>b.dataset.g-a.dataset.g):its))};o.onchange();show();
+</script>
+</body>
+</html>

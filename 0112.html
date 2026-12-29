@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>January 2012: Slices of a pizza in a square</title>
+<meta name="author" content="Jonathan Yudi Gunawan">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 0 0 1rem; }
+  .stats b { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .stats span { color: var(--muted); font-size: .85rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  h2 a { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: .5rem; }
+  p, li { max-width: 40rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: .75rem 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 4px; border-radius: 8px; display: block; background: #fff; }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  h3 a { font-weight: 400; font-size: .85rem; margin-left: .5rem; }
+  figure.tie img, figure.behind img { opacity: .55; }
+  figure.behind .st { color: var(--fg); }
+  .j { color: var(--muted); font-size: .75rem; margin-left: .3rem; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  pre { font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; overflow-x: auto; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .view { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: .5rem 0 0; }
+  .view button { font: inherit; font-size: .85rem; padding: .3rem .9rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .view button.on { background: var(--line); color: var(--fg); }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.5rem 0 .75rem; }
+  .filters select, .filters input { font: inherit; font-size: .85rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; width: 100%; }
+  th, td { text-align: left; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+  th[data-s]:not([data-s=''])::after { content: ' ' attr(data-s); }
+  .r { text-align: right; }
+
+  .better { color: #1a7f37; } .worse { color: #b3432b; } .tie, .new { color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .better { color: #56d364; } .worse { color: #ff8f73; } }
+  figcaption span.better, figcaption span.worse { color: inherit; } figcaption b { font-weight: 600; }
+  figure.tie img, figure.behind img { opacity: 1; } figure[hidden] { display: none; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; margin: 1rem 0; } @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .todo { list-style: none; padding: 0; margin: .5rem 0 0; columns: 3; font-size: .85rem; color: var(--muted); } .todo span { display: inline-block; width: 2.2rem; } .todo li { break-inside: avoid; } @media (max-width: 640px) { .todo { columns: 1; } }
+  .note { margin: 1rem 0 0; }
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">Math Magic packings</a>
+<h1>Slices of a pizza in a square</h1>
+<p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0112.html">January 2012</a></p>
+<div class="view"><button data-v="all">All</button><button data-v="better">Better 13</button><button data-v="tie">Tie 59</button><button data-v="new">Not on his list 36</button></div>
+<div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/21.webp" loading="lazy" alt="1 slices of 1/2"><figcaption>1 slices of 1/2<span>1.70711 <small>(his 1.707)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/22.webp" loading="lazy" alt="2 slices of 1/2"><figcaption>2 slices of 1/2<span>2.00000 <small>(his 2)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/23.webp" loading="lazy" alt="3 slices of 1/2"><figcaption>3 slices of 1/2<span>2.41422 <small>(his 2.414)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/24.webp" loading="lazy" alt="4 slices of 1/2"><figcaption>4 slices of 1/2<span>2.72443 <small>(his 2.724)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.224723"><img src="img/0112/25.webp" loading="lazy" alt="5 slices of 1/2"><figcaption>5 slices of 1/2<span>3.11399 <small>(his 3.121)</small></span><b class="better">0.22% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/26.webp" loading="lazy" alt="6 slices of 1/2"><figcaption>6 slices of 1/2<span>3.38023 <small>(his 3.38)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/27.webp" loading="lazy" alt="7 slices of 1/2"><figcaption>7 slices of 1/2<span>3.59944 <small>(his 3.599)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.009948"><img src="img/0112/28.webp" loading="lazy" alt="8 slices of 1/2"><figcaption>8 slices of 1/2<span>3.81863 <small>(his 3.819)</small></span><b class="better">0.0099% better</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/29.webp" loading="lazy" alt="9 slices of 1/2"><figcaption>9 slices of 1/2<span>4.00450</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/31.webp" loading="lazy" alt="1 slices of 1/3"><figcaption>1 slices of 1/3<span>1.25882 <small>(his 1.258)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/32.webp" loading="lazy" alt="2 slices of 1/3"><figcaption>2 slices of 1/3<span>1.82288 <small>(his 1.822)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/33.webp" loading="lazy" alt="3 slices of 1/3"><figcaption>3 slices of 1/3<span>2.00000 <small>(his 2)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/34.webp" loading="lazy" alt="4 slices of 1/3"><figcaption>4 slices of 1/3<span>2.30970 <small>(his 2.309)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/35.webp" loading="lazy" alt="5 slices of 1/3"><figcaption>5 slices of 1/3<span>2.63605 <small>(his 2.636)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.687586"><img src="img/0112/36.webp" loading="lazy" alt="6 slices of 1/3"><figcaption>6 slices of 1/3<span>2.82644 <small>(his 2.846)</small></span><b class="better">0.69% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.844414"><img src="img/0112/37.webp" loading="lazy" alt="7 slices of 1/3"><figcaption>7 slices of 1/3<span>2.97368 <small>(his 2.999)</small></span><b class="better">0.84% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/38.webp" loading="lazy" alt="8 slices of 1/3"><figcaption>8 slices of 1/3<span>3.15471 <small>(his 3.154)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/39.webp" loading="lazy" alt="9 slices of 1/3"><figcaption>9 slices of 1/3<span>3.33232</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/41.webp" loading="lazy" alt="1 slices of 1/4"><figcaption>1 slices of 1/4<span>1.00000 <small>(his 1)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/42.webp" loading="lazy" alt="2 slices of 1/4"><figcaption>2 slices of 1/4<span>1.41422 <small>(his 1.414)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/43.webp" loading="lazy" alt="3 slices of 1/4"><figcaption>3 slices of 1/4<span>1.70711 <small>(his 1.707)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/44.webp" loading="lazy" alt="4 slices of 1/4"><figcaption>4 slices of 1/4<span>1.94295 <small>(his 1.942)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/45.webp" loading="lazy" alt="5 slices of 1/4"><figcaption>5 slices of 1/4<span>2.08142 <small>(his 2.081)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/46.webp" loading="lazy" alt="6 slices of 1/4"><figcaption>6 slices of 1/4<span>2.37512 <small>(his 2.375)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.834986"><img src="img/0112/47.webp" loading="lazy" alt="7 slices of 1/4"><figcaption>7 slices of 1/4<span>2.54641 <small>(his 2.594)</small></span><b class="better">1.8% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/48.webp" loading="lazy" alt="8 slices of 1/4"><figcaption>8 slices of 1/4<span>2.69937 <small>(his 2.699)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/49.webp" loading="lazy" alt="9 slices of 1/4"><figcaption>9 slices of 1/4<span>2.81061</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/51.webp" loading="lazy" alt="1 slices of 1/5"><figcaption>1 slices of 1/5<span>0.98769 <small>(his 0.987)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/52.webp" loading="lazy" alt="2 slices of 1/5"><figcaption>2 slices of 1/5<span>1.41422 <small>(his 1.414)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/53.webp" loading="lazy" alt="3 slices of 1/5"><figcaption>3 slices of 1/5<span>1.67373 <small>(his 1.673)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/54.webp" loading="lazy" alt="4 slices of 1/5"><figcaption>4 slices of 1/5<span>1.72655 <small>(his 1.726)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/55.webp" loading="lazy" alt="5 slices of 1/5"><figcaption>5 slices of 1/5<span>1.99738 <small>(his 1.997)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.485989"><img src="img/0112/56.webp" loading="lazy" alt="6 slices of 1/5"><figcaption>6 slices of 1/5<span>2.16543 <small>(his 2.176)</small></span><b class="better">0.49% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.317776"><img src="img/0112/57.webp" loading="lazy" alt="7 slices of 1/5"><figcaption>7 slices of 1/5<span>2.32360 <small>(his 2.331)</small></span><b class="better">0.32% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/58.webp" loading="lazy" alt="8 slices of 1/5"><figcaption>8 slices of 1/5<span>2.43920 <small>(his 2.439)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/59.webp" loading="lazy" alt="9 slices of 1/5"><figcaption>9 slices of 1/5<span>2.59879</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/61.webp" loading="lazy" alt="1 slices of 1/6"><figcaption>1 slices of 1/6<span>0.96593 <small>(his 0.965)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/62.webp" loading="lazy" alt="2 slices of 1/6"><figcaption>2 slices of 1/6<span>1.24487 <small>(his 1.244)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/63.webp" loading="lazy" alt="3 slices of 1/6"><figcaption>3 slices of 1/6<span>1.49194 <small>(his 1.491)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/64.webp" loading="lazy" alt="4 slices of 1/6"><figcaption>4 slices of 1/6<span>1.57736 <small>(his 1.577)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/65.webp" loading="lazy" alt="5 slices of 1/6"><figcaption>5 slices of 1/6<span>1.83332 <small>(his 1.833)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/66.webp" loading="lazy" alt="6 slices of 1/6"><figcaption>6 slices of 1/6<span>1.95158 <small>(his 1.951)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.067455"><img src="img/0112/67.webp" loading="lazy" alt="7 slices of 1/6"><figcaption>7 slices of 1/6<span>2.09459 <small>(his 2.096)</small></span><b class="better">0.067% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/68.webp" loading="lazy" alt="8 slices of 1/6"><figcaption>8 slices of 1/6<span>2.18702 <small>(his 2.187)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/69.webp" loading="lazy" alt="9 slices of 1/6"><figcaption>9 slices of 1/6<span>2.37107</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/71.webp" loading="lazy" alt="1 slices of 1/7"><figcaption>1 slices of 1/7<span>0.94389 <small>(his 0.943)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/72.webp" loading="lazy" alt="2 slices of 1/7"><figcaption>2 slices of 1/7<span>1.10908 <small>(his 1.109)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/73.webp" loading="lazy" alt="3 slices of 1/7"><figcaption>3 slices of 1/7<span>1.34100 <small>(his 1.34)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/74.webp" loading="lazy" alt="4 slices of 1/7"><figcaption>4 slices of 1/7<span>1.48158 <small>(his 1.481)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/75.webp" loading="lazy" alt="5 slices of 1/7"><figcaption>5 slices of 1/7<span>1.68504 <small>(his 1.685)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/76.webp" loading="lazy" alt="6 slices of 1/7"><figcaption>6 slices of 1/7<span>1.81593 <small>(his 1.815)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.125401"><img src="img/0112/77.webp" loading="lazy" alt="7 slices of 1/7"><figcaption>7 slices of 1/7<span>1.93757 <small>(his 1.94)</small></span><b class="better">0.13% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/78.webp" loading="lazy" alt="8 slices of 1/7"><figcaption>8 slices of 1/7<span>2.02199 <small>(his 2.021)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/79.webp" loading="lazy" alt="9 slices of 1/7"><figcaption>9 slices of 1/7<span>2.16604</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/81.webp" loading="lazy" alt="1 slices of 1/8"><figcaption>1 slices of 1/8<span>0.92388 <small>(his 0.923)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/82.webp" loading="lazy" alt="2 slices of 1/8"><figcaption>2 slices of 1/8<span>1.00000 <small>(his 1)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/83.webp" loading="lazy" alt="3 slices of 1/8"><figcaption>3 slices of 1/8<span>1.20711 <small>(his 1.207)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/84.webp" loading="lazy" alt="4 slices of 1/8"><figcaption>4 slices of 1/8<span>1.39807 <small>(his 1.398)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/85.webp" loading="lazy" alt="5 slices of 1/8"><figcaption>5 slices of 1/8<span>1.55432 <small>(his 1.554)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/86.webp" loading="lazy" alt="6 slices of 1/8"><figcaption>6 slices of 1/8<span>1.63900 <small>(his 1.638)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.196825"><img src="img/0112/87.webp" loading="lazy" alt="7 slices of 1/8"><figcaption>7 slices of 1/8<span>1.78249 <small>(his 1.786)</small></span><b class="better">0.2% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.338976"><img src="img/0112/88.webp" loading="lazy" alt="8 slices of 1/8"><figcaption>8 slices of 1/8<span>1.90851 <small>(his 1.915)</small></span><b class="better">0.34% better</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/89.webp" loading="lazy" alt="9 slices of 1/8"><figcaption>9 slices of 1/8<span>1.99193</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/91.webp" loading="lazy" alt="1 slices of 1/9"><figcaption>1 slices of 1/9<span>0.90631 <small>(his 0.906)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/92.webp" loading="lazy" alt="2 slices of 1/9"><figcaption>2 slices of 1/9<span>0.99620 <small>(his 0.996)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/93.webp" loading="lazy" alt="3 slices of 1/9"><figcaption>3 slices of 1/9<span>1.16607 <small>(his 1.166)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/94.webp" loading="lazy" alt="4 slices of 1/9"><figcaption>4 slices of 1/9<span>1.28282 <small>(his 1.282)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/95.webp" loading="lazy" alt="5 slices of 1/9"><figcaption>5 slices of 1/9<span>1.45615 <small>(his 1.456)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.066023"><img src="img/0112/96.webp" loading="lazy" alt="6 slices of 1/9"><figcaption>6 slices of 1/9<span>1.54998 <small>(his 1.551)</small></span><b class="better">0.066% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.597945"><img src="img/0112/97.webp" loading="lazy" alt="7 slices of 1/9"><figcaption>7 slices of 1/9<span>1.69382 <small>(his 1.704)</small></span><b class="better">0.6% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/98.webp" loading="lazy" alt="8 slices of 1/9"><figcaption>8 slices of 1/9<span>1.79815 <small>(his 1.798)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/99.webp" loading="lazy" alt="9 slices of 1/9"><figcaption>9 slices of 1/9<span>1.89641</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/101.webp" loading="lazy" alt="1 slices of 1/10"><figcaption>1 slices of 1/10<span>0.89101 <small>(his 0.891)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/102.webp" loading="lazy" alt="2 slices of 1/10"><figcaption>2 slices of 1/10<span>0.98769 <small>(his 0.987)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/103.webp" loading="lazy" alt="3 slices of 1/10"><figcaption>3 slices of 1/10<span>1.10823 <small>(his 1.108)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/104.webp" loading="lazy" alt="4 slices of 1/10"><figcaption>4 slices of 1/10<span>1.18471 <small>(his 1.184)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/105.webp" loading="lazy" alt="5 slices of 1/10"><figcaption>5 slices of 1/10<span>1.37103 <small>(his 1.371)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/106.webp" loading="lazy" alt="6 slices of 1/10"><figcaption>6 slices of 1/10<span>1.47223 <small>(his 1.472)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/107.webp" loading="lazy" alt="7 slices of 1/10"><figcaption>7 slices of 1/10<span>1.59427 <small>(his 1.594)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0112/108.webp" loading="lazy" alt="8 slices of 1/10"><figcaption>8 slices of 1/10<span>1.68120 <small>(his 1.681)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/109.webp" loading="lazy" alt="9 slices of 1/10"><figcaption>9 slices of 1/10<span>1.80079</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/210.webp" loading="lazy" alt="10 slices of 1/2"><figcaption>10 slices of 1/2<span>4.22249</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/211.webp" loading="lazy" alt="11 slices of 1/2"><figcaption>11 slices of 1/2<span>4.43895</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/212.webp" loading="lazy" alt="12 slices of 1/2"><figcaption>12 slices of 1/2<span>4.62032</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/310.webp" loading="lazy" alt="10 slices of 1/3"><figcaption>10 slices of 1/3<span>3.56001</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/311.webp" loading="lazy" alt="11 slices of 1/3"><figcaption>11 slices of 1/3<span>3.69809</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/312.webp" loading="lazy" alt="12 slices of 1/3"><figcaption>12 slices of 1/3<span>3.84383</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/410.webp" loading="lazy" alt="10 slices of 1/4"><figcaption>10 slices of 1/4<span>2.97103</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/411.webp" loading="lazy" alt="11 slices of 1/4"><figcaption>11 slices of 1/4<span>3.10845</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/412.webp" loading="lazy" alt="12 slices of 1/4"><figcaption>12 slices of 1/4<span>3.24287</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/510.webp" loading="lazy" alt="10 slices of 1/5"><figcaption>10 slices of 1/5<span>2.72010</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/511.webp" loading="lazy" alt="11 slices of 1/5"><figcaption>11 slices of 1/5<span>2.84507</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/512.webp" loading="lazy" alt="12 slices of 1/5"><figcaption>12 slices of 1/5<span>2.95721</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/610.webp" loading="lazy" alt="10 slices of 1/6"><figcaption>10 slices of 1/6<span>2.46570</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/611.webp" loading="lazy" alt="11 slices of 1/6"><figcaption>11 slices of 1/6<span>2.57489</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/612.webp" loading="lazy" alt="12 slices of 1/6"><figcaption>12 slices of 1/6<span>2.68800</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/710.webp" loading="lazy" alt="10 slices of 1/7"><figcaption>10 slices of 1/7<span>2.27511</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/711.webp" loading="lazy" alt="11 slices of 1/7"><figcaption>11 slices of 1/7<span>2.37448</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/712.webp" loading="lazy" alt="12 slices of 1/7"><figcaption>12 slices of 1/7<span>2.47571</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/810.webp" loading="lazy" alt="10 slices of 1/8"><figcaption>10 slices of 1/8<span>2.06483</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/811.webp" loading="lazy" alt="11 slices of 1/8"><figcaption>11 slices of 1/8<span>2.17332</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/812.webp" loading="lazy" alt="12 slices of 1/8"><figcaption>12 slices of 1/8<span>2.27617</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/910.webp" loading="lazy" alt="10 slices of 1/9"><figcaption>10 slices of 1/9<span>1.97998</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/911.webp" loading="lazy" alt="11 slices of 1/9"><figcaption>11 slices of 1/9<span>2.06783</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/912.webp" loading="lazy" alt="12 slices of 1/9"><figcaption>12 slices of 1/9<span>2.15434</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/1010.webp" loading="lazy" alt="10 slices of 1/10"><figcaption>10 slices of 1/10<span>1.86234</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/1011.webp" loading="lazy" alt="11 slices of 1/10"><figcaption>11 slices of 1/10<span>1.95743</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0112/1012.webp" loading="lazy" alt="12 slices of 1/10"><figcaption>12 slices of 1/10<span>2.03113</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+<footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0112.html">His page</a></footer>
+</main><script>
+const its=[...document.querySelectorAll('.it')],grid=document.querySelector('.grid.all');let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
+const o=document.getElementById('o');o.onchange=()=>{const s=o.value;grid.append(...(s?[...its].sort((a,b)=>b.dataset.g-a.dataset.g):its))};o.onchange();show();
+</script>
+</body>
+</html>

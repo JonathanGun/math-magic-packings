@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>August 2013: Circles of radius 1 to n, no center inside another</title>
+<meta name="author" content="Jonathan Yudi Gunawan">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 0 0 1rem; }
+  .stats b { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .stats span { color: var(--muted); font-size: .85rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  h2 a { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: .5rem; }
+  p, li { max-width: 40rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: .75rem 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 4px; border-radius: 8px; display: block; background: #fff; }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  h3 a { font-weight: 400; font-size: .85rem; margin-left: .5rem; }
+  figure.tie img, figure.behind img { opacity: .55; }
+  figure.behind .st { color: var(--fg); }
+  .j { color: var(--muted); font-size: .75rem; margin-left: .3rem; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  pre { font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; overflow-x: auto; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .view { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: .5rem 0 0; }
+  .view button { font: inherit; font-size: .85rem; padding: .3rem .9rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .view button.on { background: var(--line); color: var(--fg); }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.5rem 0 .75rem; }
+  .filters select, .filters input { font: inherit; font-size: .85rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; width: 100%; }
+  th, td { text-align: left; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+  th[data-s]:not([data-s=''])::after { content: ' ' attr(data-s); }
+  .r { text-align: right; }
+
+  .better { color: #1a7f37; } .worse { color: #b3432b; } .tie, .new { color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .better { color: #56d364; } .worse { color: #ff8f73; } }
+  figcaption span.better, figcaption span.worse { color: inherit; } figcaption b { font-weight: 600; }
+  figure.tie img, figure.behind img { opacity: 1; } figure[hidden] { display: none; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; margin: 1rem 0; } @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .todo { list-style: none; padding: 0; margin: .5rem 0 0; columns: 3; font-size: .85rem; color: var(--muted); } .todo span { display: inline-block; width: 2.2rem; } .todo li { break-inside: avoid; } @media (max-width: 640px) { .todo { columns: 1; } }
+  .note { margin: 1rem 0 0; }
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">Math Magic packings</a>
+<h1>Circles of radius 1 to n, no center inside another</h1>
+<p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0813.html">August 2013</a></p>
+<div class="view"><button data-v="all">All</button><button data-v="better">Better 10</button><button data-v="worse">Worse 1</button><button data-v="tie">Tie 12</button><button data-v="new">Not on his list 10</button></div>
+<div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<div class="grid all">
+<figure class="it" data-m="worse" data-g="-0.003638"><img src="img/0813/4.webp" loading="lazy" alt="4 centers in a square"><figcaption>4 centers in a square<span>3.87255 <small>(his 3.8724+)</small></span><b class="worse">0.0036% worse</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/5.webp" loading="lazy" alt="5 centers in a square"><figcaption>5 centers in a square<span>4.98363 <small>(his 4.9836+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/6.webp" loading="lazy" alt="6 centers in a square"><figcaption>6 centers in a square<span>6.66911 <small>(his 6.6691+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/7.webp" loading="lazy" alt="7 centers in a square"><figcaption>7 centers in a square<span>8.58502 <small>(his 8.5850+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/8.webp" loading="lazy" alt="8 centers in a square"><figcaption>8 centers in a square<span>10.71696 <small>(his 10.7169+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.314961"><img src="img/0813/9.webp" loading="lazy" alt="9 centers in a square"><figcaption>9 centers in a square<span>13.03372 <small>(his 13.0749+)</small></span><b class="better">0.31% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/10.webp" loading="lazy" alt="10 centers in a square"><figcaption>10 centers in a square<span>15.13222 <small>(his 15.1322+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.166844"><img src="img/0813/11.webp" loading="lazy" alt="11 centers in a square"><figcaption>11 centers in a square<span>17.50625 <small>(his 17.5355+)</small></span><b class="better">0.17% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.036634"><img src="img/0813/12.webp" loading="lazy" alt="12 centers in a square"><figcaption>12 centers in a square<span>19.91131 <small>(his 19.9186+)</small></span><b class="better">0.037% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.748135"><img src="img/0813/13.webp" loading="lazy" alt="13 centers in a square"><figcaption>13 centers in a square<span>22.27133 <small>(his 22.4392+)</small></span><b class="better">0.75% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.296680"><img src="img/0813/14.webp" loading="lazy" alt="14 centers in a square"><figcaption>14 centers in a square<span>24.85325 <small>(his 24.9272+)</small></span><b class="better">0.3% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.267310"><img src="img/0813/15.webp" loading="lazy" alt="15 centers in a square"><figcaption>15 centers in a square<span>27.46928 <small>(his 27.5429+)</small></span><b class="better">0.27% better</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0813/16.webp" loading="lazy" alt="16 centers in a square"><figcaption>16 centers in a square<span>30.03957</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0813/17.webp" loading="lazy" alt="17 centers in a square"><figcaption>17 centers in a square<span>32.96357</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0813/18.webp" loading="lazy" alt="18 centers in a square"><figcaption>18 centers in a square<span>36.04884</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0813/19.webp" loading="lazy" alt="19 centers in a square"><figcaption>19 centers in a square<span>39.15615</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0813/20.webp" loading="lazy" alt="20 centers in a square"><figcaption>20 centers in a square<span>42.53241</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/c5.webp" loading="lazy" alt="5 circles in a square"><figcaption>5 circles in a square<span>12.56044 <small>(his 12.5604+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/c6.webp" loading="lazy" alt="6 circles in a square"><figcaption>6 circles in a square<span>15.46954 <small>(his 15.4695+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/c7.webp" loading="lazy" alt="7 circles in a square"><figcaption>7 circles in a square<span>18.49949 <small>(his 18.4994+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/c8.webp" loading="lazy" alt="8 circles in a square"><figcaption>8 circles in a square<span>21.67856 <small>(his 21.6785+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/c9.webp" loading="lazy" alt="9 circles in a square"><figcaption>9 circles in a square<span>25.39520 <small>(his 25.3951+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/c10.webp" loading="lazy" alt="10 circles in a square"><figcaption>10 circles in a square<span>28.68356 <small>(his 28.6835+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.127075"><img src="img/0813/c11.webp" loading="lazy" alt="11 circles in a square"><figcaption>11 circles in a square<span>32.49066 <small>(his 32.5320+)</small></span><b class="better">0.13% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0813/c12.webp" loading="lazy" alt="12 circles in a square"><figcaption>12 circles in a square<span>36.37241 <small>(his 36.3724+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.045122"><img src="img/0813/c13.webp" loading="lazy" alt="13 circles in a square"><figcaption>13 circles in a square<span>40.23644 <small>(his 40.2546+)</small></span><b class="better">0.045% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.205392"><img src="img/0813/c14.webp" loading="lazy" alt="14 circles in a square"><figcaption>14 circles in a square<span>44.10952 <small>(his 44.2003+)</small></span><b class="better">0.21% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.067759"><img src="img/0813/c15.webp" loading="lazy" alt="15 circles in a square"><figcaption>15 circles in a square<span>48.15555 <small>(his 48.1882+)</small></span><b class="better">0.068% better</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0813/c16.webp" loading="lazy" alt="16 circles in a square"><figcaption>16 circles in a square<span>52.29381</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0813/c17.webp" loading="lazy" alt="17 circles in a square"><figcaption>17 circles in a square<span>56.67407</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0813/c18.webp" loading="lazy" alt="18 circles in a square"><figcaption>18 circles in a square<span>61.02076</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0813/c19.webp" loading="lazy" alt="19 circles in a square"><figcaption>19 circles in a square<span>65.38510</span><b class="new">not on his list</b></figcaption></figure>
+<figure class="it" data-m="new" data-g="0.000000"><img src="img/0813/c20.webp" loading="lazy" alt="20 circles in a square"><figcaption>20 circles in a square<span>70.27537</span><b class="new">not on his list</b></figcaption></figure>
+</div>
+<footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0813.html">His page</a></footer>
+</main><script>
+const its=[...document.querySelectorAll('.it')],grid=document.querySelector('.grid.all');let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
+const o=document.getElementById('o');o.onchange=()=>{const s=o.value;grid.append(...(s?[...its].sort((a,b)=>b.dataset.g-a.dataset.g):its))};o.onchange();show();
+</script>
+</body>
+</html>
