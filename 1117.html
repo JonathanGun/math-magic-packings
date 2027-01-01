@@ -68,17 +68,16 @@
 <h1>Cutting a disk and moving the pieces</h1>
 <p class="lede"><a href="https://erich-friedman.github.io/mathmagic/1117.html">November 2017</a><br>A unit disk is cut by n straight cuts and the pieces are moved, so that the given number of equal shapes fits inside. The number is the radius of the circles or the side of the polygons, bigger is better. The blue lines are the shapes that fit inside.</p>
 <nav class="jump"><a href="#g0">1 hexagon</a><a href="#g1">1 pentagon</a><a href="#g2">1 squares</a><a href="#g3">1 triangles</a><a href="#g4">2 circles</a><a href="#g5">2 squares</a><a href="#g6">2 triangles</a><a href="#g7">3 circles</a><a href="#g8">3 squares</a><a href="#g9">3 triangles</a><a href="#g10">4 circles</a><a href="#g11">4 squares</a><a href="#g12">5 circles</a></nav>
-<div class="view"><button data-v="all">All</button><button data-v="better">Better 5</button><button data-v="worse">Worse 15</button><button data-v="tie">Tie 10</button></div>
+<div class="view"><button data-v="all">All</button><button data-v="better">Better 6</button><button data-v="worse">Worse 12</button><button data-v="tie">Tie 11</button></div>
 <div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
-<section id="g0"><h2>1 hexagon<small><b class="better">1 better</b> · <b class="worse">1 worse</b></small></h2>
+<section id="g0"><h2>1 hexagon<small><b class="better">2 better</b></small></h2>
 <div class="grid all">
-<figure class="it" data-m="better" data-g="0.180801"><img src="img/1117/h-1-2.webp" loading="lazy" alt="1 hexagon, 2 cuts"><figcaption>1 hexagon, 2 cuts<span>1.00882 <small>(his 1.007+)</small></span><b class="better">0.18% better</b></figcaption></figure>
-<figure class="it" data-m="worse" data-g="-0.171254"><img src="img/1117/h-1-3.webp" loading="lazy" alt="1 hexagon, 3 cuts"><figcaption>1 hexagon, 3 cuts<span>1.01625 <small>(his 1.018+)</small></span><b class="worse">0.17% worse</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.197336"><img src="img/1117/h-1-2.webp" loading="lazy" alt="1 hexagon, 2 cuts"><figcaption>1 hexagon, 2 cuts<span>1.00898 <small>(his 1.007+)</small></span><b class="better">0.2% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.383220"><img src="img/1117/h-1-3.webp" loading="lazy" alt="1 hexagon, 3 cuts"><figcaption>1 hexagon, 3 cuts<span>1.02190 <small>(his 1.018+)</small></span><b class="better">0.38% better</b></figcaption></figure>
 </div>
 </section>
-<section id="g1"><h2>1 pentagon<small><b class="worse">1 worse</b> · <b class="tie">1 tie</b></small></h2>
+<section id="g1"><h2>1 pentagon<small><b class="worse">1 worse</b></small></h2>
 <div class="grid all">
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/1117/p-1-1.webp" loading="lazy" alt="1 pentagon, 1 cut"><figcaption>1 pentagon, 1 cut<span>1.17557 <small>(his 1.175+)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-0.021780"><img src="img/1117/p-1-2.webp" loading="lazy" alt="1 pentagon, 2 cuts"><figcaption>1 pentagon, 2 cuts<span>1.20273 <small>(his 1.203+)</small></span><b class="worse">0.022% worse</b></figcaption></figure>
 </div>
 </section>
@@ -98,9 +97,9 @@
 <figure class="it" data-m="worse" data-g="-2.539464"><img src="img/1117/t-1-4.webp" loading="lazy" alt="1 triangle, 4 cuts"><figcaption>1 triangle, 4 cuts<span>2.20748 <small>(his 2.265+)</small></span><b class="worse">2.5% worse</b></figcaption></figure>
 </div>
 </section>
-<section id="g4"><h2>2 circles<small><b class="better">2 better</b> · <b class="worse">1 worse</b></small></h2>
+<section id="g4"><h2>2 circles<small><b class="better">2 better</b> · <b class="tie">1 tie</b></small></h2>
 <div class="grid all">
-<figure class="it" data-m="worse" data-g="-0.003214"><img src="img/1117/c-2-1.webp" loading="lazy" alt="2 circles, 1 cut"><figcaption>2 circles, 1 cut<span>0.56248 <small>(his 9/16)</small></span><b class="worse">0.0032% worse</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/1117/c-2-1.webp" loading="lazy" alt="2 circles, 1 cut"><figcaption>2 circles, 1 cut<span>0.56250 <small>(his 9/16)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="1.151710"><img src="img/1117/c-2-2.webp" loading="lazy" alt="2 circles, 2 cuts"><figcaption>2 circles, 2 cuts<span>0.61803 <small>(his .611+)</small></span><b class="better">1.2% better</b></figcaption></figure>
 <figure class="it" data-m="better" data-g="1.497478"><img src="img/1117/c-2-3.webp" loading="lazy" alt="2 circles, 3 cuts"><figcaption>2 circles, 3 cuts<span>0.66582 <small>(his .656+)</small></span><b class="better">1.5% better</b></figcaption></figure>
 </div>
@@ -118,11 +117,11 @@
 <figure class="it" data-m="worse" data-g="-6.222478"><img src="img/1117/t-2-2.webp" loading="lazy" alt="2 triangles, 2 cuts"><figcaption>2 triangles, 2 cuts<span>1.41697 <small>(his 1.511+)</small></span><b class="worse">6.2% worse</b></figcaption></figure>
 </div>
 </section>
-<section id="g7"><h2>3 circles<small><b class="worse">1 worse</b> · <b class="tie">2 tie</b></small></h2>
+<section id="g7"><h2>3 circles<small><b class="tie">3 tie</b></small></h2>
 <div class="grid all">
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/1117/c-3-1.webp" loading="lazy" alt="3 circles, 1 cut"><figcaption>3 circles, 1 cut<span>0.47882 <small>(his .478+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/1117/c-3-1.webp" loading="lazy" alt="3 circles, 1 cut"><figcaption>3 circles, 1 cut<span>0.47893 <small>(his .478+)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="tie" data-g="0.000000"><img src="img/1117/c-3-2.webp" loading="lazy" alt="3 circles, 2 cuts"><figcaption>3 circles, 2 cuts<span>0.50000 <small>(his 1/2)</small></span><b class="tie">tie</b></figcaption></figure>
-<figure class="it" data-m="worse" data-g="-0.583884"><img src="img/1117/c-3-3.webp" loading="lazy" alt="3 circles, 3 cuts"><figcaption>3 circles, 3 cuts<span>0.50702 <small>(his .510+)</small></span><b class="worse">0.58% worse</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/1117/c-3-3.webp" loading="lazy" alt="3 circles, 3 cuts"><figcaption>3 circles, 3 cuts<span>0.51011 <small>(his .510+)</small></span><b class="tie">tie</b></figcaption></figure>
 </div>
 </section>
 <section id="g8"><h2>3 squares<small><b class="better">1 better</b> · <b class="tie">1 tie</b></small></h2>
@@ -138,7 +137,7 @@
 </section>
 <section id="g10"><h2>4 circles<small><b class="worse">1 worse</b> · <b class="tie">1 tie</b></small></h2>
 <div class="grid all">
-<figure class="it" data-m="tie" data-g="0.000000"><img src="img/1117/c-4-1.webp" loading="lazy" alt="4 circles, 1 cut"><figcaption>4 circles, 1 cut<span>0.42782 <small>(his .427+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/1117/c-4-1.webp" loading="lazy" alt="4 circles, 1 cut"><figcaption>4 circles, 1 cut<span>0.42797 <small>(his .427+)</small></span><b class="tie">tie</b></figcaption></figure>
 <figure class="it" data-m="worse" data-g="-1.166845"><img src="img/1117/c-4-2.webp" loading="lazy" alt="4 circles, 2 cuts"><figcaption>4 circles, 2 cuts<span>0.42794 <small>(his .433+)</small></span><b class="worse">1.2% worse</b></figcaption></figure>
 </div>
 </section>
