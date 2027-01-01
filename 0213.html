@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>February 2013: Clusters of integer triangles in a circle</title>
+<meta name="author" content="Jonathan Yudi Gunawan">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 0 0 1rem; }
+  .stats b { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .stats span { color: var(--muted); font-size: .85rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  h2 a { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: .5rem; }
+  p, li { max-width: 40rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: .75rem 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 4px; border-radius: 8px; display: block; background: #fff; }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  h3 a { font-weight: 400; font-size: .85rem; margin-left: .5rem; }
+  figure.tie img, figure.behind img { opacity: .55; }
+  figure.behind .st { color: var(--fg); }
+  .j { color: var(--muted); font-size: .75rem; margin-left: .3rem; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  pre { font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; overflow-x: auto; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .view { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: .5rem 0 0; }
+  .view button { font: inherit; font-size: .85rem; padding: .3rem .9rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .view button.on { background: var(--line); color: var(--fg); }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.5rem 0 .75rem; }
+  .filters select, .filters input { font: inherit; font-size: .85rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; width: 100%; }
+  th, td { text-align: left; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+  th[data-s]:not([data-s=''])::after { content: ' ' attr(data-s); }
+  .r { text-align: right; }
+
+  .better { color: #1a7f37; } .worse { color: #b3432b; } .tie, .new { color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .better { color: #56d364; } .worse { color: #ff8f73; } }
+  figcaption span.better, figcaption span.worse { color: inherit; } figcaption b { font-weight: 600; }
+  figure.tie img, figure.behind img { opacity: 1; } figure[hidden] { display: none; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; margin: 1rem 0; } @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .todo { list-style: none; padding: 0; margin: .5rem 0 0; columns: 3; font-size: .85rem; color: var(--muted); } .todo span { display: inline-block; width: 2.2rem; } .todo li { break-inside: avoid; } @media (max-width: 640px) { .todo { columns: 1; } }
+  .note { margin: 1rem 0 0; } .todo.one { columns: 1; } .todo.one span { width: 4.5rem; }
+  .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
+  .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
+  @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }
+  section[hidden] { display: none; } section h2 small { font-weight: 400; margin-left: .5rem; text-transform: none; letter-spacing: 0; } .jump { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 1rem 0; font-size: .85rem; }</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">Math Magic packings</a>
+<h1>Clusters of integer triangles in a circle</h1>
+<p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0213.html">February 2013</a><br>Every triangle with whole-number sides and perimeter n, or perimeter at most n, used once and joined along whole edges. The number is the radius of the circle, smaller is better.</p>
+<nav class="jump"><a href="#g0">Perimeter at most n</a><a href="#g1">Perimeter n</a></nav>
+<div class="view"><button data-v="all">All</button><button data-v="better">Better 1</button><button data-v="worse">Worse 2</button><button data-v="tie">Tie 9</button></div>
+<div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<section id="g0"><h2>Perimeter at most n<small><b class="worse">1 worse</b> · <b class="tie">2 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0213/m-7.webp" loading="lazy" alt="5 triangles with perimeter at most 7"><figcaption>5 triangles with perimeter at most 7<span>1.98166 <small>(his 1.9816+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0213/m-9.webp" loading="lazy" alt="9 triangles with perimeter at most 9"><figcaption>9 triangles with perimeter at most 9<span>2.87459 <small>(his 2.8745+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-0.325309"><img src="img/0213/m-11.webp" loading="lazy" alt="15 triangles with perimeter at most 11"><figcaption>15 triangles with perimeter at most 11<span>4.07000 <small>(his 4.0568+)</small></span><b class="worse">0.33% worse</b></figcaption></figure>
+</div>
+</section>
+<section id="g1"><h2>Perimeter n<small><b class="better">1 better</b> · <b class="worse">1 worse</b> · <b class="tie">7 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0213/e-5.webp" loading="lazy" alt="1 triangle with perimeter 5"><figcaption>1 triangle with perimeter 5<span>1.03280 <small>(his 1.0327+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0213/e-7.webp" loading="lazy" alt="2 triangles with perimeter 7"><figcaption>2 triangles with perimeter 7<span>1.53022 <small>(his 1.5302+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0213/e-9.webp" loading="lazy" alt="3 triangles with perimeter 9"><figcaption>3 triangles with perimeter 9<span>2.54687 <small>(his 2.5468+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0213/e-10.webp" loading="lazy" alt="2 triangles with perimeter 10"><figcaption>2 triangles with perimeter 10<span>2.27400 <small>(his 2.2739+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0213/e-12.webp" loading="lazy" alt="3 triangles with perimeter 12"><figcaption>3 triangles with perimeter 12<span>3.49689 <small>(his 3.4968+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0213/e-15.webp" loading="lazy" alt="7 triangles with perimeter 15"><figcaption>7 triangles with perimeter 15<span>5.16073 <small>(his 5.1607+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0213/e-18.webp" loading="lazy" alt="7 triangles with perimeter 18"><figcaption>7 triangles with perimeter 18<span>6.29674 <small>(his 6.2967+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="worse" data-g="-0.009825"><img src="img/0213/e-20.webp" loading="lazy" alt="8 triangles with perimeter 20"><figcaption>8 triangles with perimeter 20<span>7.35413 <small>(his 7.3534+)</small></span><b class="worse">0.0098% worse</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.126989"><img src="img/0213/e-25.webp" loading="lazy" alt="16 triangles with perimeter 25"><figcaption>16 triangles with perimeter 25<span>11.21853 <small>(his 11.3464+)</small></span><b class="better">1.1% better</b></figcaption></figure>
+</div>
+</section>
+<footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0213.html">His page</a></footer>
+</main><script>
+const its=[...document.querySelectorAll('.it')],secs=[...document.querySelectorAll('section')].map(s=>[s,[...s.querySelectorAll('.it')]]);let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);secs.forEach(([s,a])=>s.hidden=a.every(f=>f.hidden));document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
+const o=document.getElementById('o');o.onchange=()=>{const v=o.value;secs.forEach(([s,a])=>s.querySelector('.grid').append(...(v?[...a].sort((x,y)=>y.dataset.g-x.dataset.g):a)))};o.onchange();show();
+</script>
+</body>
+</html>

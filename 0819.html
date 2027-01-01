@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>August 2019: Reaching the centre of a pond</title>
+<meta name="author" content="Jonathan Yudi Gunawan">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 0 0 1rem; }
+  .stats b { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .stats span { color: var(--muted); font-size: .85rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  h2 a { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: .5rem; }
+  p, li { max-width: 40rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: .75rem 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 4px; border-radius: 8px; display: block; background: #fff; }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  h3 a { font-weight: 400; font-size: .85rem; margin-left: .5rem; }
+  figure.tie img, figure.behind img { opacity: .55; }
+  figure.behind .st { color: var(--fg); }
+  .j { color: var(--muted); font-size: .75rem; margin-left: .3rem; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  pre { font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; overflow-x: auto; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .view { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: .5rem 0 0; }
+  .view button { font: inherit; font-size: .85rem; padding: .3rem .9rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .view button.on { background: var(--line); color: var(--fg); }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.5rem 0 .75rem; }
+  .filters select, .filters input { font: inherit; font-size: .85rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; width: 100%; }
+  th, td { text-align: left; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+  th[data-s]:not([data-s=''])::after { content: ' ' attr(data-s); }
+  .r { text-align: right; }
+
+  .better { color: #1a7f37; } .worse { color: #b3432b; } .tie, .new { color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .better { color: #56d364; } .worse { color: #ff8f73; } }
+  figcaption span.better, figcaption span.worse { color: inherit; } figcaption b { font-weight: 600; }
+  figure.tie img, figure.behind img { opacity: 1; } figure[hidden] { display: none; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; margin: 1rem 0; } @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .todo { list-style: none; padding: 0; margin: .5rem 0 0; columns: 3; font-size: .85rem; color: var(--muted); } .todo span { display: inline-block; width: 2.2rem; } .todo li { break-inside: avoid; } @media (max-width: 640px) { .todo { columns: 1; } }
+  .note { margin: 1rem 0 0; } .todo.one { columns: 1; } .todo.one span { width: 4.5rem; }
+  .c { font-style: normal; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; white-space: nowrap; color: var(--muted); }
+  .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
+  @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
+  .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }
+  section[hidden] { display: none; } section h2 small { font-weight: 400; margin-left: .5rem; text-transform: none; letter-spacing: 0; } .jump { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 1rem 0; font-size: .85rem; }</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">Math Magic packings</a>
+<h1>Reaching the centre of a pond</h1>
+<p class="lede"><a href="https://erich-friedman.github.io/mathmagic/0819.html">August 2019</a><br>Boards of length 1, each end resting on the bank or on another board, and the top board over the centre. The number is the radius of the round pond or the side of the others, bigger is better. Where he has no value for a number of boards, I compare with the next smaller number he lists.</p>
+<nav class="jump"><a href="#g0">Hexagonal ponds</a><a href="#g1">Pentagonal ponds</a><a href="#g2">Round ponds</a><a href="#g3">Square ponds</a><a href="#g4">Triangular ponds</a></nav>
+<div class="view"><button data-v="all">All</button><button data-v="better">Better 36</button><button data-v="tie">Tie 18</button></div>
+<div class="filters"><select id="o" aria-label="Order"><option value="g">Largest gain first</option><option value="">By size</option></select></div>
+<section id="g0"><h2>Hexagonal ponds<small><b class="better">1 better</b> · <b class="tie">3 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/h-1.webp" loading="lazy" alt="1 board, hexagonal pond"><figcaption>1 board, hexagonal pond<span>0.57735 <small>(his .577+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/h-2.webp" loading="lazy" alt="2 boards, hexagonal pond"><figcaption>2 boards, hexagonal pond<span>0.71823 <small>(his .718+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/h-3.webp" loading="lazy" alt="3 boards, hexagonal pond"><figcaption>3 boards, hexagonal pond<span>0.79003 <small>(his .790+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="3.235164"><img src="img/0819/h-4.webp" loading="lazy" alt="4 boards, hexagonal pond"><figcaption>4 boards, hexagonal pond<span>0.85685 <small>(his .830+)</small></span><b class="better">3.2% better</b></figcaption></figure>
+</div>
+</section>
+<section id="g1"><h2>Pentagonal ponds<small><b class="better">6 better</b> · <b class="tie">2 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/p-1.webp" loading="lazy" alt="1 board, pentagonal pond"><figcaption>1 board, pentagonal pond<span>0.69098 <small>(his .690+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/p-2.webp" loading="lazy" alt="2 boards, pentagonal pond"><figcaption>2 boards, pentagonal pond<span>0.88590 <small>(his .885+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="2.719792"><img src="img/0819/p-3.webp" loading="lazy" alt="3 boards, pentagonal pond"><figcaption>3 boards, pentagonal pond<span>0.99535 <small>(his .969+)</small></span><b class="better">2.7% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.170436"><img src="img/0819/p-4.webp" loading="lazy" alt="4 boards, pentagonal pond"><figcaption>4 boards, pentagonal pond<span>1.09486 <small>(his 1.093+)</small></span><b class="better">0.17% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="6.581482"><img src="img/0819/p-5.webp" loading="lazy" alt="5 boards, pentagonal pond"><figcaption>5 boards, pentagonal pond<span>1.16493 <small>(his 1.093+)</small></span><b class="better">6.6% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="11.065920"><img src="img/0819/p-6.webp" loading="lazy" alt="6 boards, pentagonal pond"><figcaption>6 boards, pentagonal pond<span>1.21395 <small>(his 1.093+)</small></span><b class="better">11% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="15.835755"><img src="img/0819/p-7.webp" loading="lazy" alt="7 boards, pentagonal pond"><figcaption>7 boards, pentagonal pond<span>1.26608 <small>(his 1.093+)</small></span><b class="better">16% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="20.717973"><img src="img/0819/p-8.webp" loading="lazy" alt="8 boards, pentagonal pond"><figcaption>8 boards, pentagonal pond<span>1.31944 <small>(his 1.093+)</small></span><b class="better">21% better</b></figcaption></figure>
+</div>
+</section>
+<section id="g2"><h2>Round ponds<small><b class="better">6 better</b> · <b class="tie">6 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/c-1.webp" loading="lazy" alt="1 board, round pond"><figcaption>1 board, round pond<span>0.50000 <small>(his .5)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/c-2.webp" loading="lazy" alt="2 boards, round pond"><figcaption>2 boards, round pond<span>0.62500 <small>(his .625)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/c-3.webp" loading="lazy" alt="3 boards, round pond"><figcaption>3 boards, round pond<span>0.70710 <small>(his .707+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/c-4.webp" loading="lazy" alt="4 boards, round pond"><figcaption>4 boards, round pond<span>0.75845 <small>(his .758+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/c-5.webp" loading="lazy" alt="5 boards, round pond"><figcaption>5 boards, round pond<span>0.80880 <small>(his .808+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.589320"><img src="img/0819/c-6.webp" loading="lazy" alt="6 boards, round pond"><figcaption>6 boards, round pond<span>0.84897 <small>(his .844+)</small></span><b class="better">0.59% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="2.361639"><img src="img/0819/c-7.webp" loading="lazy" alt="7 boards, round pond"><figcaption>7 boards, round pond<span>0.88952 <small>(his .869+)</small></span><b class="better">2.4% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="2.702608"><img src="img/0819/c-8.webp" loading="lazy" alt="8 boards, round pond"><figcaption>8 boards, round pond<span>0.92432 <small>(his .900+)</small></span><b class="better">2.7% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.339957"><img src="img/0819/c-9.webp" loading="lazy" alt="9 boards, round pond"><figcaption>9 boards, round pond<span>0.95824 <small>(his .955+)</small></span><b class="better">0.34% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.431580"><img src="img/0819/c-10.webp" loading="lazy" alt="10 boards, round pond"><figcaption>10 boards, round pond<span>0.98997 <small>(his .976+)</small></span><b class="better">1.4% better</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/c-11.webp" loading="lazy" alt="11 boards, round pond"><figcaption>11 boards, round pond<span>1.02019 <small>(his 1.020+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.677829"><img src="img/0819/c-12.webp" loading="lazy" alt="12 boards, round pond"><figcaption>12 boards, round pond<span>1.04604 <small>(his 1.039+)</small></span><b class="better">0.68% better</b></figcaption></figure>
+</div>
+</section>
+<section id="g3"><h2>Square ponds<small><b class="better">15 better</b> · <b class="tie">4 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/s-1.webp" loading="lazy" alt="1 board, square pond"><figcaption>1 board, square pond<span>1.00000 <small>(his 1)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/s-2.webp" loading="lazy" alt="2 boards, square pond"><figcaption>2 boards, square pond<span>1.19297 <small>(his 1.192+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/s-3.webp" loading="lazy" alt="3 boards, square pond"><figcaption>3 boards, square pond<span>1.41421 <small>(his 1.414+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/s-4.webp" loading="lazy" alt="4 boards, square pond"><figcaption>4 boards, square pond<span>1.48054 <small>(his 1.480+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="2.089358"><img src="img/0819/s-5.webp" loading="lazy" alt="5 boards, square pond"><figcaption>5 boards, square pond<span>1.56298 <small>(his 1.531+)</small></span><b class="better">2.1% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="2.052716"><img src="img/0819/s-6.webp" loading="lazy" alt="6 boards, square pond"><figcaption>6 boards, square pond<span>1.65325 <small>(his 1.620+)</small></span><b class="better">2.1% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.738810"><img src="img/0819/s-7.webp" loading="lazy" alt="7 boards, square pond"><figcaption>7 boards, square pond<span>1.71961 <small>(his 1.707+)</small></span><b class="better">0.74% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.503680"><img src="img/0819/s-8.webp" loading="lazy" alt="8 boards, square pond"><figcaption>8 boards, square pond<span>1.78037 <small>(his 1.754+)</small></span><b class="better">1.5% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="5.659195"><img src="img/0819/s-9.webp" loading="lazy" alt="9 boards, square pond"><figcaption>9 boards, square pond<span>1.85326 <small>(his 1.754+)</small></span><b class="better">5.7% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="8.804435"><img src="img/0819/s-10.webp" loading="lazy" alt="10 boards, square pond"><figcaption>10 boards, square pond<span>1.90842 <small>(his 1.754+)</small></span><b class="better">8.8% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="11.469124"><img src="img/0819/s-11.webp" loading="lazy" alt="11 boards, square pond"><figcaption>11 boards, square pond<span>1.95516 <small>(his 1.754+)</small></span><b class="better">11% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.551383"><img src="img/0819/s-12.webp" loading="lazy" alt="12 boards, square pond"><figcaption>12 boards, square pond<span>2.00157 <small>(his 1.971+)</small></span><b class="better">1.6% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="3.763527"><img src="img/0819/s-13.webp" loading="lazy" alt="13 boards, square pond"><figcaption>13 boards, square pond<span>2.04517 <small>(his 1.971+)</small></span><b class="better">3.8% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.466265"><img src="img/0819/s-14.webp" loading="lazy" alt="14 boards, square pond"><figcaption>14 boards, square pond<span>2.08567 <small>(his 2.076+)</small></span><b class="better">0.47% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="2.657320"><img src="img/0819/s-15.webp" loading="lazy" alt="15 boards, square pond"><figcaption>15 boards, square pond<span>2.13116 <small>(his 2.076+)</small></span><b class="better">2.7% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="4.660097"><img src="img/0819/s-16.webp" loading="lazy" alt="16 boards, square pond"><figcaption>16 boards, square pond<span>2.17274 <small>(his 2.076+)</small></span><b class="better">4.7% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="5.900857"><img src="img/0819/s-17.webp" loading="lazy" alt="17 boards, square pond"><figcaption>17 boards, square pond<span>2.19850 <small>(his 2.076+)</small></span><b class="better">5.9% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="7.000360"><img src="img/0819/s-18.webp" loading="lazy" alt="18 boards, square pond"><figcaption>18 boards, square pond<span>2.22132 <small>(his 2.076+)</small></span><b class="better">7% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="1.448186"><img src="img/0819/s-19.webp" loading="lazy" alt="19 boards, square pond"><figcaption>19 boards, square pond<span>2.28664 <small>(his 2.254+)</small></span><b class="better">1.4% better</b></figcaption></figure>
+</div>
+</section>
+<section id="g4"><h2>Triangular ponds<small><b class="better">8 better</b> · <b class="tie">3 tie</b></small></h2>
+<div class="grid all">
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/t-1.webp" loading="lazy" alt="1 board, triangular pond"><figcaption>1 board, triangular pond<span>1.50000 <small>(his 1.5)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/t-2.webp" loading="lazy" alt="2 boards, triangular pond"><figcaption>2 boards, triangular pond<span>2.15470 <small>(his 2.154+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="tie" data-g="0.000000"><img src="img/0819/t-3.webp" loading="lazy" alt="3 boards, triangular pond"><figcaption>3 boards, triangular pond<span>2.28828 <small>(his 2.288+)</small></span><b class="tie">tie</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.354434"><img src="img/0819/t-4.webp" loading="lazy" alt="4 boards, triangular pond"><figcaption>4 boards, triangular pond<span>2.45165 <small>(his 2.443+)</small></span><b class="better">0.35% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="6.185008"><img src="img/0819/t-5.webp" loading="lazy" alt="5 boards, triangular pond"><figcaption>5 boards, triangular pond<span>2.59409 <small>(his 2.443+)</small></span><b class="better">6.2% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="11.383758"><img src="img/0819/t-6.webp" loading="lazy" alt="6 boards, triangular pond"><figcaption>6 boards, triangular pond<span>2.72110 <small>(his 2.443+)</small></span><b class="better">11% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="16.382102"><img src="img/0819/t-7.webp" loading="lazy" alt="7 boards, triangular pond"><figcaption>7 boards, triangular pond<span>2.84321 <small>(his 2.443+)</small></span><b class="better">16% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="20.657688"><img src="img/0819/t-8.webp" loading="lazy" alt="8 boards, triangular pond"><figcaption>8 boards, triangular pond<span>2.94766 <small>(his 2.443+)</small></span><b class="better">21% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.890216"><img src="img/0819/t-9.webp" loading="lazy" alt="9 boards, triangular pond"><figcaption>9 boards, triangular pond<span>3.03982 <small>(his 3.013+)</small></span><b class="better">0.89% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.216772"><img src="img/0819/t-10.webp" loading="lazy" alt="10 boards, triangular pond"><figcaption>10 boards, triangular pond<span>3.12275 <small>(his 3.116+)</small></span><b class="better">0.22% better</b></figcaption></figure>
+<figure class="it" data-m="better" data-g="0.183590"><img src="img/0819/t-11.webp" loading="lazy" alt="11 boards, triangular pond"><figcaption>11 boards, triangular pond<span>3.20086 <small>(his 3.195+)</small></span><b class="better">0.18% better</b></figcaption></figure>
+</div>
+</section>
+<footer><a href="./">All months</a><a href="https://erich-friedman.github.io/mathmagic/0819.html">His page</a></footer>
+</main><script>
+const its=[...document.querySelectorAll('.it')],secs=[...document.querySelectorAll('section')].map(s=>[s,[...s.querySelectorAll('.it')]]);let on='all';
+function show(){its.forEach(f=>f.hidden=on!=='all'&&f.dataset.m!==on);secs.forEach(([s,a])=>s.hidden=a.every(f=>f.hidden));document.querySelectorAll('.view button').forEach(b=>b.classList.toggle('on',b.dataset.v===on))}
+document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{on=b.dataset.v;show()});
+const o=document.getElementById('o');o.onchange=()=>{const v=o.value;secs.forEach(([s,a])=>s.querySelector('.grid').append(...(v?[...a].sort((x,y)=>y.dataset.g-x.dataset.g):a)))};o.onchange();show();
+</script>
+</body>
+</html>
