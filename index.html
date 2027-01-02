@@ -60,6 +60,13 @@
   .c.next { background: #1a7f37; border-color: #1a7f37; color: #fff; } .c.ready { color: #1a7f37; border-color: currentColor; } .c.change { color: #9a6700; border-color: currentColor; }
   @media (prefers-color-scheme: dark) { .c.ready { color: #56d364; } .c.change { color: #e3b341; } }
   .cards a { text-decoration: none; } .cards b { font-weight: 600; } .view { flex-wrap: wrap; }
+  :root { --up: #1a7f37; --down: #b3432b; --same: #c4c4c1; } @media (prefers-color-scheme: dark) { :root { --up: #2ea043; --down: #ff8f73; --same: #4a4a48; } }
+  .whole { display: flex; gap: 2px; height: 12px; margin: .75rem 0 .5rem; } .whole i { border-radius: 3px; min-width: 4px; } .up { background: var(--up); } .down { background: var(--down); } .same { background: var(--same); }
+  .keys { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; font-size: .85rem; margin: 0 0 1.25rem; } .keys i { display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .4rem; }
+  .bars { list-style: none; padding: 0; margin: .75rem 0; } .bars li { max-width: none; } .bars li[hidden] { display: none; } .bars a { display: grid; grid-template-columns: minmax(0,13rem) 1fr; gap: .75rem; align-items: center; font-size: .82rem; line-height: 1.3; padding: .2rem 0; text-decoration: none; } .bars a:hover { background: var(--line); }
+  @media (max-width: 640px) { .bars a { grid-template-columns: 44% 1fr; } }
+  .bar { display: flex; align-items: center; gap: .4rem; padding-right: 3rem; } .bar i { flex: none; height: 12px; min-width: 2px; border-radius: 0 4px 4px 0; } .bar span { font-variant-numeric: tabular-nums; }
+  .more { font: inherit; font-size: .85rem; padding: .3rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
   section[hidden] { display: none; } section h2 small { font-weight: 400; margin-left: .5rem; text-transform: none; letter-spacing: 0; } .jump { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 1rem 0; font-size: .85rem; }</style>
 </head>
 <body>
@@ -67,6 +74,54 @@
 <a class="back" href="https://jonathangun.github.io/">Jonathan Gunawan</a>
 <h1>Math Magic packings</h1>
 <p class="lede">My packings for Erich Friedman's <a href="https://erich-friedman.github.io/mathmagic/">Math Magic</a>, his problem of the month, next to the best ones on his pages.</p>
+<h2>Improvement by month</h2>
+<div class="whole" aria-hidden="true"><i class="up" style="flex:868"></i><i class="same" style="flex:3692"></i><i class="down" style="flex:66"></i></div>
+<p class="keys"><span><i class="up"></i>868 better</span><span><i class="same"></i>3,692 tie</span><span><i class="down"></i>66 worse</span></p>
+<div class="view"><button data-b="n" class="on">Number better</button><button data-b="g">Average gain</button></div>
+<ul class="bars">
+<li data-n="209" data-g="1.6193"><a href="0113.html" title="January 2013: 209 better, 90 tie, 1 worse"><span>k squares of each area 1 to n in a square</span><span class="bar"><i class="up" style="width:100.0%"></i><span>209</span></span></a></li>
+<li data-n="87" data-g="0.3884"><a href="0712.html" title="July 2012: 87 better, 346 tie, 3 worse"><span>Squares with cut corners in a square</span><span class="bar"><i class="up" style="width:41.6%"></i><span>87</span></span></a></li>
+<li data-n="54" data-g="7.6491"><a href="0300.html" title="March 2000: 54 better, 13 tie, 1 worse"><span>Longest Sokoban levels</span><span class="bar"><i class="up" style="width:25.8%"></i><span>54</span></span></a></li>
+<li data-n="49" data-g="1.1503"><a href="0408.html" title="April 2008: 49 better, 303 tie, 24 worse"><span>One shape for a polyomino or polyiamond</span><span class="bar"><i class="up" style="width:23.4%"></i><span>49</span></span></a></li>
+<li data-n="34" data-g="0.2366"><a href="0915.html" title="September 2015: 34 better, 158 tie, 0 worse"><span>Squares in polyominoes</span><span class="bar"><i class="up" style="width:16.3%"></i><span>34</span></span></a></li>
+<li data-n="31" data-g="4.5123"><a href="0405.html" title="April 2005: 31 better, 15 tie, 0 worse"><span>Largest rigid tents</span><span class="bar"><i class="up" style="width:14.8%"></i><span>31</span></span></a></li>
+<li data-n="29" data-g="1.3011"><a href="0818.html" title="August 2018: 29 better, 33 tie, 1 worse"><span>Squares covering a square one, two or three times</span><span class="bar"><i class="up" style="width:13.9%"></i><span>29</span></span></a></li>
+<li data-n="29" data-g="0.2003"><a href="0104.html" title="January 2004: 29 better, 8 tie, 0 worse"><span>Squares of areas 1 to n in a square</span><span class="bar"><i class="up" style="width:13.9%"></i><span>29</span></span></a></li>
+<li data-n="24" data-g="1.3177"><a href="0514.html" title="May 2014: 24 better, 40 tie, 1 worse"><span>Two sizes of circle in a square</span><span class="bar"><i class="up" style="width:11.5%"></i><span>24</span></span></a></li>
+<li data-n="24" data-g="0.6206"><a href="1206.html" title="December 2006: 24 better, 54 tie, 2 worse"><span>Cutting a regular polygon into triangles</span><span class="bar"><i class="up" style="width:11.5%"></i><span>24</span></span></a></li>
+<li data-n="23" data-g="0.1230"><a href="0311.html" title="March 2011: 23 better, 285 tie, 2 worse"><span>Circles of radius 1, 2 and 3 in a square, circle or triangle</span><span class="bar"><i class="up" style="width:11.0%"></i><span>23</span></span></a></li>
+<li data-n="21" data-g="1.2551"><a href="0819.html" title="August 2019: 21 better, 18 tie, 0 worse"><span>Reaching the centre of a pond</span><span class="bar"><i class="up" style="width:10.0%"></i><span>21</span></span></a></li>
+<li data-n="21" data-g="0.7409" hidden><a href="1213.html" title="December 2013: 21 better, 21 tie, 0 worse"><span>Squares and octagons of sides 1 to n</span><span class="bar"><i class="up" style="width:10.0%"></i><span>21</span></span></a></li>
+<li data-n="16" data-g="0.2100" hidden><a href="0515.html" title="May 2015: 16 better, 39 tie, 2 worse"><span>Longest loop that always goes to the nearest point</span><span class="bar"><i class="up" style="width:7.7%"></i><span>16</span></span></a></li>
+<li data-n="15" data-g="0.6632" hidden><a href="0508.html" title="May 2008: 15 better, 40 tie, 0 worse"><span>One shape for two squares</span><span class="bar"><i class="up" style="width:7.2%"></i><span>15</span></span></a></li>
+<li data-n="15" data-g="0.1637" hidden><a href="0415.html" title="April 2015: 15 better, 133 tie, 1 worse"><span>Hexagons and triangles in a hexagon or triangle</span><span class="bar"><i class="up" style="width:7.2%"></i><span>15</span></span></a></li>
+<li data-n="13" data-g="0.9797" hidden><a href="0219.html" title="February 2019: 13 better, 132 tie, 3 worse"><span>Golden rectangles and squares</span><span class="bar"><i class="up" style="width:6.2%"></i><span>13</span></span></a></li>
+<li data-n="13" data-g="0.8637" hidden><a href="0120.html" title="January 2020: 13 better, 18 tie, 2 worse"><span>n circles in a square with room for at most m more</span><span class="bar"><i class="up" style="width:6.2%"></i><span>13</span></span></a></li>
+<li data-n="13" data-g="0.4460" hidden><a href="0112.html" title="January 2012: 13 better, 59 tie, 0 worse"><span>Slices of a pizza in a square</span><span class="bar"><i class="up" style="width:6.2%"></i><span>13</span></span></a></li>
+<li data-n="11" data-g="12.5443" hidden><a href="0503.html" title="May 2003: 11 better, 51 tie, 0 worse"><span>Longest snakes of unit sticks</span><span class="bar"><i class="up" style="width:5.3%"></i><span>11</span></span></a></li>
+<li data-n="11" data-g="2.9435" hidden><a href="0213.html" title="February 2013: 11 better, 28 tie, 0 worse"><span>Clusters of integer triangles in a circle</span><span class="bar"><i class="up" style="width:5.3%"></i><span>11</span></span></a></li>
+<li data-n="11" data-g="1.7632" hidden><a href="1117.html" title="November 2017: 11 better, 19 tie, 1 worse"><span>Cutting a disk and moving the pieces</span><span class="bar"><i class="up" style="width:5.3%"></i><span>11</span></span></a></li>
+<li data-n="11" data-g="1.0273" hidden><a href="1012.html" title="October 2012: 11 better, 19 tie, 3 worse"><span>Cylinders in a cube</span><span class="bar"><i class="up" style="width:5.3%"></i><span>11</span></span></a></li>
+<li data-n="11" data-g="0.0471" hidden><a href="0420.html" title="April 2020: 11 better, 21 tie, 0 worse"><span>Unit squares and triangles of side 3/2 in a square</span><span class="bar"><i class="up" style="width:5.3%"></i><span>11</span></span></a></li>
+<li data-n="10" data-g="24.3600" hidden><a href="0512.html" title="May 2012: 10 better, 68 tie, 0 worse"><span>Different squares in a square, least waste</span><span class="bar"><i class="up" style="width:4.8%"></i><span>10</span></span></a></li>
+<li data-n="10" data-g="0.2276" hidden><a href="0813.html" title="August 2013: 10 better, 12 tie, 1 worse"><span>Circles of radius 1 to n, no center inside another</span><span class="bar"><i class="up" style="width:4.8%"></i><span>10</span></span></a></li>
+<li data-n="9" data-g="1.0511" hidden><a href="1114.html" title="November 2014: 9 better, 126 tie, 0 worse"><span>Triangles of two sizes in a triangle</span><span class="bar"><i class="up" style="width:4.3%"></i><span>9</span></span></a></li>
+<li data-n="9" data-g="0.2654" hidden><a href="0314.html" title="March 2014: 9 better, 202 tie, 0 worse"><span>Squares of area 1 and 2 in a square</span><span class="bar"><i class="up" style="width:4.3%"></i><span>9</span></span></a></li>
+<li data-n="9" data-g="0.1840" hidden><a href="0812.html" title="August 2012: 9 better, 149 tie, 0 worse"><span>Squares and triangles of different areas</span><span class="bar"><i class="up" style="width:4.3%"></i><span>9</span></span></a></li>
+<li data-n="8" data-g="0.3727" hidden><a href="0111.html" title="January 2011: 8 better, 108 tie, 4 worse"><span>Chains of squares, and squares in a square or diamond</span><span class="bar"><i class="up" style="width:3.8%"></i><span>8</span></span></a></li>
+<li data-n="7" data-g="3.0092" hidden><a href="0208.html" title="February 2008: 7 better, 12 tie, 2 worse"><span>n circles in a circle with room for at most m more</span><span class="bar"><i class="up" style="width:3.3%"></i><span>7</span></span></a></li>
+<li data-n="7" data-g="0.4467" hidden><a href="1005.html" title="October 2005: 7 better, 32 tie, 1 worse"><span>Two sizes of circle in a circle, and circles covering a square or triangle</span><span class="bar"><i class="up" style="width:3.3%"></i><span>7</span></span></a></li>
+<li data-n="6" data-g="0.1827" hidden><a href="0620.html" title="June 2020: 6 better, 122 tie, 2 worse"><span>Squares of side 1 and 2 in a square or circle</span><span class="bar"><i class="up" style="width:2.9%"></i><span>6</span></span></a></li>
+<li data-n="5" data-g="0.5398" hidden><a href="0217.html" title="February 2017: 5 better, 45 tie, 1 worse"><span>Chains of 2-2-1 triangles in a circle or square</span><span class="bar"><i class="up" style="width:2.4%"></i><span>5</span></span></a></li>
+<li data-n="4" data-g="0.0879" hidden><a href="0710.html" title="July 2010: 4 better, 24 tie, 0 worse"><span>Squares of sides 1 to n in a circle or triangle</span><span class="bar"><i class="up" style="width:1.9%"></i><span>4</span></span></a></li>
+<li data-n="2" data-g="1.0005" hidden><a href="0518.html" title="May 2018: 2 better, 5 tie, 1 worse"><span>Circles touching n smaller circles</span><span class="bar"><i class="up" style="width:1.0%"></i><span>2</span></span></a></li>
+<li data-n="2" data-g="0.1215" hidden><a href="0917.html" title="September 2017: 2 better, 22 tie, 0 worse"><span>Squares missing a corner in a square</span><span class="bar"><i class="up" style="width:1.0%"></i><span>2</span></span></a></li>
+<li data-n="2" data-g="0.0611" hidden><a href="1116.html" title="November 2016: 2 better, 115 tie, 2 worse"><span>Hexagons of two sizes in a hexagon</span><span class="bar"><i class="up" style="width:1.0%"></i><span>2</span></span></a></li>
+<li data-n="1" data-g="1.2808" hidden><a href="0312.html" title="March 2012: 1 better, 14 tie, 1 worse"><span>One shape for two containers</span><span class="bar"><i class="up" style="width:0.5%"></i><span>1</span></span></a></li>
+<li data-n="1" data-g="0.0600" hidden><a href="1215.html" title="December 2015: 1 better, 33 tie, 0 worse"><span>Squares of side or area 1 to n in two squares</span><span class="bar"><i class="up" style="width:0.5%"></i><span>1</span></span></a></li>
+<li data-n="1" data-g="0.0006" hidden><a href="0310.html" title="March 2010: 1 better, 481 tie, 4 worse"><span>Two kinds of equal shapes in one of them</span><span class="bar"><i class="up" style="width:0.5%"></i><span>1</span></span></a></li>
+</ul>
+<button class="more">Show all 41</button>
 <h2>Latest</h2>
 <div class="grid">
 <a href="0408.html" style="text-decoration:none"><figure class="it" data-m="better" data-g="0.448967"><img src="img/0408/p_t7_23-4.webp" loading="lazy" alt="Polyiamond of 7 triangles, no. 23, 4 copies"><figcaption>Polyiamond of 7 triangles, no. 23, 4 copies<span>0.93274 <small>(his 13/14)</small></span><b class="better">0.45% better</b><span>2 January 2027</span></figcaption></figure></a>
@@ -82,7 +137,6 @@
 <a href="0712.html" style="text-decoration:none"><figure class="it" data-m="better" data-g="0.193774"><img src="img/0712/22-29.webp" loading="lazy" alt="29 2-sliced squares in a 2-sliced square"><figcaption>29 2-sliced squares in a 2-sliced square<span>5.71192 <small>(his 5.723+)</small></span><b class="better">0.19% better</b><span>2 January 2027</span></figcaption></figure></a>
 <a href="0405.html" style="text-decoration:none"><figure class="it" data-m="better" data-g="6.688081"><img src="img/0405/50.webp" loading="lazy" alt="50 rods"><figcaption>50 rods<span>104.48710 <small>(his 97.937+)</small></span><b class="better">6.7% better</b><span>2 January 2027</span></figcaption></figure></a>
 </div>
-<p class="note">Not done yet: <i class="c next">next</i> <i class="c ready">solver ready</i> <i class="c change">small change</i> <i class="c solver">new solver</i> <i class="c none">no sizes to beat</i></p>
 <h2>1998</h2>
 <ul class="todo">
 <li><span>Nov</span> <a href="https://erich-friedman.github.io/mathmagic/1198.html">Divisor Chains</a></li>
@@ -466,7 +520,12 @@
 </ul>
 <h2>Links</h2>
 <p><a href="https://erich-friedman.github.io/mathmagic/">Math Magic</a><br><a href="https://jonathangun.github.io/friedman-packing-certificates/">Polygons in polygons</a><br><a href="https://jonathangun.github.io/packing-gallery/">Packing gallery</a></p>
-<footer>Updated 2 January 2027, 13:08</footer>
-</main>
+<footer>Updated 2 January 2027, 13:27</footer>
+</main><script>
+const ul=document.querySelector('.bars'),li=[...ul.children],more=document.querySelector('.more');let by='n',all=false;
+function draw(){li.sort((a,b)=>b.dataset[by]-a.dataset[by]);const top=li[0].dataset[by];li.forEach((l,i)=>{const v=+l.dataset[by],b=l.querySelector('.bar');l.hidden=!all&&i>=12;b.firstChild.style.width=100*v/top+'%';b.lastChild.textContent=by==='n'?v:(v<.01?'<0.01':v<10?+v.toFixed(2):v.toFixed(0))+'%'});ul.append(...li);more.textContent=all?'Show fewer':'Show all '+li.length}
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{by=b.dataset.b;document.querySelectorAll('[data-b]').forEach(c=>c.classList.toggle('on',c===b));draw()});
+more.onclick=()=>{all=!all;draw()};
+</script>
 </body>
 </html>
